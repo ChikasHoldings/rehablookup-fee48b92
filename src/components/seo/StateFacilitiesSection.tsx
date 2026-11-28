@@ -15,6 +15,9 @@ import { cityBreakdown, neighbourStatesWithCare, stateListings } from "@/lib/seo
 import { getNearbyStates } from "@/data/locationSeoData";
 import { locationHubs } from "@/lib/seo/locationHubs";
 import { StateResources } from "@/components/seo/StateResources";
+import { TREATMENT_CITY_PAGES } from "@/data/treatmentCityPages.mjs";
+
+const BUILT_TREATMENT_CITY = new Set(TREATMENT_CITY_PAGES);
 
 interface StateFacilitiesSectionProps {
   stateName: string;
@@ -152,7 +155,10 @@ export function StateFacilitiesSection({
             </h3>
             <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2 md:grid-cols-3">
               {cities.slice(0, 18).map((c) => {
-                const href = locationHubs.cityPath(stateSlug, c.city);
+                // The city's own treatment page where one is built, else the city hub.
+                const hub = locationHubs.cityPath(stateSlug, c.city);
+                const careCity = hub ? `/treatment-types/${typeSlug}/${hub.split("/").slice(2).join("/")}` : null;
+                const href = careCity && BUILT_TREATMENT_CITY.has(careCity) ? careCity : hub;
                 const label = `${c.city}: ${c.count}`;
                 return (
                   <li key={c.city} className="text-muted-foreground">

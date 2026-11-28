@@ -26,7 +26,7 @@ describe("deleted page families", () => {
     "/rehab-centers/texas/county/harris/detox",
     "/heroin-addiction-treatment/ohio", "/teen-rehab-programs/ohio/columbus",
     "/iop-in-houston", "/alcohol-rehab-in-st.-louis",
-    "/treatment-types/detox-programs/texas/houston", "/treatment-types/faith-based-rehab/texas", "/treatment-types/luxury-rehab/texas/austin",
+    "/treatment-types/outpatient-programs/texas/houston", "/treatment-types/faith-based-rehab/texas", "/treatment-types/luxury-rehab/texas/austin",
     "/detox/texas/houston", "/alcohol-rehab/ohio/columbus", "/luxury-rehab/texas", "/treatment/iop/texas", "/treatment/detox/texas/houston",
     "/resources/best-rehab-aetna-2026", "/resources/aftercare-planning", "/resources/rehab-success-rates",
     "/rehab-score",
