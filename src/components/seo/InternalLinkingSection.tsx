@@ -16,6 +16,7 @@ import {
   LucideIcon
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 
 interface LinkItem {
   title: string;
@@ -93,10 +94,14 @@ export const InternalLinkingSection = forwardRef<HTMLElement, InternalLinkingSec
   function InternalLinkingSection({
     title = "Related Resources",
     description,
-    groups,
+    groups: rawGroups,
     variant = "default",
     className,
   }, ref) {
+  // Deleted pages (410, src/lib/seo/retired.mjs) are never linked.
+  const groups = rawGroups
+    .map((g) => ({ ...g, links: g.links.filter((l) => !isRetiredPath(l.href)) }))
+    .filter((g) => g.links.length > 0);
   if (variant === "compact") {
     return (
       <section ref={ref} className={cn("py-8 md:py-10", className)}>

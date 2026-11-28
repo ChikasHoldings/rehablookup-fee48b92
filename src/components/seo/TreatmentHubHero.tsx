@@ -31,7 +31,7 @@ interface TreatmentHubHeroProps {
  *     modality read as visually connected.
  *   - Eyebrow says "NATIONAL DIRECTORY" — distinguishes it from the
  *     state-level "<modality> · <state-abbr>" eyebrow.
- *   - Stat strip carries platform-wide metrics (Verified Programs,
+ *   - Stat strip carries platform-wide metrics (listed programs,
  *     States Covered, Care Levels) — no city rail at the bottom
  *     since the national hub doesn't drill into a single state.
  *   - Hero footprint stays smaller than the State hero (py-6 md:py-8)

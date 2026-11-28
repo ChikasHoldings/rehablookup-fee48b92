@@ -240,9 +240,9 @@ export default function DurationSettingPage() {
         : [{ name: "Home", url: "/" }, { name: "Treatment Types", url: "/treatment-types" }, { name: config.title, url: canonicalPath }]}
       heroTitle={pageTitle}
       heroSubtitle={isStatePage
-        ? `Find ${config.title.toLowerCase()} in ${stateData!.name} with verified, accredited programs.`
+        ? `Find ${config.title.toLowerCase()} in ${stateData!.name} and compare listed programs.`
         : config.heroSubtitle}
-      heroBadge="Verified Programs"
+      heroBadge="Listed Programs"
       heroImage={TOPIC_HERO_IMAGES.treatment}
       heroLocation={isStatePage ? stateData!.name : undefined}
       introContent={isStatePage

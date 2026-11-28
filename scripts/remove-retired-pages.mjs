@@ -73,7 +73,15 @@ if (CHECK) {
   }
   if (badLinks.length > 0) {
     console.error(`✗ check-retired-pages: ${badLinks.length} link(s) from kept pages to deleted pages in ${rootArg}/, e.g.:`);
-    for (const l of badLinks.slice(0, 15)) console.error(`  ${l}`);
+    // Grouped: which pages link, and to which deleted pattern (last segment → *).
+    const groups = new Map();
+    for (const l of badLinks) {
+      const [from, to] = l.split(" → ");
+      const key = `${from.replace(/^[^/]+\//, "/").replace(/\.html$/, "")} → ${to.replace(/\/[^/]+$/, "/*")}`;
+      groups.set(key, (groups.get(key) ?? 0) + 1);
+    }
+    for (const [k, n] of [...groups].sort((a, b) => b[1] - a[1]).slice(0, 60)) console.error(`  ${String(n).padStart(4)}  ${k}`);
+    if (groups.size > 60) console.error(`  … ${groups.size - 60} more groups`);
     console.error("Link the page that covers the topic instead (consolidatedHref, cityHubLinks).");
     process.exit(1);
   }
