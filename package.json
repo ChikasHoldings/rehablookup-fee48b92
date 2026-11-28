@@ -94,7 +94,7 @@
     "check:undefined-identifiers": "node scripts/check-undefined-identifiers.mjs",
     "remove:retired-pages": "node --experimental-strip-types scripts/remove-retired-pages.mjs",
     "check:retired-pages": "node --experimental-strip-types scripts/remove-retired-pages.mjs --check",
-    "check:retired-pages:dist": "node --experimental-strip-types scripts/remove-retired-pages.mjs --check --root dist"
+    "check:retired-pages:dist": "node --experimental-strip-types scripts/remove-retired-pages.mjs --check --links --root dist"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

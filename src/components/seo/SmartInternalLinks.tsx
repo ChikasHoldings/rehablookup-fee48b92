@@ -3,6 +3,7 @@ import { MapPin, Shield, Heart, BookOpen } from "lucide-react";
 import { statesData } from "@/data/locationSeoData";
 import { stateCountyData } from "@/data/countySeoData";
 import { insurerConfigs } from "@/data/seoInsuranceStateConfig";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 
 interface SmartInternalLinksProps {
   pageType: "city" | "state" | "county" | "city-treatment" | "state-treatment" | "insurance-state";
@@ -48,21 +49,23 @@ export function SmartInternalLinks({
     ? stateCountyData.find((s) => s.stateSlug === stateSlug)
     : null;
 
+  // `page` is the state treatment page (/treatment-types/{page}/{state}).
+  // Treatment × city combos are deleted (410, 2026-11-28) and never linked.
   const treatmentTypes = [
-    { slug: "alcohol-rehab", label: "Alcohol Rehab" },
-    { slug: "drug-rehab", label: "Drug Rehab" },
-    { slug: "detox-centers", label: "Detox Programs" },
-    { slug: "inpatient-rehab", label: "Inpatient Rehab" },
-    { slug: "outpatient-rehab", label: "Outpatient Programs" },
-    { slug: "dual-diagnosis-treatment", label: "Dual Diagnosis" },
+    { slug: "alcohol-rehab", page: "alcohol-rehabilitation", label: "Alcohol Rehab" },
+    { slug: "drug-rehab", page: "drug-addiction", label: "Drug Rehab" },
+    { slug: "detox-centers", page: "detox-programs", label: "Detox Programs" },
+    { slug: "inpatient-rehab", page: "residential-inpatient", label: "Inpatient Rehab" },
+    { slug: "outpatient-rehab", page: "outpatient-programs", label: "Outpatient Programs" },
+    { slug: "dual-diagnosis-treatment", page: "dual-diagnosis-treatment", label: "Dual Diagnosis" },
   ];
 
   // --- City pages: link to county, state, city+treatment combos, insurance ---
   if (pageType === "city" && stateSlug && citySlug) {
-    // City + Treatment combos
+    // Treatment pages for the state
     const treatmentLinks = treatmentTypes.slice(0, 4).map((t) => ({
-      label: `${t.label} in ${stateName || "this area"}`,
-      href: `/${t.slug}-in-${citySlug}`,
+      label: `${t.label} in ${stateName || "this state"}`,
+      href: `/treatment-types/${t.page}/${stateSlug}`,
     }));
     if (treatmentLinks.length > 0) {
       groups.push({ title: "Treatment Types", icon: <Heart className="h-4 w-4 text-primary" />, links: treatmentLinks });
@@ -192,8 +195,8 @@ export function SmartInternalLinks({
       title: "Other Treatments",
       icon: <Heart className="h-4 w-4 text-primary" />,
       links: otherTreatments.map((t) => ({
-        label: t.label,
-        href: `/${t.slug}-in-${citySlug}`,
+        label: `${t.label} in ${stateName}`,
+        href: `/treatment-types/${t.page}/${stateSlug}`,
       })),
     });
 
@@ -214,11 +217,11 @@ export function SmartInternalLinks({
     const prefix = treatmentTypes.find((t) => treatmentSlug.includes(t.slug.split("-")[0]));
     if (prefix) {
       groups.push({
-        title: `${prefix.label} by City`,
+        title: `Rehab Centers by City`,
         icon: <MapPin className="h-4 w-4 text-primary" />,
         links: stateData.cities.slice(0, 6).map((c) => ({
-          label: `${prefix.label} in ${c.name}`,
-          href: `/${prefix.slug}-in-${c.slug}`,
+          label: `Rehab centers in ${c.name}`,
+          href: `/rehab-centers/${stateSlug}/${c.slug}`,
         })),
       });
     }
@@ -235,14 +238,18 @@ export function SmartInternalLinks({
     });
   }
 
-  if (groups.length === 0) return null;
+  // Deleted pages (410, src/lib/seo/retired.mjs) are never linked.
+  const shown = groups
+    .map((g) => ({ ...g, links: g.links.filter((l) => !isRetiredPath(l.href)) }))
+    .filter((g) => g.links.length > 0);
+  if (shown.length === 0) return null;
 
   return (
     <section className="py-10 bg-muted/30">
       <div className="container max-w-5xl">
         <h2 className="text-xl font-bold text-foreground mb-6">Related Resources</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {groups.map((group) => (
+          {shown.map((group) => (
             <div key={group.title}>
               <div className="flex items-center gap-2 mb-3">
                 {group.icon}

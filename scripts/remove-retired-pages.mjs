@@ -12,8 +12,11 @@
  *       committed public/ (validate:blocking, before and after the build);
  *       check:retired-pages:dist checks dist/ after vite and the crawler
  *       snapshots, i.e. exactly what ships.
+ *   --links (with --check): also fail if a page that ships links to a
+ *       deleted page (generated HTML and SPA snapshots alike). Used for dist/;
+ *       the committed public/ copies are rewritten by the generators.
  */
-import { existsSync, readdirSync, unlinkSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, unlinkSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRetiredMatcher } from "../src/lib/seo/retired.mjs";
@@ -22,6 +25,7 @@ import { topCities } from "../src/data/seoPageConfig.ts";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const CHECK = args.includes("--check");
+const LINKS = args.includes("--links");
 const rootArg = args.includes("--root") ? args[args.indexOf("--root") + 1] : "public";
 const dir = path.resolve(ROOT, rootArg);
 if (!existsSync(dir)) {
@@ -42,14 +46,20 @@ function urlPathOf(file) {
 }
 
 const found = [];
+const badLinks = [];
 (function walk(d) {
   for (const entry of readdirSync(d, { withFileTypes: true })) {
     const full = path.join(d, entry.name);
     if (entry.isDirectory()) {
       if (entry.name === "assets" || entry.name === "node_modules") continue;
       walk(full);
-    } else if (entry.name.endsWith(".html") && isRetired(urlPathOf(full))) {
-      found.push(full);
+    } else if (entry.name.endsWith(".html")) {
+      if (isRetired(urlPathOf(full))) found.push(full);
+      else if (LINKS) {
+        for (const m of readFileSync(full, "utf8").matchAll(/href="(\/[^"#?]*)/g)) {
+          if (isRetired(m[1])) badLinks.push(`${path.relative(ROOT, full)} → ${m[1]}`);
+        }
+      }
     }
   }
 })(dir);
@@ -61,7 +71,13 @@ if (CHECK) {
     console.error("A generator is writing a deleted family; deleted pages must not ship (src/lib/seo/retired.mjs).");
     process.exit(1);
   }
-  console.log(`✓ check-retired-pages: no deleted page has an HTML file in ${rootArg}/`);
+  if (badLinks.length > 0) {
+    console.error(`✗ check-retired-pages: ${badLinks.length} link(s) from kept pages to deleted pages in ${rootArg}/, e.g.:`);
+    for (const l of badLinks.slice(0, 15)) console.error(`  ${l}`);
+    console.error("Link the page that covers the topic instead (consolidatedHref, cityHubLinks).");
+    process.exit(1);
+  }
+  console.log(`✓ check-retired-pages: no deleted page has an HTML file in ${rootArg}/${LINKS ? ", and no page links to one" : ""}`);
 } else {
   for (const f of found) unlinkSync(f);
   console.log(`[retired-pages] removed ${found.length} HTML file(s) of deleted pages from ${rootArg}/`);
