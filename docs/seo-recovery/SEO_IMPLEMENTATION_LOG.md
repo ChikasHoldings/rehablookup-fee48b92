@@ -16,9 +16,10 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 * `inject-city-facility-inventory`: a hub page is matched by its own city name from `locationSeoData` (the same matching core the SPA uses), falling back to the slug as before. Live data: **585 hubs list facilities (484 before, +101), 1,656 facility links (1,459)**; the 484 that matched before get the identical set; none lost or changed.
 * `generate-sitemaps`: every city hub whose page lists facilities is added to `sitemap.xml` (read from the page itself after injection, the rule the snapshot step uses). Hubs without a listing stay out. **2,426 → 2,981 URLs** (+555 hubs); coverage floor raised to 2,981 so losing them fails the build.
 * New `city-hub-inventory-match` test (state-suffixed slug, punctuation, plain slug, no listings).
+* **No two-hop chain through a vercel.json redirect.** Batch 6's production check found 48 consolidated URLs (`/{topic}-near-me/new-york/new-york`, …) that pointed at `/rehab-centers/new-york/new-york`, itself a vercel.json 301 to `…/new-york-city`: its `.html` still exists, so it counted as a page. `generate-prerender-manifest` now also writes `prerender-redirects.ts` (prerendered paths that vercel.json redirects: 672, with the literal destination, or null for pattern rules); the middleware follows a literal rule to its destination and never targets a redirected path. Covered in `consolidation.test.ts` (no target is a redirect source) and the middleware suite.
 
 ### Validation (local)
-* `vitest run` 64 files / 1,172 passed. Local inject + sitemap run: 585 hubs, 555 added; `madison-al` listed, `allen` (no listing) not; `check-sitemap-coverage` passes; the `validate-sitemap-robots` orphan warning drops from 1,755 to 1,200.
+* `vitest run` 64 files / 1,178 passed. Local inject + sitemap run: 585 hubs, 555 added; `madison-al` listed, `allen` (no listing) not; `check-sitemap-coverage` passes; the `validate-sitemap-robots` orphan warning drops from 1,755 to 1,200.
 
 ---
 
@@ -61,8 +62,12 @@ Before: 1,082 links on kept pages' crawler HTML pointed into these families. Fix
 * **Merged:** PR #93, squash `ae7a755902` (preview `dpl_ExBpWWxwBM7MGotzq7Sb7dtZ2sk3`: 2,116/2,130 snapshots, 14 client redirects mirrored, all guards pass).
 * **Production** READY 2026-11-28. Live checks as Googlebot: `/treatment-types/detox-programs/texas/arlington` → 301 `/rehab-centers/texas/arlington-tx`; `…/alcohol-rehabilitation/new-york/brooklyn` → `/rehab-centers/new-york/new-york-city`; `…/outpatient-programs/california/los-angeles` and `…/drug-addiction/ohio/columbus` → their city hubs; `/treatment-types/detox-programs/texas` links city hubs and 0 treatment × city pages; the Calistoga profile links only `/rehab-centers/california`. Runtime errors (1 h): none.
 
+### Deployment record
+* **Merged:** PR #94, squash `ef209f56c5` (SEO Validators green; previews `dpl_3pJzrc4SvMAi5mz1vBVTVappZtxp` and `dpl_BeXeBEs1EfFKaWudB3cAL2bk3jhH`: 2,116/2,130 snapshots, 14 client redirects mirrored, same per-family counts as batch 5, every guard passed, 259 redirect rules 0 dead / 0 chained).
+* **Production** READY 2026-11-28 ~15:36 UTC. Live check (`rehablookup.com`, 25 URLs from each of the 15 families, Googlebot UA plus a browser UA on about one in five): **449 requests, all 301**, single hop. 172 distinct targets: 171 return 200, indexable, canonical = itself; 1 (`/rehab-centers/new-york/new-york`) is a vercel.json 301, fixed in batch 7.
+
 ### Not done
-* The sitemap edge function lists only 30 city hubs (a hard-coded list); about 1,070 city hubs, now the targets of the city combos, are reachable by links and redirects but not listed. Separate change.
+* The sitemap edge function lists only 30 city hubs (a hard-coded list); about 1,070 city hubs, now the targets of the city combos, are reachable by links and redirects but not listed. Fixed in batch 7 for the hubs with listings.
 * Wave D (city/county hub merges) waits for the SAMHSA decision.
 
 ---

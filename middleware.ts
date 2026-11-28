@@ -66,6 +66,7 @@ import { rewrite, next } from "@vercel/edge";
 // prerender-manifest.ts at build time.
 import { PRERENDERED_PATHS } from "./prerender-manifest.js";
 import { CRAWLER_REDIRECTS } from "./crawler-redirects.js";
+import { PRERENDERED_REDIRECTS } from "./prerender-redirects.js";
 import { createConsolidator, createCityHubIndex } from "./src/lib/seo/consolidation.mjs";
 import { topCities } from "./src/data/seoPageConfig.js";
 
@@ -81,11 +82,21 @@ const PRERENDERED = new Set(PRERENDERED_PATHS);
 // Thin template families consolidated with 301s (owner-approved 2026-11-28).
 // Targets are checked against the prerendered page list, so a redirect never
 // points at a page that does not exist. See src/lib/seo/consolidation.mjs.
+// A page that vercel.json (or a mirrored client redirect) sends elsewhere is
+// not a valid target, even though its .html exists: pointing at it would make
+// a two-hop chain. A literal vercel.json rule is followed to its destination.
+const REDIRECTS: Readonly<Record<string, string | null>> = PRERENDERED_REDIRECTS ?? {};
+const isLandingPage = (p: string) =>
+  PRERENDERED.has(p) && !Object.prototype.hasOwnProperty.call(REDIRECTS, p) && !CRAWLER_REDIRECTS[p];
+const followRedirect = (p: string) =>
+  Object.prototype.hasOwnProperty.call(REDIRECTS, p) ? REDIRECTS[p] ?? p : p;
+
 const CONSOLIDATOR = createConsolidator({
-  exists: (p) => PRERENDERED.has(p),
+  exists: isLandingPage,
+  alias: followRedirect,
   comboCities: new Map(topCities.map((c) => [c.slug, { stateSlug: c.stateSlug }])),
   // Combos for cities outside topCities (old static pages linked those too).
-  cityHubFor: createCityHubIndex(PRERENDERED),
+  cityHubFor: createCityHubIndex([...PRERENDERED].filter(isLandingPage)),
 });
 
 // Search engines, social previews and AI search/assistant agents. None of the

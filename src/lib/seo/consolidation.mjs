@@ -27,6 +27,7 @@
  *   exists?: (path: string) => boolean,
  *   comboCities?: ReadonlyMap<string, { stateSlug: string }>,
  *   cityHubFor?: (citySlug: string) => string | null,
+ *   alias?: (path: string) => string,
  * }} [opts]
  *   exists       true when a path is a real page (middleware: the prerender list).
  *   comboCities  the cities city combos were generated for (seoPageConfig topCities).
@@ -34,13 +35,16 @@
  *                such as /affordable-rehab-in-usa are never caught.
  *   cityHubFor   optional: the one city hub for a city slug outside comboCities
  *                (old static pages linked combos for those cities too), or null.
+ *   alias        optional: where a candidate path itself redirects (a literal
+ *                vercel.json rule), so a target is always the final page.
  */
 export function createConsolidator(opts = {}) {
   const exists = opts.exists ?? (() => true);
   const comboCities = opts.comboCities ?? new Map();
   const cityHubFor = opts.cityHubFor ?? (() => null);
+  const alias = opts.alias ?? ((p) => p);
 
-  const firstExisting = (...paths) => paths.find((p) => p && exists(p)) ?? null;
+  const firstExisting = (...paths) => paths.map((p) => p && alias(p)).find((p) => p && exists(p)) ?? null;
   const stateHub = (s) => firstExisting(`/rehab-centers/${s}`) ?? "/locations";
   const cityHub = (s, c) =>
     firstExisting(`/rehab-centers/${s}/${c}`, `/rehab-centers/${s}/${c}-${STATE_ABBR[s]}`) ?? stateHub(s);

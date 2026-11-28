@@ -8,6 +8,7 @@ export function createConsolidator(opts?: {
   exists?: (path: string) => boolean;
   comboCities?: ReadonlyMap<string, { stateSlug: string }>;
   cityHubFor?: (citySlug: string) => string | null;
+  alias?: (path: string) => string;
 }): Consolidator;
 /** City slug → its city hub from a list of page paths; null when missing or ambiguous. */
 export function createCityHubIndex(paths: Iterable<string>): (citySlug: string) => string | null;
