@@ -4,6 +4,30 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-28 · Phase 1 batch 8 · crawler 404s and doorway pages: missing hubs and empty resource pages 301 to real pages
+
+**Owner request:** "continue fixing".
+
+### What production showed (Vercel observability, 404s on `/rehab-centers/{state}/{city}`)
+ClaudeBot 2,139 (11-25), Amazonbot 705 (11-28, still going), PerplexityBot 101, and others: requests for city hubs that do not exist. Facility profiles linked `/rehab-centers/{state}/{city}` for every facility city until batch 5, but hubs exist only for the cities in `locationSeoData`; batch 5 stopped the links, but crawlers keep the URLs and every request is a 404 that throws the link away.
+
+### Change
+`consolidation.mjs` gains `nearestHub()`, used by the middleware after the consolidation rules: a `/rehab-centers/{state}/{city}` or `/rehab-centers/{state}/county/{c}` path **with no page of its own** answers with a 301 to the city's hub under its real slug (`arlington` → `arlington-tx`, `saint-petersburg` → `st-petersburg`), else the state hub (a missing county → the state hub). It never fires for a path that has a page (all 1,103 SPA city hubs and 465 SPA county hubs are prerendered, checked), and it is not part of `target()`/`matches()`, so the sitemap and the SPA are unaffected. Of the 2,030 city URLs the profiles used to link: 478 are real hubs (untouched), **107 → their city hub, 1,444 → the state hub**, 1 (no state hub) unchanged.
+
+### Also: 79 empty `/resources/*` doorway pages → their real page (301)
+Found while auditing prerendered pages that are in no sitemap: **86 `/resources/{slug}` HTML files with no article** (0 of them among the 108 published `blog_articles`). `generate-all-missing-html` had written a generic fallback for each slug when an old sitemap listed it: the title made from the slug ("Best Rehab Aetna 2026 — Resources") and one sentence ("… on RehabLookup. Our directory lists treatment centers across all 50 states."). Crawlers got them as **200, indexable** (8 had 11–91 GSC impressions); visitors got the app's not-found page. 7 were already 301s (batch 4); the other **79 now 301 to the closest real page**, mapped by hand: state/city guides → the state or city hub (`atlanta-drug-rehab-guide` → `/rehab-centers/georgia/atlanta`), insurer pages → the carrier page (`best-rehab-aetna-2026` → `/insurance/aetna-rehab`), topic pages → the published article or national page on the same subject (`relapse-prevention-plan-template` → `/resources/relapse-prevention`, `teen-adolescent-drug-rehab` → `/teen-rehab-programs`), otherwise `/resources`. Every target checked: a real page, not a redirect source, not consolidated, no chain (`check-redirect-targets`: 338 rules, 0 dead, 0 chained). The 79 stub files are deleted, and the homepage's no-script block, which linked 10 of them, links the target pages instead.
+
+### Also: county hubs with listings join the sitemap
+The same audit: **202 county hubs in no sitemap, 163 of them listing facilities** (checked live as Googlebot; all 200, indexable). The batch 7 sitemap step now also adds every county hub whose page lists facilities (`generate:county-pages` writes them with their listings before the sitemap step). Local build run: 968 city and county hubs list facilities; 714 were missing (555 city, 159 county); **sitemap 3,140 URLs**, coverage floor raised to match.
+
+### Also: city names with an apostrophe match their listings everywhere
+Batch 7's live check: `/rehab-centers/idaho/coeur-d-alene` still showed "No facilities listed yet" to visitors and crawlers. The facility records the city as "Coeur D Alene", the hub as "Coeur d'Alene", and `normalizeCityName` keeps apostrophes, so the SPA's `citiesMatch` failed (the build's injector only matched through its slug fallback). `citiesMatch`, `cityInList` and `cityMatchKey` now compare names with apostrophes and spaces ignored ("Coeur d'Alene" = "Coeur D Alene", "Lee's Summit" = "Lees Summit"); `normalizeCityName` itself is unchanged. Live data, all 1,103 hubs: **591 list facilities (585), and the facilities the build puts on each hub's crawler page equal the ones the SPA shows on every hub (0 mismatches).**
+
+### Validation (local)
+`vitest run` 64 files / 1,188 passed (new apostrophe/space cases in `locationTruth.test.ts`): new cases for missing city/county hubs and alternate spellings, and a check that no existing hub (1,500+) is ever redirected; the middleware suite's "non-prerendered dynamic slug" examples moved to a non-location path. `check:internal-links`, `check:redirect-parity`, `check:public-navigation`: pass.
+
+---
+
 ## 2026-11-28 · Phase 1 batch 7 · city hubs: show their listings to crawlers, list them in the sitemap
 
 **Owner request:** "continue fixing". Found while checking batch 6's redirect targets.

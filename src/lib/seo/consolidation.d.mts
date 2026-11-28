@@ -3,6 +3,8 @@ export interface Consolidator {
   target(path: string): string | null;
   /** True when the path belongs to a consolidated family. */
   matches(path: string): boolean;
+  /** For a /rehab-centers/{state}/{city|county/c} path with no page: the hub to 301 to, else null. */
+  nearestHub(path: string): string | null;
 }
 export function createConsolidator(opts?: {
   exists?: (path: string) => boolean;

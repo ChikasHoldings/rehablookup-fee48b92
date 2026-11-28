@@ -13,6 +13,9 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  citiesMatch,
+  cityMatchKey,
+  cityMatchKeyFromSlug,
   countExact,
   describeScope,
   filterExact,
@@ -155,6 +158,15 @@ describe("city normalization — St. / Saint", () => {
   it("does not collapse genuinely different cities", () => {
     expect(normalizeCityName("San Diego")).not.toBe(normalizeCityName("San Francisco"));
     expect(normalizeCityName("Chicago")).not.toBe(normalizeCityName("Chicopee"));
+  });
+
+  it("matches cities spelled with or without an apostrophe or space", () => {
+    expect(citiesMatch("Coeur d'Alene", "Coeur D Alene")).toBe(true);
+    expect(citiesMatch("Lee's Summit", "Lees Summit")).toBe(true);
+    expect(citiesMatch("O\u2019Fallon", "O'Fallon")).toBe(true);
+    expect(citiesMatch("San Diego", "San Francisco")).toBe(false);
+    expect(cityMatchKey("Coeur d'Alene")).toBe(cityMatchKeyFromSlug("coeur-d-alene"));
+    expect(cityMatchKey("St. Charles")).toBe(cityMatchKeyFromSlug("st-charles"));
   });
 
   it("a bare city name does not silently choose a state", () => {

@@ -614,11 +614,12 @@ async function ensureFacilityHtmlInSitemap() {
 }
 
 /**
- * Every city hub that lists facilities belongs in sitemap.xml. The sitemap
- * edge function lists only a fixed set of 30 major cities, so ~550 hubs with
- * listings (and the targets of the consolidated city combos) were reachable
- * only through links. Hubs without a listing stay out: they are thin until
- * real inventory exists there.
+ * Every city and county hub that lists facilities belongs in sitemap.xml.
+ * The sitemap edge function lists only a fixed set of 30 major cities (and
+ * ~420 counties), so ~550 city hubs and ~160 county hubs with listings (also
+ * the targets of the consolidated families) were reachable only through
+ * links. Hubs without a listing stay out: they are thin until real inventory
+ * exists there.
  *
  * "Lists facilities" is read from the page itself (inject:city-inventory runs
  * before this script, in the build and in CI), the same rule the crawler
@@ -628,13 +629,19 @@ async function ensureFacilityHtmlInSitemap() {
 async function ensureCityHubsInSitemap(prerenderedPaths) {
   const cityRoot = path.join(publicDir, "rehab-centers");
   const withListings = [];
+  const collect = async (dir, urlBase) => {
+    for (const file of await readdir(dir).catch(() => [])) {
+      if (!file.endsWith(".html")) continue;
+      const html = await readFile(path.join(dir, file), "utf8");
+      if (html.includes('href="/center/')) withListings.push(`${urlBase}/${file.slice(0, -5)}`);
+    }
+  };
   for (const state of await readdir(cityRoot, { withFileTypes: true }).catch(() => [])) {
     if (!state.isDirectory()) continue;
-    for (const file of await readdir(path.join(cityRoot, state.name))) {
-      if (!file.endsWith(".html")) continue;
-      const html = await readFile(path.join(cityRoot, state.name, file), "utf8");
-      if (html.includes('href="/center/')) withListings.push(`/rehab-centers/${state.name}/${file.slice(0, -5)}`);
-    }
+    await collect(path.join(cityRoot, state.name), `/rehab-centers/${state.name}`);
+    // County hubs (written with their listings by generate:county-pages):
+    // same rule, and the sitemap edge function lists only some of them.
+    await collect(path.join(cityRoot, state.name, "county"), `/rehab-centers/${state.name}/county`);
   }
   const mainPath = path.join(publicDir, "sitemap.xml");
   let xml = await readFile(mainPath, "utf8");
@@ -644,7 +651,7 @@ async function ensureCityHubsInSitemap(prerenderedPaths) {
   const add = withListings
     .filter((p) => prerenderedPaths.has(p) && !listed.has(p) && !isRedirectSource(p) && !pathIsRobotsBlocked(p))
     .sort();
-  console.log(`[sitemap] city hubs: ${withListings.length} list facilities; adding ${add.length} missing from sitemap.xml`);
+  console.log(`[sitemap] city and county hubs: ${withListings.length} list facilities; adding ${add.length} missing from sitemap.xml`);
   if (add.length === 0) return;
   const lastmod = new Date().toISOString().slice(0, 10);
   const blocks = add

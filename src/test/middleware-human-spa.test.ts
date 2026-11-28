@@ -74,7 +74,7 @@ describe("middleware invariant: humans never get the SEO shell", () => {
     });
 
     it("is routed to the SPA for a non-prerendered dynamic slug", () => {
-      expect(rewriteTarget(run("/rehab-centers/california/nowhere-city", ua))).toBe("/");
+      expect(rewriteTarget(run("/treatment-types/detox-programs/nowhere-state", ua))).toBe("/");
     });
 
     it("is routed to the SPA for an arbitrary non-prerendered path", () => {
@@ -94,7 +94,7 @@ describe("middleware invariant: humans never get the SEO shell", () => {
     });
 
     it("Googlebot gets a 404 for a non-existent dynamic slug", () => {
-      const res = run("/rehab-centers/california/nowhere-city", GOOGLEBOT_UA);
+      const res = run("/treatment-types/detox-programs/nowhere-state", GOOGLEBOT_UA);
       expect(res.status).toBe(404);
     });
 
@@ -125,6 +125,9 @@ describe("consolidated template families answer with a 301 for everyone", () => 
     ["/luxury-rehab-in-san-bruno", "/rehab-centers/california/san-bruno"],
     // The vercel.json 301 /rehab-centers/new-york/new-york is followed: one hop.
     ["/drug-rehab-near-me/new-york/new-york", "/rehab-centers/new-york/new-york-city"],
+    // A city or county hub that does not exist (old profile links) → the state hub.
+    ["/rehab-centers/california/lodi", "/rehab-centers/california"],
+    ["/rehab-centers/california/county/nowhere", "/rehab-centers/california"],
   ];
 
   describe.each([

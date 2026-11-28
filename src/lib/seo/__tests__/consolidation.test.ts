@@ -83,6 +83,21 @@ describe("consolidation (301) of thin template families", () => {
     expect(consolidator.target(from)).toBe(to);
   });
 
+  it.each([
+    ["/rehab-centers/california/lodi", "/rehab-centers/california"],
+    ["/rehab-centers/missouri/saint-charles", "/rehab-centers/missouri/st-charles"],
+    ["/rehab-centers/florida/saint-petersburg", "/rehab-centers/florida/st-petersburg"],
+    ["/rehab-centers/texas/county/nowhere", "/rehab-centers/texas"],
+  ])("missing hub %s → %s", (from, to) => {
+    expect(consolidator.nearestHub(from)).toBe(to);
+  });
+
+  it("never redirects a hub that exists", () => {
+    const hubs = [...PRERENDERED].filter((p) => /^\/rehab-centers\/[a-z-]+\/(county\/)?[a-z0-9-]+$/.test(p) && isLandingPage(p));
+    expect(hubs.length).toBeGreaterThan(1500);
+    expect(hubs.filter((p) => consolidator.nearestHub(p) !== null)).toEqual([]);
+  });
+
   it("leaves content pages that look like combos alone", () => {
     for (const p of ["/affordable-rehab-in-usa", "/can-foreigners-go-to-rehab-in-usa", "/best-rehab-centers-in-texas"]) {
       expect(consolidator.target(p)).toBeNull();
