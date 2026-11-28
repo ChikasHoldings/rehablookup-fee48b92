@@ -660,6 +660,28 @@ async function ensureCityHubsInSitemap(prerenderedPaths) {
   await writeFile(mainPath, xml, "utf8");
 }
 
+/**
+ * Treatment x city pages built because they are distinct
+ * (src/data/treatmentCityPages.mjs, written by generate:treatment-city-pages
+ * earlier in the build). They are new pages, so the sitemap edge function
+ * does not know them yet.
+ */
+async function ensureTreatmentCityPagesInSitemap(prerenderedPaths) {
+  const { TREATMENT_CITY_PAGES } = await import("../src/data/treatmentCityPages.mjs");
+  const mainPath = path.join(publicDir, "sitemap.xml");
+  let xml = await readFile(mainPath, "utf8");
+  const listed = new Set([...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => (urlPath(m[1]) || "").replace(/\/$/, "")));
+  const add = TREATMENT_CITY_PAGES.filter((p) => prerenderedPaths.has(p) && !listed.has(p) && !pathIsRobotsBlocked(p));
+  console.log(`[sitemap] treatment x city pages: ${TREATMENT_CITY_PAGES.length} built; adding ${add.length} missing from sitemap.xml`);
+  if (add.length === 0) return;
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const blocks = add
+    .map((p) => `  <url>\n    <loc>${CANONICAL_HOST}${p}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.60</priority>\n  </url>`)
+    .join("\n");
+  xml = xml.replace(/\s*<\/urlset>\s*$/, `\n${blocks}\n</urlset>\n`);
+  await writeFile(mainPath, xml, "utf8");
+}
+
 async function main() {
   await mkdir(publicDir, { recursive: true });
 
@@ -672,6 +694,7 @@ async function main() {
   }
 
   await ensureCityHubsInSitemap(prerenderedPaths);
+  await ensureTreatmentCityPagesInSitemap(prerenderedPaths);
 
   // Guarantee every static /center/*.html mirror has a sitemap entry — see
   // the function note. Must run after the facilities sitemap is written.

@@ -12,8 +12,9 @@
  *     (near-me state/county/city, insurance x county/city, county x service,
  *     specialty x state/city, provider-marketing pages, provider landings,
  *     treatment x city combos);
- *   - treatment x city and specialty x location under /treatment-types/ and
- *     their legacy aliases (/detox/{state}/{city}, /treatment/iop/{state}, ...);
+ *   - treatment x city (except the distinct ones that are built again, see
+ *     src/data/treatmentCityPages.mjs) and specialty x location under
+ *     /treatment-types/ and their legacy aliases (/detox/{state}/{city}, /treatment/iop/{state}, ...);
  *   - resource URLs with no article of their own (doorway stubs, and old
  *     slugs that pointed at a different article);
  *   - single retired pages.
@@ -24,6 +25,10 @@
  * @returns {(path: string) => boolean}
  */
 import { createConsolidator } from "./consolidation.mjs";
+import { TREATMENT_CITY_PAGES } from "../../data/treatmentCityPages.mjs";
+
+/** Treatment x city pages built because they are distinct (src/lib/seo/treatmentCity.mjs). */
+const BUILT_TREATMENT_CITY = new Set(TREATMENT_CITY_PAGES);
 
 export function createRetiredMatcher(opts = {}) {
   const consolidator = createConsolidator({ comboCities: opts.comboCities });
@@ -32,6 +37,8 @@ export function createRetiredMatcher(opts = {}) {
     // True moves answered by vercel.json, not deletions: /detox-centers/{state}
     // is the state's detox page under an older address.
     if (/^\/detox-centers\/[a-z-]+$/.test(p)) return false;
+    // Treatment x city pages rebuilt with original content where distinct.
+    if (BUILT_TREATMENT_CITY.has(p)) return false;
     if (consolidator.matches(p)) return true;
     if (RETIRED_LITERALS.has(p)) return true;
     if (p.startsWith("/resources/") && RETIRED_RESOURCES.has(p.slice(11))) return true;
