@@ -20,8 +20,11 @@ Found while auditing prerendered pages that are in no sitemap: **86 `/resources/
 ### Also: county hubs with listings join the sitemap
 The same audit: **202 county hubs in no sitemap, 163 of them listing facilities** (checked live as Googlebot; all 200, indexable). The batch 7 sitemap step now also adds every county hub whose page lists facilities (`generate:county-pages` writes them with their listings before the sitemap step). Local build run: 968 city and county hubs list facilities; 714 were missing (555 city, 159 county); **sitemap 3,140 URLs**, coverage floor raised to match.
 
+### Also: city names with an apostrophe match their listings everywhere
+Batch 7's live check: `/rehab-centers/idaho/coeur-d-alene` still showed "No facilities listed yet" to visitors and crawlers. The facility records the city as "Coeur D Alene", the hub as "Coeur d'Alene", and `normalizeCityName` keeps apostrophes, so the SPA's `citiesMatch` failed (the build's injector only matched through its slug fallback). `citiesMatch`, `cityInList` and `cityMatchKey` now compare names with apostrophes and spaces ignored ("Coeur d'Alene" = "Coeur D Alene", "Lee's Summit" = "Lees Summit"); `normalizeCityName` itself is unchanged. Live data, all 1,103 hubs: **591 list facilities (585), and the facilities the build puts on each hub's crawler page equal the ones the SPA shows on every hub (0 mismatches).**
+
 ### Validation (local)
-`vitest run` 64 files / 1,187 passed: new cases for missing city/county hubs and alternate spellings, and a check that no existing hub (1,500+) is ever redirected; the middleware suite's "non-prerendered dynamic slug" examples moved to a non-location path. `check:internal-links`, `check:redirect-parity`, `check:public-navigation`: pass.
+`vitest run` 64 files / 1,188 passed (new apostrophe/space cases in `locationTruth.test.ts`): new cases for missing city/county hubs and alternate spellings, and a check that no existing hub (1,500+) is ever redirected; the middleware suite's "non-prerendered dynamic slug" examples moved to a non-location path. `check:internal-links`, `check:redirect-parity`, `check:public-navigation`: pass.
 
 ---
 

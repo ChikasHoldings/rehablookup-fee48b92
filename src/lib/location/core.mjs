@@ -214,20 +214,31 @@ export function normalizeCityName(name) {
   return tokens.join(" ");
 }
 
+/**
+ * Comparison form of a city name: normalized, then apostrophes and spaces
+ * dropped. Facility records and hub names spell the same city differently
+ * ("Coeur D Alene" vs "Coeur d'Alene", "Lees Summit" vs "Lee's Summit"), and
+ * no single apostrophe rule fits both; ignoring apostrophes and spaces does.
+ * Distinct cities never differ only by spaces or apostrophes.
+ */
+function compactCityName(name) {
+  return normalizeCityName(name).replace(/['\u2019`\s]+/g, "");
+}
+
 /** True when two city names refer to the same city after normalization. */
 export function citiesMatch(a, b) {
-  const na = normalizeCityName(a);
-  const nb = normalizeCityName(b);
+  const na = compactCityName(a);
+  const nb = compactCityName(b);
   if (!na || !nb) return false;
   return na === nb;
 }
 
 /** True when `cityNeedle` matches ANY city in `cityHaystack`. */
 export function cityInList(cityNeedle, cityHaystack) {
-  const needle = normalizeCityName(cityNeedle);
+  const needle = compactCityName(cityNeedle);
   if (!needle) return false;
   for (const candidate of cityHaystack) {
-    if (normalizeCityName(candidate) === needle) return true;
+    if (compactCityName(candidate) === needle) return true;
   }
   return false;
 }
@@ -237,11 +248,12 @@ export function cityInList(cityNeedle, cityHaystack) {
  * Published city-page URLs are unchanged: `/rehab-centers/missouri/
  * st-charles` keeps its slug. What changes is that both the page slug
  * and the facility's recorded city fold to the same key
- * ("saint-charles"), so the page finds its facilities. No redirects, no
- * slug migration.
+ * ("saintcharles"), so the page finds its facilities. No redirects, no
+ * slug migration. Same compact form as citiesMatch(), so the build's
+ * crawler pages and the SPA always agree on which facilities a city has.
  */
 export function cityMatchKey(name) {
-  return normalizeCityName(name).replace(/\s+/g, "-");
+  return compactCityName(name);
 }
 
 /** Match key for a value that arrived as a URL slug ("st-charles"). */
