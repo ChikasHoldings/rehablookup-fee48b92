@@ -294,7 +294,7 @@ export default function middleware(request: Request) {
 
   // Thin template families → one 301 to the best existing page, for every
   // client (crawlers and visitors alike).
-  const consolidated = CONSOLIDATOR.target(pathname);
+  const consolidated = CONSOLIDATOR.target(pathname) ?? CONSOLIDATOR.nearestHub(pathname);
   if (consolidated && consolidated !== (pathname.replace(/\/+$/, "") || "/")) {
     const target = new URL(consolidated, url);
     return new Response(null, { status: 301, headers: { Location: target.toString(), "Cache-Control": "public, max-age=3600" } });

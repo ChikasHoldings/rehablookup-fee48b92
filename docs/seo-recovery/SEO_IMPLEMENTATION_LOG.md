@@ -4,6 +4,21 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-28 · Phase 1 batch 8 · missing location hubs answer with a 301, not a 404
+
+**Owner request:** "continue fixing".
+
+### What production showed (Vercel observability, 404s on `/rehab-centers/{state}/{city}`)
+ClaudeBot 2,139 (11-25), Amazonbot 705 (11-28, still going), PerplexityBot 101, and others: requests for city hubs that do not exist. Facility profiles linked `/rehab-centers/{state}/{city}` for every facility city until batch 5, but hubs exist only for the cities in `locationSeoData`; batch 5 stopped the links, but crawlers keep the URLs and every request is a 404 that throws the link away.
+
+### Change
+`consolidation.mjs` gains `nearestHub()`, used by the middleware after the consolidation rules: a `/rehab-centers/{state}/{city}` or `/rehab-centers/{state}/county/{c}` path **with no page of its own** answers with a 301 to the city's hub under its real slug (`arlington` → `arlington-tx`, `saint-petersburg` → `st-petersburg`), else the state hub (a missing county → the state hub). It never fires for a path that has a page (all 1,103 SPA city hubs and 465 SPA county hubs are prerendered, checked), and it is not part of `target()`/`matches()`, so the sitemap and the SPA are unaffected. Of the 2,030 city URLs the profiles used to link: 478 are real hubs (untouched), **107 → their city hub, 1,444 → the state hub**, 1 (no state hub) unchanged.
+
+### Validation (local)
+`vitest run` 64 files / 1,187 passed: new cases for missing city/county hubs and alternate spellings, and a check that no existing hub (1,500+) is ever redirected; the middleware suite's "non-prerendered dynamic slug" examples moved to a non-location path.
+
+---
+
 ## 2026-11-28 · Phase 1 batch 7 · city hubs: show their listings to crawlers, list them in the sitemap
 
 **Owner request:** "continue fixing". Found while checking batch 6's redirect targets.
