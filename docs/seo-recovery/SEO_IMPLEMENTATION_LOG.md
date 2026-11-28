@@ -4,6 +4,71 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-28 · Build phase 2 · treatment x city pages where distinct, guide drafts (PR #101; migration 20261128000200)
+
+**Owner decision:** build treatment x city pages only "where distinct".
+
+### Treatment x city pages (93)
+* **Rule** (`src/lib/seo/treatmentCity.mjs`, shared by the build, the deleted-page matcher, the SPA and the tests): a page exists when the city has ≥ 3 programs whose records list the care, and they are ≤ 80% of the city's listings. Above that share, the city hub is already that page.
+  * Matching reads recorded services and facility type only.
+  * Result: detox in 27 cities and dual diagnosis in 66.
+  * Residential has 0 qualifying cities. Outpatient is skipped because it would duplicate the hubs. MAT (83 cities) has no state page at this path yet.
+* **Build step** `generate:treatment-city-pages` runs before `remove-retired-pages`. It writes `src/data/treatmentCityPages.mjs` and the prerendered HTML: matching programs, counts, links to the city hub and the state page, and the state agency. Pages appear and disappear with the listings.
+* **Routing:** `retired.mjs` keeps exactly the built pages; every other `/treatment-types/{type}/{state}/{city}` stays 410. There are SPA routes for the detox and dual diagnosis city pages; anything not built renders not-found.
+* **Linking:** the sitemap lists them, and the state treatment pages' city breakdown links a city's own page.
+* **CI fix:** `locationSeoData` lists Winston-Salem and Mansfield twice, which produced duplicate sitemap URLs. The generator and the sitemap step now dedupe.
+
+### Guide drafts for medical review (not published)
+Three drafts are in `blog_articles` with `status = 'draft'`: ASAM levels of care, Medicare coverage of substance use treatment, and state-funded treatment.
+* They fill gaps; the roadmap's comparison guides already exist as published articles.
+* Row-level security and every reader expose only published articles. The anonymous API returns nothing for the three slugs.
+* Reviewer, review date and `published_at` are empty.
+* Claims to verify and the review steps: `GUIDE_DRAFTS_FOR_REVIEW.md`.
+
+### Deployment record (PR #101)
+* PR #101 squash-merged as `d184d34`; production was live at 23:39 UTC.
+* Verified on production:
+  * all 93 built pages return 200 for Googlebot and a browser, each with an h1 and its listings (≥ 3 `/center/` links);
+  * combinations that are not built return 410 for both: Bakersfield detox, Houston outpatient, Houston residential, an unknown city, luxury × state;
+  * the live `sitemap.xml` lists all 93 with no duplicate URLs;
+  * the Texas detox state page links the Houston detox page.
+* No runtime errors after deploy.
+
+## 2026-11-28 · Build phase 1 · original content for hubs and state treatment pages; crawler fixes (PR #100)
+
+**Owner decisions:**
+* State treatment pages stay, carry original content, and fill in as facilities join.
+* "Most rehab centers … accept major insurance plans" stays: it is true for the industry, and SAMHSA records simply lack per-facility carrier data.
+
+### What shipped
+* **City and county hubs:** "What the N listed programs in X offer". These are counts over the hub's own listings from the facility services, insurance, age-group and accreditation tables, e.g. Houston "14 of 20 accept Medicaid". Nothing shows below 2 listings, and commercial carriers are never summarised.
+* **State treatment pages:**
+  * no fallback to unrelated facilities; it had listed non-matching programs on 98 pages;
+  * canonical matching;
+  * a real count and a city breakdown;
+  * an honest empty state listing neighbouring states that have the care;
+  * the alcohol and drug pages list every program in the state and say so.
+* **State agency on every hub and state treatment page:** SAMHSA's State Agencies directory (`src/data/stateSubstanceAgencies.json`, refreshed with `npm run fetch:state-agencies`). It covers 50 states plus DC: agency, website, phone, helpline and crisis page. The SPA component and `inject-state-resources` cover all 1,767 prerendered hubs.
+* **Broken-route crawler workflow** (re-enabled by the owner):
+  * Node 22 (`.nvmrc`), because the generators need `--experimental-strip-types`;
+  * the live crawl reads the deployed sitemaps, because the committed copies listed deleted pages;
+  * the committed generator output is refreshed (1,260 files) so the offline PR gate reads what ships.
+* **Trust wording:** "Verified Programs" badges and "Browse verified … facilities" are removed, and `check:trust-claims` now flags both.
+
+### Deployment record
+* PR #100 squash-merged as `ce095c7`; production was live at 20:56 UTC.
+* Verified as Googlebot on production:
+  * Houston and Harris County show the facts block and the Texas agency;
+  * Ketchikan shows the Alaska agency and no facts block (1 listing);
+  * Alabama residential shows the honest empty state, the neighbouring states and the Alabama agency;
+  * Texas detox shows the count and city breakdown;
+  * Texas alcohol shows "Every substance use treatment program listed in Texas";
+  * Spokane (no listings) shows the restored insurance sentence;
+  * deleted pages still return 410.
+* No runtime errors after deploy.
+
+---
+
 ## 2026-11-28 · Phase 1 batch 9 · delete the thin pages: 410 Gone, no redirects, no noindex
 
 **Owner decision (2026-11-28):** "the point of these fixes is not to redirect, we have to delete the pages that are not useful … then build others that are useful with original contents. So no redirect, no noindex. It's either we build them correctly or delete them." Follow-up answers: keep redirects only where the same content moved to a new address; build the hubs with listings, the empty hubs, the state treatment pages, treatment × city pages where the listings are distinct, and original guides (drafts for the medical reviewer). This replaces the 301 approach of batches 5–8.
