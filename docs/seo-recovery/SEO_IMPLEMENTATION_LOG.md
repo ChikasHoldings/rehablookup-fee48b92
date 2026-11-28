@@ -4,6 +4,24 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-28 · Phase 1 batch 7 · city hubs: show their listings to crawlers, list them in the sitemap
+
+**Owner request:** "continue fixing". Found while checking batch 6's redirect targets.
+
+### What was wrong (checked live as Googlebot, 2026-11-28)
+* **102 city hubs showed 0 listings to crawlers although their city has listings.** Their slug carries a state suffix where a city name repeats across states (`madison-al`, `aurora-co`, `peoria-il`, `gainesville-ga`) or differs from the name (`coeur-d-alene`). `inject-city-facility-inventory` keyed the page by its slug, so it found no facility; visitors saw the listings (CityPage matches the hub's city name), crawlers saw an empty page, and the snapshot step skipped those hubs because their crawler page listed nothing.
+* **The sitemap listed 30 city hubs** (a hard-coded list in the `sitemap-facilities` edge function); 555 other hubs with listings, now also the targets of the consolidated city combos, were reachable only by links.
+
+### Changes
+* `inject-city-facility-inventory`: a hub page is matched by its own city name from `locationSeoData` (the same matching core the SPA uses), falling back to the slug as before. Live data: **585 hubs list facilities (484 before, +101), 1,656 facility links (1,459)**; the 484 that matched before get the identical set; none lost or changed.
+* `generate-sitemaps`: every city hub whose page lists facilities is added to `sitemap.xml` (read from the page itself after injection, the rule the snapshot step uses). Hubs without a listing stay out. **2,426 → 2,981 URLs** (+555 hubs); coverage floor raised to 2,981 so losing them fails the build.
+* New `city-hub-inventory-match` test (state-suffixed slug, punctuation, plain slug, no listings).
+
+### Validation (local)
+* `vitest run` 64 files / 1,172 passed. Local inject + sitemap run: 585 hubs, 555 added; `madison-al` listed, `allen` (no listing) not; `check-sitemap-coverage` passes; the `validate-sitemap-robots` orphan warning drops from 1,755 to 1,200.
+
+---
+
 ## 2026-11-28 · Phase 1 batch 6 · 301 consolidation of the thin template families
 
 **Owner decision (2026-11-28):** "301-consolidate all" — every thin template family in `SEO_REMOVAL_PLAN.md` waves A–C is answered with a 301 to its real equivalent and removed from the sitemaps. No 404/410. Reversible by reverting the PR. Wave D (city/county hub merges) is not part of it.

@@ -613,6 +613,47 @@ async function ensureFacilityHtmlInSitemap() {
   );
 }
 
+/**
+ * Every city hub that lists facilities belongs in sitemap.xml. The sitemap
+ * edge function lists only a fixed set of 30 major cities, so ~550 hubs with
+ * listings (and the targets of the consolidated city combos) were reachable
+ * only through links. Hubs without a listing stay out: they are thin until
+ * real inventory exists there.
+ *
+ * "Lists facilities" is read from the page itself (inject:city-inventory runs
+ * before this script, in the build and in CI), the same rule the crawler
+ * snapshot step uses, so the sitemap advertises exactly the hubs whose page
+ * shows listings.
+ */
+async function ensureCityHubsInSitemap(prerenderedPaths) {
+  const cityRoot = path.join(publicDir, "rehab-centers");
+  const withListings = [];
+  for (const state of await readdir(cityRoot, { withFileTypes: true }).catch(() => [])) {
+    if (!state.isDirectory()) continue;
+    for (const file of await readdir(path.join(cityRoot, state.name))) {
+      if (!file.endsWith(".html")) continue;
+      const html = await readFile(path.join(cityRoot, state.name, file), "utf8");
+      if (html.includes('href="/center/')) withListings.push(`/rehab-centers/${state.name}/${file.slice(0, -5)}`);
+    }
+  }
+  const mainPath = path.join(publicDir, "sitemap.xml");
+  let xml = await readFile(mainPath, "utf8");
+  const listed = new Set(
+    [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => (urlPath(m[1]) || "").replace(/\/$/, "")),
+  );
+  const add = withListings
+    .filter((p) => prerenderedPaths.has(p) && !listed.has(p) && !isRedirectSource(p) && !pathIsRobotsBlocked(p))
+    .sort();
+  console.log(`[sitemap] city hubs: ${withListings.length} list facilities; adding ${add.length} missing from sitemap.xml`);
+  if (add.length === 0) return;
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const blocks = add
+    .map((p) => `  <url>\n    <loc>${CANONICAL_HOST}${p}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.70</priority>\n  </url>`)
+    .join("\n");
+  xml = xml.replace(/\s*<\/urlset>\s*$/, `\n${blocks}\n</urlset>\n`);
+  await writeFile(mainPath, xml, "utf8");
+}
+
 async function main() {
   await mkdir(publicDir, { recursive: true });
 
@@ -623,6 +664,8 @@ async function main() {
   for (const target of targets) {
     await generateSitemapFile(target, prerenderedPaths, stats);
   }
+
+  await ensureCityHubsInSitemap(prerenderedPaths);
 
   // Guarantee every static /center/*.html mirror has a sitemap entry — see
   // the function note. Must run after the facilities sitemap is written.
