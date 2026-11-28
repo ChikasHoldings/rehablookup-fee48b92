@@ -1,0 +1,61 @@
+#!/usr/bin/env node
+/**
+ * Deleted pages have no HTML file (owner decision 2026-11-28: "build them
+ * correctly or delete them"; src/lib/seo/retired.mjs).
+ *
+ *   node --experimental-strip-types scripts/remove-retired-pages.mjs
+ *       Deletes every public/**.html whose clean URL is in a deleted family.
+ *       Runs in build:vercel right after the last HTML generator, so a
+ *       generator that still writes such a page cannot ship it.
+ *   node --experimental-strip-types scripts/remove-retired-pages.mjs --check [--root dist]
+ *       Fails (exit 1) if any such file exists. Part of validate:blocking.
+ */
+import { readdirSync, unlinkSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRetiredMatcher } from "../src/lib/seo/retired.mjs";
+import { topCities } from "../src/data/seoPageConfig.ts";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const args = process.argv.slice(2);
+const CHECK = args.includes("--check");
+const rootArg = args.includes("--root") ? args[args.indexOf("--root") + 1] : "public";
+const dir = path.resolve(ROOT, rootArg);
+
+const isRetired = createRetiredMatcher({
+  comboCities: new Map(topCities.map((c) => [c.slug, { stateSlug: c.stateSlug }])),
+});
+
+/** Clean URL of an HTML file, as the prerender manifest computes it. */
+function urlPathOf(file) {
+  let rel = file.slice(dir.length).replace(/\\/g, "/");
+  if (rel.endsWith("/index.html")) rel = rel.slice(0, -"/index.html".length) || "/";
+  else rel = rel.slice(0, -".html".length);
+  return rel || "/";
+}
+
+const found = [];
+(function walk(d) {
+  for (const entry of readdirSync(d, { withFileTypes: true })) {
+    const full = path.join(d, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === "assets" || entry.name === "node_modules") continue;
+      walk(full);
+    } else if (entry.name.endsWith(".html") && isRetired(urlPathOf(full))) {
+      found.push(full);
+    }
+  }
+})(dir);
+
+if (CHECK) {
+  if (found.length > 0) {
+    console.error(`✗ check-retired-pages: ${found.length} deleted page(s) still have an HTML file in ${rootArg}/, e.g.:`);
+    for (const f of found.slice(0, 10)) console.error(`  ${path.relative(ROOT, f)}`);
+    console.error("A generator is writing a deleted family; deleted pages must not ship (src/lib/seo/retired.mjs).");
+    process.exit(1);
+  }
+  console.log(`✓ check-retired-pages: no deleted page has an HTML file in ${rootArg}/`);
+} else {
+  for (const f of found) unlinkSync(f);
+  console.log(`[retired-pages] removed ${found.length} HTML file(s) of deleted pages from ${rootArg}/`);
+}

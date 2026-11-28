@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { discoverPrerenderedPaths } from "./lib/prerender-discovery.mjs";
 import { readFacilityManifest } from "./_facility-data.mjs";
-import { createConsolidator } from "../src/lib/seo/consolidation.mjs";
+import { createRetiredMatcher } from "../src/lib/seo/retired.mjs";
 import { topCities } from "../src/data/seoPageConfig.ts";
 
 // Vercel-redirect sources must NEVER ship in the sitemap. Listing a URL
@@ -45,17 +45,16 @@ const { REDIRECT_SOURCES, REDIRECT_SOURCE_PATTERNS } = (() => {
 
 // A normalized (lowercase, no trailing slash) path is a redirect source if it
 // matches a literal source OR any parameterized/wildcard source pattern.
-// Pages in a consolidated template family 301 from the middleware
-// (src/lib/seo/consolidation.mjs, owner-approved 2026-11-28), so they are
-// redirect sources too. The combo city list is the one the combos were
+// Deleted pages (src/lib/seo/retired.mjs, 2026-11-28) answer 410 Gone and
+// never ship in a sitemap. The combo city list is the one the combos were
 // generated for; it also keeps /{treatment}-in-usa content pages listed.
-const CONSOLIDATOR = createConsolidator({
+const isRetired = createRetiredMatcher({
   comboCities: new Map(topCities.map((c) => [c.slug, { stateSlug: c.stateSlug }])),
 });
 const isRedirectSource = (normPath) =>
   REDIRECT_SOURCES.has(normPath) ||
   REDIRECT_SOURCE_PATTERNS.some((rx) => rx.test(normPath)) ||
-  CONSOLIDATOR.matches(normPath);
+  isRetired(normPath);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

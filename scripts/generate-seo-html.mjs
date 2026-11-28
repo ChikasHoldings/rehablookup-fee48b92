@@ -17,8 +17,14 @@ import { fileURLToPath } from "node:url";
 import { fetchAllFacilities, groupByState, renderFacilityList } from "./_facility-data.mjs";
 import { seoStyles, seoHeader, seoCtaStrip, seoFooter } from "./_seo-page-shell.mjs";
 import { createConsolidator } from "../src/lib/seo/consolidation.mjs";
+import { createRetiredMatcher } from "../src/lib/seo/retired.mjs";
 
 const CONSOLIDATOR = createConsolidator();
+// Combo city list (topCities is defined further down; resolved lazily).
+let retiredMatcher = null;
+const IS_RETIRED = (p) => (retiredMatcher ??= createRetiredMatcher({
+  comboCities: new Map(topCities.map((c) => [c.slug, { stateSlug: stateToSlug(c.state) }])),
+}))(p);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -336,6 +342,9 @@ function generatePage({ urlPath, title, metaTitle, metaDescription, h1, content,
 // ============================================================
 
 async function writePage(filePath, html) {
+  // Deleted pages (src/lib/seo/retired.mjs) are never written.
+  const urlPath = "/" + path.relative(publicDir, filePath).replace(/\\/g, "/").replace(/(\/index)?\.html$/, "");
+  if (IS_RETIRED(urlPath)) return;
   const dir = path.dirname(filePath);
   await mkdir(dir, { recursive: true });
   // With vercel.json `cleanUrls: true` + `trailingSlash: false`, Vercel serves
@@ -413,8 +422,8 @@ async function generateSubstancePages() {
 }
 
 // --- Near Me Pages ---
-// /{topic}-near-me/{state} pages are consolidated (301, 2026-11-28) into the
-// state topic page or the state hub, so link those directly, one per state.
+// /{topic}-near-me/{state} pages are deleted (410, 2026-11-28); link the state
+// topic page or the state hub that covers the topic, one per state.
 function nearMeStateLinks(nm) {
   const seen = new Set();
   const items = [];
@@ -733,8 +742,8 @@ async function generateCityPages() {
         description: `Addiction treatment centers in ${city.city}, ${city.stateAbbr}`,
         url: `${BASE_URL}/rehab-centers/${stateSlug}/${city.slug}`,
       }],
-      // Treatment × city combos are consolidated into this hub (301, 2026-11-28),
-      // so link the state-level treatment pages instead of the combos.
+      // Treatment × city combos are deleted (410, 2026-11-28), so link the
+      // state-level treatment pages instead.
       relatedLinks: treatmentTypes
         .filter((tt) => STATE_TREATMENT_PAGE[tt.slug])
         .map((tt) => ({ title: `${tt.label} in ${city.state}`, href: `/treatment-types/${STATE_TREATMENT_PAGE[tt.slug]}/${stateSlug}` })),

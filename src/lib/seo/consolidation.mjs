@@ -98,44 +98,11 @@ export function createConsolidator(opts = {}) {
     return null;
   }
 
-  /**
-   * The hub to send a request for a location hub that does not exist to, or
-   * null. Facility profiles linked /rehab-centers/{state}/{city} for every
-   * city until 2026-11-28 (batch 5), but hubs exist only for the cities in
-   * locationSeoData, so crawlers keep requesting ~1,550 missing ones.
-   * Tries the city's hub under its real slug (`arlington` → `arlington-tx`,
-   * `saint-charles` → `st-charles`), else the state hub; a missing county hub
-   * goes to the state hub. Only for paths with no page of their own, so it
-   * never shadows a real hub, and it is NOT part of target()/matches(): the
-   * sitemap and the SPA are unaffected. Needs a real `exists`.
-   */
-  function nearestHub(rawPath) {
-    const p = String(rawPath || "").toLowerCase().replace(/\/+$/, "") || "/";
-    const m = /^\/rehab-centers\/([a-z-]+)\/(?:county\/([a-z0-9-]+)|([a-z0-9-]+))$/.exec(p);
-    if (!m || !isState(m[1]) || m[3] === "county" || m[3] === "articles" || exists(p)) return null;
-    const [, s, county, city] = m;
-    const t = county
-      ? countyHub(s, county)
-      : firstExisting(...spellingVariants(city).flatMap((c) => [`/rehab-centers/${s}/${c}`, `/rehab-centers/${s}/${c}-${STATE_ABBR[s]}`])) ?? stateHub(s);
-    return t && t !== p ? t : null;
-  }
-
   return {
     target,
     /** True when the path belongs to a consolidated family (never list it in a sitemap). */
     matches: (path) => target(path) !== null,
-    nearestHub,
   };
-}
-
-/** A city slug and its common alternate spellings (saint/st, mount/mt, fort/ft). */
-function spellingVariants(slug) {
-  const out = new Set([slug]);
-  for (const [a, b] of [["saint-", "st-"], ["mount-", "mt-"], ["fort-", "ft-"]]) {
-    if (slug.startsWith(a)) out.add(b + slug.slice(a.length));
-    if (slug.startsWith(b)) out.add(a + slug.slice(b.length));
-  }
-  return [...out];
 }
 
 /**

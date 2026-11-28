@@ -7,7 +7,7 @@ export const locationHubs = createLocationHubResolver(statesData);
 /**
  * "Explore nearby cities" links to the city hubs of the given cities, in order,
  * skipping cities that have no hub. Treatment × city combo pages were
- * consolidated into the city hubs (301, 2026-11-28), so link the hub directly.
+ * deleted (410, 2026-11-28), so link the city hub directly.
  */
 export function cityHubLinks(
   cities: ReadonlyArray<{ city: string; stateSlug: string; stateAbbr: string }>,

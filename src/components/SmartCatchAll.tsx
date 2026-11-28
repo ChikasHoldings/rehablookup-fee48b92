@@ -38,7 +38,6 @@ const BestInStatePage = lazy(() => import("@/pages/seo/BestInStatePage"));
 const ListYourFacilityState = lazy(() => import("@/pages/provider-guides/ListYourFacilityState"));
 const ListYourFacilityCity = lazy(() => import("@/pages/provider-guides/ListYourFacilityCity"));
 const ForProvidersState = lazy(() => import("@/pages/provider-guides/ForProvidersState"));
-const CityTreatmentPage = lazy(() => import("@/pages/seo/CityTreatmentPage"));
 const CityProviderPage = lazy(() => import("@/pages/provider-guides/CityProviderPage"));
 const CityTreatmentProviderPage = lazy(() => import("@/pages/provider-guides/CityTreatmentProviderPage"));
 const CityInsuranceProviderPage = lazy(() => import("@/pages/provider-guides/CityInsuranceProviderPage"));
@@ -264,15 +263,11 @@ export function SmartCatchAll() {
     );
   }
 
-  // City+Treatment combo pages (e.g., /alcohol-rehab-in-los-angeles)
+  // City+Treatment combo pages (/alcohol-rehab-in-los-angeles) were deleted
+  // on 2026-11-28 (the middleware answers 410 Gone; src/lib/seo/retired.mjs).
+  // The /{treatment}-in-usa content pages have their own routes.
   if (CITY_TREATMENT_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
-    return (
-      <PublicRouteGuard>
-        <Suspense fallback={<RouteLoadingFallback />}>
-          <CityTreatmentPage />
-        </Suspense>
-      </PublicRouteGuard>
-    );
+    return <NotFound />;
   }
 
   // City Provider Pages (e.g., /get-more-patients-in-los-angeles-california)
