@@ -26,6 +26,10 @@ Batch 7's live check: `/rehab-centers/idaho/coeur-d-alene` still showed "No faci
 ### Validation (local)
 `vitest run` 64 files / 1,188 passed (new apostrophe/space cases in `locationTruth.test.ts`): new cases for missing city/county hubs and alternate spellings, and a check that no existing hub (1,500+) is ever redirected; the middleware suite's "non-prerendered dynamic slug" examples moved to a non-location path. `check:internal-links`, `check:redirect-parity`, `check:public-navigation`: pass.
 
+### Deployment record
+* **Merged:** PR #96, squash `94ec582ab3` (SEO Validators green; preview `dpl_BrGfizWNwCLDLF4ELZ2aZNBs74Zs`; the previous preview `dpl_GmWAKVP2vU6NgHuPU1FfMikbqKhF` rendered 2,361/2,375 snapshots, county hubs 582 (438), city hubs 585, same 14 mirrored client redirects, every guard passed).
+* **Production** READY 2026-11-28 ~16:43 UTC. Live check as Googlebot: **79/79** stub resource URLs → one 301 → a 200 page; `/rehab-centers/california/lodi` → `/rehab-centers/california`, `/rehab-centers/missouri/saint-charles` → `/rehab-centers/missouri/st-charles`, a missing county → the state hub; 60 sampled old profile city URLs: 15 real hubs (200), 45 one 301 → a 200 hub (5 city hub, 40 state hub), 0 failures; real hubs untouched; `/rehab-centers/idaho/coeur-d-alene` lists its facility; `sitemap.xml` **3,140 URLs** (578 county hubs). Runtime errors (1 h): none.
+
 ---
 
 ## 2026-11-28 · Phase 1 batch 7 · city hubs: show their listings to crawlers, list them in the sitemap
@@ -44,6 +48,10 @@ Batch 7's live check: `/rehab-centers/idaho/coeur-d-alene` still showed "No faci
 
 ### Validation (local)
 * `vitest run` 64 files / 1,178 passed. Local inject + sitemap run: 585 hubs, 555 added; `madison-al` listed, `allen` (no listing) not; `check-sitemap-coverage` passes; the `validate-sitemap-robots` orphan warning drops from 1,755 to 1,200.
+
+### Deployment record
+* **Merged:** PR #95, squash `01bb541f2b` (SEO Validators green; preview `dpl_E1m3TMaMsvfhk5ch1fTBc9fiq81h`; `dpl_26xxrFtvn1XkeuyZRDQwabcUBBKP` rendered city hubs 585/585 (484), 2,217/2,231 snapshots, every guard passed).
+* **Production** READY 2026-11-28 ~16:10 UTC. Live: `/rehab-centers/alabama/madison-al` and `/colorado/aurora-co` list their facilities (0 before); `/drug-rehab-near-me/new-york/new-york` → `/rehab-centers/new-york/new-york-city` in one hop; `sitemap.xml` 2,981 URLs. Re-run of batch 6's check (20 URLs per family): 300 single 301s, 146 targets all 200 + indexable + self-canonical, 0 failures.
 
 ---
 
