@@ -52,6 +52,7 @@ export const BANNED = [
   [/largest verified rehab directory/i, "unsupported directory-size / verification claim"],
   // 2026-11-28: hero badges and subtitles ("Verified Programs", "verified, accredited programs").
   [/\bVerified Programs\b/, "listings are not verified", { publicOnly: true }],
+  [/\bbrowse verified\b/i, "listings are not verified", { publicOnly: true }],
   [/verified,\s+accredited programs/i, "listings are not independently verified", { publicOnly: true }],
   [/Verified facilities receive \d/i, "unsupported verified-listing statistic"],
   [/Each accreditation is independently reviewed by our team/i, "accreditations are not independently reviewed"],

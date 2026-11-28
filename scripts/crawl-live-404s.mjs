@@ -43,14 +43,34 @@ const USER_AGENT = process.env.USER_AGENT || "RehabLookupCrawlBot/1.0 (+https://
 
 const HEALTHY_CODES = new Set([200, 301, 302, 308]);
 
-function loadSitemapUrls() {
-  const files = readdirSync(PUBLIC_DIR).filter((f) => /^sitemap.*\.xml$/.test(f));
+/**
+ * Sitemap URLs to crawl. The deployed sitemaps are the source of truth: the
+ * build regenerates public/sitemap*.xml, so the committed copies can lag the
+ * site (they listed thousands of pages deleted on 2026-11-28, which answer
+ * 410 by design). Falls back to the local files only when the deployed
+ * sitemap index cannot be read.
+ */
+async function loadSitemapUrls() {
   const urls = new Set();
-  for (const f of files) {
-    const xml = readFileSync(join(PUBLIC_DIR, f), "utf8");
-    for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-      urls.add(m[1].trim());
+  const locs = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+  try {
+    const res = await fetch(`${BASE_URL}/sitemap-index.xml`, { headers: { "user-agent": USER_AGENT } });
+    if (!res.ok) throw new Error(`sitemap-index.xml ${res.status}`);
+    for (const child of locs(await res.text())) {
+      const target = rewriteToBase(child);
+      const r = target && (await fetch(target, { headers: { "user-agent": USER_AGENT } }));
+      if (!r || !r.ok) throw new Error(`${child} ${r?.status}`);
+      for (const u of locs(await r.text())) urls.add(u);
     }
+    if (urls.size > 0) {
+      console.log(`Sitemap source: ${BASE_URL}/sitemap-index.xml (deployed)`);
+      return [...urls];
+    }
+  } catch (e) {
+    console.warn(`Deployed sitemaps unreadable (${e.message}); falling back to public/sitemap*.xml`);
+  }
+  for (const f of readdirSync(PUBLIC_DIR).filter((f) => /^sitemap.*\.xml$/.test(f))) {
+    for (const u of locs(readFileSync(join(PUBLIC_DIR, f), "utf8"))) urls.add(u);
   }
   return [...urls];
 }
@@ -186,7 +206,7 @@ function renderReport({ baseUrl, total, sampled, buckets, durationMs }) {
 
 (async () => {
   const t0 = Date.now();
-  const all = loadSitemapUrls();
+  const all = await loadSitemapUrls();
   if (all.length === 0) {
     console.error("No sitemap URLs found under public/sitemap*.xml");
     process.exit(2);

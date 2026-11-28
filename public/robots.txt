@@ -1,6 +1,7 @@
 # =============================================================================
 # robots.txt for RehabLookup
 # https://rehablookup.com
+# Last updated: 2026-11-28 — sitemap regenerated; 5685 URLs included (filtered from 39023). Prerender coverage: hybrid <path>.html + <path>/index.html.
 # Last updated: 2026-11-23 — AI search access: added explicit Allow groups for
 #   the AI search/assistant agents that were missing (Perplexity-User,
 #   Claude-SearchBot, Claude-User, DuckAssistBot, Applebot-Extended,

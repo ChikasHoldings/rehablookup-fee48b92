@@ -12,6 +12,9 @@ import { SEO } from "@/components/SEO";
 import { TreatmentCenterCard } from "@/components/cards/TreatmentCenterCard";
 import { LandingFeaturedSection } from "@/components/featured/LandingFeaturedSection";
 import { useFacilityChildData } from "@/hooks/useFacilityChildData";
+import { computeLocationFacts } from "@/lib/seo/locationFacts";
+import { LocationFacts } from "@/components/seo/LocationFacts";
+import { StateResources } from "@/components/seo/StateResources";
 import { useStaticFacilities } from "@/hooks/useStaticFacilities";
 import { citiesMatch } from "@/lib/cityNameMatch";
 
@@ -134,8 +137,13 @@ const CityPage = () => {
 
   // Batched lookup of services/insurance/age_groups/accreditations for
   // every facility on this page — 4 IN-list queries instead of 4×N.
-  const cardIds = useMemo(() => cityCenters.slice(0, 12).map((c) => c.id), [cityCenters]);
+  // All listings (not only the 12 cards): the hub's facts count every one.
+  const cardIds = useMemo(() => cityCenters.slice(0, 300).map((c) => c.id), [cityCenters]);
   const { data: childData } = useFacilityChildData(cardIds);
+  const facts = useMemo(
+    () => (childData ? computeLocationFacts(cityCenters.slice(0, 300), childData) : null),
+    [childData, cityCenters],
+  );
 
   if (!stateData || !cityData) {
     // Render NotFound in place instead of soft-redirecting to /rehab-centers
@@ -443,6 +451,9 @@ const CityPage = () => {
           )}
         </div>
       </section>
+
+      <LocationFacts facts={facts} place={`${cityData.name}, ${stateData.abbreviation}`} />
+      <StateResources stateName={stateData.name} place={cityData.name} />
 
       {/* Trust signals — compact dense row (matches StatePage) */}
       <section className="border-b bg-secondary/30 py-6">

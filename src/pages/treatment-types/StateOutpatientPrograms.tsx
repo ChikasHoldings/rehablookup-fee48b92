@@ -128,9 +128,9 @@ const StateOutpatientPrograms = () => {
       </section>
 
       <StateFacilitiesSection stateName={stateName} stateSlug={stateSlug!} abbreviation={abbreviation}
-        treatmentFilter={["outpatient", "IOP", "PHP"]}
+        careFilter="outpatient" careLabel="outpatient treatment" typeSlug="outpatient-programs"
         heading={`Outpatient Programs in ${stateName}`}
-        subheading={`Browse verified outpatient treatment facilities across ${stateName}`} />
+        subheading={`Programs in ${stateName} whose records list outpatient, intensive outpatient (IOP) or partial hospitalization (PHP) care.`} />
 
       {sections.map((section, idx) => (
         <section key={idx} className={`py-12 md:py-16 ${idx % 2 === 0 ? "bg-muted/30" : ""}`}>

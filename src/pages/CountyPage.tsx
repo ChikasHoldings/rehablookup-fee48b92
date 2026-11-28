@@ -6,6 +6,10 @@ import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
 import { ResponsiveListingGrid } from "@/components/listings/ResponsiveListingGrid";
 import { useStaticFacilities } from "@/hooks/useStaticFacilities";
+import { useFacilityChildData } from "@/hooks/useFacilityChildData";
+import { computeLocationFacts } from "@/lib/seo/locationFacts";
+import { LocationFacts } from "@/components/seo/LocationFacts";
+import { StateResources } from "@/components/seo/StateResources";
 import { cityInList } from "@/lib/cityNameMatch";
 import { getStateBySlug } from "@/data/locationSeoData";
 import { getCountiesForState, getStateCountyData } from "@/data/countySeoData";
@@ -49,8 +53,8 @@ export default function CountyPage() {
   // cityInList normalizes both sides for Saint/Fort/Mount/Point + punctuation
   // so SAMHSA-imported facilities (e.g. city="St. Louis") match seed data
   // (e.g. majorCities=["Saint Louis"]).
-  const { countyFacilities, isStateFallback } = useMemo(() => {
-    if (!countyData || !stateData) return { countyFacilities: [], isStateFallback: false };
+  const { countyFacilities, countyListings, isStateFallback } = useMemo(() => {
+    if (!countyData || !stateData) return { countyFacilities: [], countyListings: [], isStateFallback: false };
     const stateNameLower = stateData.name.toLowerCase();
     const stateAbbrLower = stateData.abbreviation.toLowerCase();
 
@@ -75,8 +79,17 @@ export default function CountyPage() {
       return a.name.localeCompare(b.name);
     }).slice(0, 12);
 
-    return { countyFacilities: sorted, isStateFallback: usingFallback };
+    // countyListings: every listing in the county (never the statewide
+    // fallback), for the county's facts.
+    return { countyFacilities: sorted, countyListings: usingFallback ? [] : countyMatched.slice(0, 300), isStateFallback: usingFallback };
   }, [approvedFacilities, countyData, stateData]);
+
+  const factIds = useMemo(() => countyListings.map((f) => f.id), [countyListings]);
+  const { data: factChildData } = useFacilityChildData(factIds);
+  const facts = useMemo(
+    () => (factChildData ? computeLocationFacts(countyListings, factChildData) : null),
+    [factChildData, countyListings],
+  );
 
   if (!stateData || !countyData || !stateCounty) {
     // Render NotFound in place — stops soft-404 / wasted-crawl behavior
@@ -566,6 +579,9 @@ export default function CountyPage() {
             </section>
           );
         })()}
+
+        <LocationFacts facts={facts} place={`${countyData.name} County`} />
+        <StateResources stateName={stateData.name} place={`${countyData.name} County`} />
 
         {/* Smart Internal Links */}
         <SmartInternalLinks

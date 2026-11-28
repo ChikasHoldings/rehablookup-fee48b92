@@ -128,9 +128,10 @@ const StateAlcoholRehab = () => {
         stateName={stateName}
         stateSlug={stateSlug!}
         abbreviation={abbreviation}
-        treatmentFilter={["alcohol"]}
+        careLabel="alcohol addiction treatment"
+        typeSlug="alcohol-rehabilitation"
         heading={`Alcohol Rehab Centers in ${stateName}`}
-        subheading={`Browse verified alcohol treatment facilities across ${stateName}`}
+        subheading={`Every substance use treatment program listed in ${stateName}; most treat alcohol use disorder. Confirm alcohol-specific services, such as medical detox, with each program.`}
       />
 
       {/* Rich Content Sections */}

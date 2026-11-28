@@ -64,7 +64,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          # Track .nvmrc (22): the generators use --experimental-strip-types,
+          # which Node 20 does not have.
+          node-version-file: .nvmrc
           cache: "npm"
       - run: npm ci --no-audit --no-fund
       - name: Regenerate sitemaps & static facility profiles
@@ -86,7 +88,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          # Track .nvmrc (22): the generators use --experimental-strip-types,
+          # which Node 20 does not have.
+          node-version-file: .nvmrc
           cache: "npm"
       - run: npm ci --no-audit --no-fund
 
@@ -135,7 +139,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          # Track .nvmrc (22): the generators use --experimental-strip-types,
+          # which Node 20 does not have.
+          node-version-file: .nvmrc
           cache: "npm"
       - run: npm ci --no-audit --no-fund
 

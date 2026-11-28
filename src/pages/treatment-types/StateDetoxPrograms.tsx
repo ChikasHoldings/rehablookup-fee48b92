@@ -132,9 +132,9 @@ const StateDetoxPrograms = () => {
 
       {/* Facility Listings */}
       <StateFacilitiesSection stateName={stateName} stateSlug={stateSlug!} abbreviation={abbreviation}
-        treatmentFilter={["detox", "withdrawal", "detoxification"]}
+        careFilter="detox" careLabel="medical detox" typeSlug="detox-programs"
         heading={`Detox Centers in ${stateName}`}
-        subheading={`Browse verified medical detox facilities across ${stateName}`} />
+        subheading={`Programs in ${stateName} whose records list detox or withdrawal management. Confirm availability and admission criteria with each program.`} />
 
       {/* State-Specific Content Sections */}
       {sections.map((section, idx) => (
