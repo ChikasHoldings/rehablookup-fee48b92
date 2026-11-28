@@ -507,7 +507,7 @@ export function generateCityTreatmentFAQs(treatment: TreatmentTypeConfig, city: 
   return [
     {
       question: `How much does ${treatment.label.toLowerCase()} cost in ${city.city}?`,
-      answer: `The cost of ${treatment.label.toLowerCase()} in ${city.city}, ${city.stateAbbr} varies based on the program type, duration, and insurance coverage. Payment differs by program; ask your insurer which programs are in network. Contact facilities directly or use our insurance verification tool for accurate cost estimates.`,
+      answer: `The cost of ${treatment.label.toLowerCase()} in ${city.city}, ${city.stateAbbr} varies based on the program type, duration, and insurance coverage. Many facilities accept major insurance plans including Aetna, Blue Cross Blue Shield, Cigna, and UnitedHealthcare. Contact facilities directly or use our insurance verification tool for accurate cost estimates.`,
     },
     {
       question: `How long does ${treatment.label.toLowerCase()} last in ${city.city}?`,

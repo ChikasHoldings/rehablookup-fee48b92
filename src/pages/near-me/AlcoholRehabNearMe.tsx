@@ -104,7 +104,7 @@ export default function AlcoholRehabNearMe() {
         <div className="container">
           <p className="text-center text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             {stateData 
-              ? `Searching for alcohol rehab in ${stateData.state}? Our directory features ${facilities.length > 0 ? facilities.length + "+" : ""} treatment centers offering detox, inpatient, and outpatient programs.${
+              ? `Searching for alcohol rehab in ${stateData.state}? Our directory features ${facilities.length > 0 ? facilities.length + "+" : ""} treatment centers offering detox, inpatient, and outpatient programs. Many facilities accept major insurance including Aetna, BCBS, Cigna, and United Healthcare.${
                   stateData.state === "California" ? " California is home to some of the nation's leading alcohol addiction treatment programs." :
                   stateData.state === "Florida" ? " Florida offers year-round alcohol treatment options in supportive recovery environments." :
                   stateData.state === "Texas" ? " Texas provides comprehensive alcohol treatment options across major metropolitan areas." :

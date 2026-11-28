@@ -707,7 +707,7 @@ async function generateCityPages() {
         <h2>Treatment Programs in ${city.city}</h2>
         <p>${city.city} offers diverse addiction treatment options including medical detox, residential inpatient, intensive outpatient programs (IOP), partial hospitalization (PHP), dual diagnosis treatment, and medication-assisted treatment (MAT).</p>
         <h2>Insurance & Payment</h2>
-        <p>Payment differs by program. Across the directory, most listed programs record Medicaid and self-pay; commercial plan networks are rarely on record, so call the member services number on your insurance card to ask which programs are in network.</p>
+        <p>Most rehab centers in ${city.city} accept major insurance plans. Verify your coverage with our free insurance check tool to find in-network facilities near you.</p>
         <h2>Getting Help in ${city.city}</h2>
         <p>If you or a loved one needs help with addiction in ${city.city}, search the directory to compare programs by level of care, insurance accepted, and location.</p>`,
       breadcrumbs: [

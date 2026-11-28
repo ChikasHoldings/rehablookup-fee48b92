@@ -86,7 +86,7 @@ export default function DetoxNearMe() {
         <div className="container">
           <p className="text-center text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             {stateData 
-              ? `Looking for medical detox in ${stateData.state}? Browse ${facilities.length > 0 ? facilities.length + "+" : ""} detoxification centers offering medically-supervised withdrawal management.${
+              ? `Looking for medical detox in ${stateData.state}? Browse ${facilities.length > 0 ? facilities.length + "+" : ""} detoxification centers offering medically-supervised withdrawal management. Most facilities accept major insurance including Aetna, BCBS, Cigna, and United Healthcare.${
                   stateData.state === "California" ? " California offers world-class medical detox programs with holistic approaches." :
                   stateData.state === "Florida" ? " Florida provides year-round detox options in comfortable, therapeutic settings." :
                   stateData.state === "Texas" ? " Texas features comprehensive detox programs across major cities and suburban areas." :

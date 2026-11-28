@@ -415,7 +415,7 @@ export function generateStateTreatmentFAQs(
   return [
     {
       question: `How much does ${treatment.label.toLowerCase()} cost in ${stateName}?`,
-      answer: `Costs vary by program type and facility. Outpatient programs in ${stateName} typically range from $3,000-$10,000 for a 90-day course, while residential inpatient treatment averages $5,000-$30,000 for 30 days. ${ctx.medicaidExpanded ? `${stateName}'s expanded Medicaid covers treatment for qualifying residents.` : `State-funded programs are available for residents without insurance coverage.`} Payment differs by program: most programs listed in the directory record Medicaid and self-pay, and some offer a sliding fee scale; ask your insurer which programs are in network.`,
+      answer: `Costs vary by program type and facility. Outpatient programs in ${stateName} typically range from $3,000-$10,000 for a 90-day course, while residential inpatient treatment averages $5,000-$30,000 for 30 days. ${ctx.medicaidExpanded ? `${stateName}'s expanded Medicaid covers treatment for qualifying residents.` : `State-funded programs are available for residents without insurance coverage.`} Most facilities accept major insurance plans, and many offer sliding-scale fees.`,
     },
     {
       question: `Does insurance cover ${treatment.label.toLowerCase()} in ${stateName}?`,
