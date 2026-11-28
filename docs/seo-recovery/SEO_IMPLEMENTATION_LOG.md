@@ -38,6 +38,23 @@ Running the build's generators with production data found 52 shipped pages still
 ### Validation (local)
 `vitest run` 65 files / 1,210 passed (new `retired.test.ts`: every deleted family matched, every prerendered page kept, true moves kept, no vercel.json rule starts from or points at a deleted page, links on kept pages reach kept pages; the middleware suite checks 17 deleted paths → 410 for a browser and Googlebot with no Location, and that kept paths are neither deleted nor redirected). `check:redirect-targets`, `check:redirect-parity`, `check:internal-links`, `check:public-navigation`, `check:undefined-identifiers`, `check-sitemap-coverage`, eslint and tsc on changed files: pass.
 
+### Found by the dist link check in the preview build (fixed before merge)
+The first preview with `check:retired-pages:dist --links` failed on 493 links in the SPA crawler snapshots. Fixed at the source:
+* **National pages** (`/30-day-rehab-programs`, `/ptsd-and-addiction-treatment` and 14 more) linked their deleted per-state children. `SEOLandingTemplate` (24 pages) and `InternalLinkingSection` (32 pages) now drop links to deleted pages.
+* **Article sidebars** (`ArticleInterlinks`, about 110 articles) linked 5 deleted doorway slugs. Their topic map and pillar list also held 84 slugs with no article at all, which were broken links. Both lists now hold only published articles, and `ArticleInterlinks.test.ts` fails if a slug is not a prerendered article.
+* **"Verified Programs"** hero badges (3 templates) and "verified, accredited programs" are replaced; 5 of 3,796 listings are verified. `check:trust-claims` now flags both phrases.
+
+### Deployment record
+* PR #98 squash-merged 2026-11-28 as `6934abd`. Production deployment `dpl_Ebueff6oy9jp6VidW4FtyeBgjMpR` was READY and serving at 18:10 UTC.
+* Build: every check passed, including `check:retired-pages:dist` ("no deleted page has an HTML file in dist/, and no page links to one", about 2,360 SPA snapshots included), `check:trust-claims`, `check:redirect-targets` (153 rules, 0 dead, 0 chained) and `check:internal-links`.
+* **Production, verified 18:10–18:20 UTC against rehablookup.com:**
+  * **Deleted:** up to 50 URLs per family across 99 families, sampled from the pre-deletion manifest. All 5,834 requests (2,917 URLs, browser and Googlebot) answered **410 with no Location**.
+  * **Kept:** 300 sampled prerendered pages × 2 user agents gave 584 × 200. The other 16 requests are 8 prerendered true-move sources (e.g. `/detox-centers/arizona` → `/treatment-types/detox-programs/arizona`), each a single 301 to a 200.
+  * **True moves:** 80 literal vercel.json rules, each a single 301/308 to a 200.
+  * **Sitemaps:** `sitemap.xml` 3,140, `sitemap-facilities.xml` 3,796, `sitemap-extras.xml` 13. 0 deleted URLs, and 148 sampled URLs all 200.
+  * **Spot checks as Googlebot:** `/30-day-rehab-programs`, `/rehab-centers/texas`, `/rehab-centers/texas/houston`, `/iop-near-me` and two articles link 0 deleted pages and carry no "Verified Programs". `best-rehab-usa-foreigners` links the international-patients visa section.
+  * **Runtime errors after deploy:** none.
+
 ### Next (owner-approved build phase)
 City/county hubs with listings (computed facts), hubs for the empty locations (original local content), state treatment pages, treatment × city pages where the listings are distinct, guide drafts for medical review.
 
