@@ -28,6 +28,8 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { discoverPrerenderedPaths } from "./lib/prerender-discovery.mjs";
+import { createConsolidator } from "../src/lib/seo/consolidation.mjs";
+import { topCities } from "../src/data/seoPageConfig.ts";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -291,8 +293,14 @@ function main() {
   const googleGroup = robots.groups.get("Googlebot");
   let missingPrerender = 0;
   const sampleMissing = [];
+  // Consolidated template families 301 in the middleware before their .html is
+  // ever served (src/lib/seo/consolidation.mjs), so their files are not orphans.
+  const consolidator = createConsolidator({
+    comboCities: new Map(topCities.map((c) => [c.slug, { stateSlug: c.stateSlug }])),
+  });
   for (const route of prerendered) {
     if (allSitemapPaths.has(route) || allSitemapPaths.has(route + "/")) continue;
+    if (consolidator.matches(route)) continue;
     // Skip pages intentionally blocked from Google's index.
     if (googleGroup && !isAllowed(route, googleGroup)) continue;
     missingPrerender++;
