@@ -66,7 +66,9 @@ const REQUIRED_HUBS = [
   "/alcohol-rehab-near-me",
   "/detox-near-me",
   "/for-providers",
-  "/rehab-marketing",
+  // "/rehab-marketing" is a consolidated family since 2026-11-28 (301 →
+  // /provider-guides/rehab-marketing-strategies); kept in sync with
+  // validate-sitemap-robots.mjs.
   "/about",
   "/contact",
 ];

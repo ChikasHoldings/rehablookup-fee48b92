@@ -75,25 +75,19 @@ function parseLocationSeoData() {
   return out;
 }
 
-const TREATMENT_PREFIXES_FOR_CITY = [
-  { prefix: "alcohol-rehab-in-", label: "Alcohol Rehab" },
-  { prefix: "drug-rehab-in-", label: "Drug Rehab" },
-  { prefix: "detox-centers-in-", label: "Detox Centers" },
-  { prefix: "inpatient-rehab-in-", label: "Inpatient Rehab" },
-  { prefix: "outpatient-rehab-in-", label: "Outpatient Rehab" },
-  { prefix: "dual-diagnosis-treatment-in-", label: "Dual Diagnosis Treatment" },
-  { prefix: "luxury-rehab-in-", label: "Luxury Rehab" },
-  { prefix: "iop-in-", label: "IOP" },
-  { prefix: "php-in-", label: "PHP" },
-  { prefix: "mat-clinic-in-", label: "MAT Clinic" },
+// Treatment × city combos (/{treatment}-in-{city}) are consolidated into this
+// city hub (301, 2026-11-28), so link the state-level treatment pages instead.
+const STATE_TREATMENT_PAGES = [
+  ["alcohol-rehabilitation", "Alcohol Rehab"], ["drug-addiction", "Drug Rehab"], ["detox-programs", "Detox Programs"],
+  ["residential-inpatient", "Inpatient Rehab"], ["outpatient-programs", "Outpatient Programs"], ["dual-diagnosis-treatment", "Dual Diagnosis Treatment"],
 ];
 
 function renderCityTreatmentLinks(city) {
-  const items = TREATMENT_PREFIXES_FOR_CITY.map(
-    ({ prefix, label }) => `<li><a href="/${prefix}${city.citySlug}">${escHtml(label)} in ${escHtml(city.cityName)}</a></li>`,
+  const items = STATE_TREATMENT_PAGES.map(
+    ([slug, label]) => `<li><a href="/treatment-types/${slug}/${city.stateSlug}">${escHtml(label)} in ${escHtml(city.stateName)}</a></li>`,
   ).join("");
-  return `<section aria-label="Treatment options in ${escHtml(city.cityName)}">
-      <h2>Treatment Options in ${escHtml(city.cityName)}</h2>
+  return `<section aria-label="Treatment options in ${escHtml(city.stateName)}">
+      <h2>Treatment Options in ${escHtml(city.stateName)}</h2>
       <ul class="pill-list">${items}</ul>
     </section>`;
 }

@@ -20,7 +20,7 @@ export default function TreatmentProviderPage() {
       keywords={config.keywords}
       breadcrumbs={[
         { label: "For Providers", href: "/for-providers" },
-        { label: "Rehab Marketing", href: "/rehab-marketing" },
+        { label: "Provider Resources", href: "/providers/resources" },
         { label: `${config.label} Marketing` },
       ]}
       heroHeadline={config.headline}
@@ -30,7 +30,7 @@ export default function TreatmentProviderPage() {
       insightHeadline={`${config.label} Treatment Market Insights`}
       insightContent={config.insightText}
       relatedLinks={[
-        { href: "/rehab-marketing", label: "Rehab Marketing Hub" },
+        { href: "/providers/resources", label: "Provider Resource Hub" },
         { href: "/provider-guides/get-more-rehab-patients", label: "Get More Patients Guide" },
         ...treatmentProviderConfigs
           .filter(c => c.slug !== config.slug)

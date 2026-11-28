@@ -12,6 +12,7 @@ import { statesData } from "@/data/locationSeoData";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MapPin, GraduationCap, Users, Heart, Shield } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { consolidatedHref } from "@/lib/seo/consolidatedLinks";
 
 const getTeenRehabFAQs = (location?: { state: string }) => [
   {
@@ -205,7 +206,7 @@ export default function TeenRehabNearMe() {
               {statesData.slice(0, 20).map((state) => (
                 <Link
                   key={state.slug}
-                  to={`/teen-rehab-near-me/${state.slug}`}
+                  to={consolidatedHref(`/teen-rehab-near-me/${state.slug}`)}
                   className="flex items-center gap-2 p-3 rounded-lg bg-background border hover:border-primary hover:bg-primary/5 transition-all group"
                 >
                   <MapPin className="h-4 w-4 text-muted-foreground group-hover:text-primary" />

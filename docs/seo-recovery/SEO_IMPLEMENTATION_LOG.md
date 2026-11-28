@@ -4,6 +4,51 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-28 · Phase 1 batch 6 · 301 consolidation of the thin template families
+
+**Owner decision (2026-11-28):** "301-consolidate all" — every thin template family in `SEO_REMOVAL_PLAN.md` waves A–C is answered with a 301 to its real equivalent and removed from the sitemaps. No 404/410. Reversible by reverting the PR. Wave D (city/county hub merges) is not part of it.
+
+### What is consolidated (one rule set, `src/lib/seo/consolidation.mjs`)
+| Family | URLs (CSV) | 301 target |
+|---|---:|---|
+| `/rehab-marketing`, `/rehab-marketing/**` (state, topic, county, county × service, county × insurance) | 6,704 | `/provider-guides/rehab-marketing-strategies` |
+| `/for-providers-in-*`, `/list-your-facility-in-*`, `/get-more-patients-in-*`, `/get-more-{x}-patients-in-*` | 206 | `/for-providers` |
+| `/{topic}-near-me/{state}` | 2,910 | the state topic page (detox, outpatient, residential, alcohol, drug, dual diagnosis, Medicaid, Medicare, TRICARE, Aetna, BCBS, Cigna, Humana, UHC), else the state hub |
+| `/{topic}-near-me/{state}/county/{c}` · `/{topic}-near-me/{state}/{city}` | 7,126 · 60 | the county hub · the city hub (else the state hub) |
+| `/insurance/{carrier}/{state}/county/{c}` · `/insurance/{carrier}/{state}/{city}` | 6,704 · 27 | `/insurance/{carrier}/{state}` (else the carrier page) |
+| `/rehab-centers/{state}/county/{c}/{service}` | 2,514 | the county hub (else the state hub) |
+| `/{specialty}/{state}` · `/{specialty}/{state}/{city}` (43 specialty segments) | 2,150 · 84 | the state topic page or state hub · the city hub |
+| `/{treatment}-in-{city}` (48 treatment prefixes × 288 combo cities) | 13,831 | the city hub; a combo for a city outside the combo list goes to that city's hub when exactly one exists |
+
+**42,241 of the 46,674 prerendered paths** are consolidated. Validated against `SEO_PAGE_DECISIONS.csv`: every row of the 15 approved families matches (the 4 unmatched city-combo rows are the `/…-in-usa` content pages, which stay); **0** rows of any kept family match; **0** targets missing from the prerendered list; **0** chains (no target is itself consolidated).
+
+### How it is served
+* **Middleware** (`middleware.ts`): the 301 is answered before any crawler/visitor branch, for every user agent. Targets are checked against the build's prerendered list, so a redirect never points at a page that does not exist. The page files and SPA routes stay in place (that is what makes a revert restore everything).
+* **`vercel.json`:** 39 rules removed because they ran before the middleware and sent these families to the noindexed `/search-results` (11 `/{treatment}-in-:city`, 24 `/{topic}-near-me/:state/:city`, 4 near-me aliases that would have formed a chain); 5 `st.-louis`/`st.-paul` alias rules now point at the final page. 298 → 259 redirect rules; `check-redirect-targets` 0 dead, 0 chained.
+* **In-app navigation** (`ConsolidationGate`): a click on a stale link to a consolidated URL hands the URL to the server (production builds, not on first load, so it cannot loop where no middleware runs).
+* **Sitemaps:** `generate-sitemaps` treats consolidated paths as redirect sources (`node --experimental-strip-types` for the combo city list). Compared with the live `sitemap.xml` (30,376 URLs): **2,426 URLs**; every kept family has the same count as before; the only other drop is 13 treatment × city URLs that batch 5 made 301s. `sitemap-coverage-baseline.json` re-recorded with `--update-baseline` (the combo, provider-landing and total floors drop on purpose); `/rehab-marketing` removed from the required-hub lists of `validate-sitemap-robots` and `check-gsc-indexing`.
+
+### Internal links on kept pages
+Before: 1,082 links on kept pages' crawler HTML pointed into these families. Fixed at the source, not by rewriting HTML after the fact:
+* City hubs (`generate-seo-html`): 14 combo links → the 6 state treatment pages. 61 older static city pages (written by the manual `generate-all-city-pages`, which the build does not rerun) had 10 combo pills each; patched to the same 6 links, and that script's template changed.
+* National near-me pages (`generate-seo-html`, `generate-remaining-nearme`, 29 SPA pages): "by state" links now go to each state's target directly, one per state, under a "Browse by State" heading.
+* 47 provider guides: breadcrumb "Rehab Marketing" and the "Rehab Marketing Hub" related link → `/providers/resources` (Provider Resource Hub); the duplicate category crumb that also pointed at `/rehab-marketing` is dropped.
+* National treatment hubs, best-in-state, substance and demographic pages: "Explore Nearby Cities" links the city hubs (`cityHubLinks`, existing hubs only) instead of combos.
+
+### Validation (local)
+* `vitest run` 63 files / 1,168 passed (new `consolidation.test.ts` checks every prerendered path against the real manifest; the middleware suite checks 15 families → 301 for a browser and for Googlebot, and that kept pages and `-in-usa` pages are untouched). `tsc`: no errors in any changed file. `check:redirect-targets`, `check:internal-links`, `check:redirect-parity` (108/108), `check:undefined-identifiers`, `check:public-navigation`, `check:sitemap-coverage`, eslint on changed files: pass.
+* Local build + render of 18 kept pages from every affected template (home, state/city/county hubs, two national near-me pages, two treatment hubs, best-in-state, substance and demographic pages, two provider guides, the provider hub, state treatment and insurance pages, `/for-providers`): **0 links into a consolidated family, 0 links to a missing hub**. Generated HTML of all 4,425 kept pages: 0 links into a consolidated family.
+
+### Batch 5 deployment record
+* **Merged:** PR #93, squash `ae7a755902` (preview `dpl_ExBpWWxwBM7MGotzq7Sb7dtZ2sk3`: 2,116/2,130 snapshots, 14 client redirects mirrored, all guards pass).
+* **Production** READY 2026-11-28. Live checks as Googlebot: `/treatment-types/detox-programs/texas/arlington` → 301 `/rehab-centers/texas/arlington-tx`; `…/alcohol-rehabilitation/new-york/brooklyn` → `/rehab-centers/new-york/new-york-city`; `…/outpatient-programs/california/los-angeles` and `…/drug-addiction/ohio/columbus` → their city hubs; `/treatment-types/detox-programs/texas` links city hubs and 0 treatment × city pages; the Calistoga profile links only `/rehab-centers/california`. Runtime errors (1 h): none.
+
+### Not done
+* The sitemap edge function lists only 30 city hubs (a hard-coded list); about 1,070 city hubs, now the targets of the city combos, are reachable by links and redirects but not listed. Separate change.
+* Wave D (city/county hub merges) waits for the SAMHSA decision.
+
+---
+
 ## 2026-11-28 · Phase 1 batch 5 · crawler 404s from internal links
 
 **Owner request:** "continue fixing".

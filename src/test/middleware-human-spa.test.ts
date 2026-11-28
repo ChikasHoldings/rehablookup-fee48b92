@@ -25,9 +25,13 @@ const PRERENDERED = vi.hoisted(() => [
   "/rehab-centers/california/los-angeles", // city page
   "/insurance/aetna-rehab", // insurance
   "/treatment-types/detox-programs/california", // treatment-type
-  "/detox-centers/california", // detox
-  "/rehab-marketing/california", // provider marketing
-  "/drug-rehab-near-me/california/los-angeles", // near-me city
+  "/detox-centers", // national treatment hub
+  "/provider-guides/rehab-marketing-strategies", // provider guide
+  "/drug-rehab-near-me", // near-me national
+  "/rehab-centers/california/county/los-angeles", // county page
+  "/rehab-centers/california/san-bruno", // city page outside the combo city list
+  // Consolidated families (2026-11-28) are prerendered too, but answer with a
+  // 301 before any crawler/human branch: see the consolidation suite below.
 ]);
 
 vi.mock("../../prerender-manifest.js", () => ({ PRERENDERED_PATHS: PRERENDERED }));
@@ -96,5 +100,48 @@ describe("middleware invariant: humans never get the SEO shell", () => {
     it("Googlebot gets the SPA shell (/index.html) for a non-prerendered, non-soft path", () => {
       expect(rewriteTarget(run("/some/brand-new/page", GOOGLEBOT_UA))).toBe("/index.html");
     });
+  });
+});
+
+describe("consolidated template families answer with a 301 for everyone", () => {
+  const CASES: Array<[string, string]> = [
+    ["/rehab-marketing", "/provider-guides/rehab-marketing-strategies"],
+    ["/rehab-marketing/california", "/provider-guides/rehab-marketing-strategies"],
+    ["/rehab-marketing/alabama/county/calhoun/dual-diagnosis", "/provider-guides/rehab-marketing-strategies"],
+    ["/for-providers-in-texas", "/for-providers"],
+    ["/get-more-patients-in-columbus-ohio", "/for-providers"],
+    ["/detox-near-me/california", "/treatment-types/detox-programs/california"],
+    ["/drug-rehab-near-me/california/los-angeles", "/rehab-centers/california/los-angeles"],
+    ["/detox-near-me/california/county/los-angeles", "/rehab-centers/california/county/los-angeles"],
+    // A county with no hub falls back to the state hub, never to a missing page.
+    ["/detox-near-me/california/county/nowhere", "/rehab-centers/california"],
+    ["/insurance/aetna-rehab/california/county/los-angeles", "/insurance/aetna-rehab"],
+    ["/rehab-centers/california/county/los-angeles/detox", "/rehab-centers/california/county/los-angeles"],
+    ["/detox-centers/california", "/treatment-types/detox-programs/california"],
+    ["/alcohol-rehab-in-los-angeles", "/rehab-centers/california/los-angeles"],
+    ["/alcohol-rehab-in-los-angeles/", "/rehab-centers/california/los-angeles"],
+    // A combo for a city outside topCities still lands on that city's hub.
+    ["/luxury-rehab-in-san-bruno", "/rehab-centers/california/san-bruno"],
+  ];
+
+  describe.each([
+    ["human", CHROME_UA],
+    ["Googlebot", GOOGLEBOT_UA],
+  ])("%s", (_label, ua) => {
+    it.each(CASES)("%s → %s", (from, to) => {
+      const res = run(from, ua);
+      expect(res.status).toBe(301);
+      expect(res.headers.get("location")).toBe(`https://rehablookup.com${to}`);
+    });
+  });
+
+  it.each([
+    "/detox-centers",
+    "/drug-rehab-near-me",
+    "/rehab-centers/california/los-angeles",
+    "/affordable-rehab-in-usa", // content page, not a city combo
+    "/alcohol-rehab-in-nowhere", // not a combo city: left to the SPA
+  ])("leaves %s alone", (path) => {
+    expect(run(path, GOOGLEBOT_UA).status).not.toBe(301);
   });
 });

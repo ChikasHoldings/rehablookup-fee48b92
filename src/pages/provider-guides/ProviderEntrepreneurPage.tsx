@@ -18,7 +18,7 @@ export default function ProviderEntrepreneurPage() {
       keywords={config.keywords}
       breadcrumbs={[
         { label: "For Providers", href: "/for-providers" },
-        { label: "Rehab Marketing", href: "/rehab-marketing" },
+        { label: "Provider Resources", href: "/providers/resources" },
         { label: config.label },
       ]}
       heroHeadline={config.heroHeadline}
@@ -30,7 +30,7 @@ export default function ProviderEntrepreneurPage() {
       insightStats={config.insightStats}
       relatedLinks={[
         { href: "/for-providers", label: "List Your Facility" },
-        { href: "/rehab-marketing", label: "Rehab Marketing Hub" },
+        { href: "/providers/resources", label: "Provider Resource Hub" },
         { href: "/provider-guides/how-to-start-outpatient-rehab-center", label: "Start an Outpatient Rehab" },
         ...providerEntrepreneurConfigs
           .filter(c => c.slug !== config.slug)

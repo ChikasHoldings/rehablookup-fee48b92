@@ -17,6 +17,7 @@ import {
 } from "@/components/seo/InternalLinkingSection";
 import { useNearMeFacilities } from "@/hooks/useNearMeFacilities";
 import { LandingFeaturedSection } from "@/components/featured/LandingFeaturedSection";
+import { consolidatedHref } from "@/lib/seo/consolidatedLinks";
 
 export default function DrugRehabNearMe() {
   const { stateSlug } = useParams<{ stateSlug?: string }>();
@@ -148,7 +149,7 @@ export default function DrugRehabNearMe() {
               {statesData.slice(0, 20).map((state) => (
                 <Link
                   key={state.slug}
-                  to={`/drug-rehab-near-me/${state.slug}`}
+                  to={consolidatedHref(`/drug-rehab-near-me/${state.slug}`)}
                   className="flex items-center gap-2 p-3 rounded-lg bg-background border hover:border-primary hover:bg-primary/5 transition-all group"
                 >
                   <MapPin className="h-4 w-4 text-muted-foreground group-hover:text-primary" />

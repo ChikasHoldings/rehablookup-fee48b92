@@ -56,7 +56,9 @@ const REQUIRED_HUBS = [
   "/alcohol-rehab-near-me",
   "/detox-near-me",
   "/for-providers",
-  "/rehab-marketing",
+  // "/rehab-marketing" is NOT listed: since 2026-11-28 it is a consolidated
+  // provider-marketing family (301 → /provider-guides/rehab-marketing-strategies,
+  // src/lib/seo/consolidation.mjs), so the sitemap can never contain it.
   "/about",
   "/contact",
 ];

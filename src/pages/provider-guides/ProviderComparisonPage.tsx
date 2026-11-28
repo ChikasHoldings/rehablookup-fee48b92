@@ -22,7 +22,7 @@ export default function ProviderComparisonPage() {
       keywords={config.keywords}
       breadcrumbs={[
         { label: "For Providers", href: "/for-providers" },
-        { label: "Rehab Marketing", href: "/rehab-marketing" },
+        { label: "Provider Resources", href: "/providers/resources" },
         { label: config.title },
       ]}
       heroHeadline={config.headline}
@@ -37,7 +37,7 @@ export default function ProviderComparisonPage() {
       insightHeadline={config.sections[0].heading}
       insightContent={config.sections.map(s => s.content).join(" ")}
       relatedLinks={[
-        { href: "/rehab-marketing", label: "Rehab Marketing Hub" },
+        { href: "/providers/resources", label: "Provider Resource Hub" },
         ...allComparisons
           .filter(c => c.slug !== config.slug)
           .slice(0, 4)

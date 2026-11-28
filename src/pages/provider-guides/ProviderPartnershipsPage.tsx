@@ -18,8 +18,7 @@ export default function ProviderPartnershipsPage() {
       keywords={config.keywords}
       breadcrumbs={[
         { label: "For Providers", href: "/for-providers" },
-        { label: "Rehab Marketing", href: "/rehab-marketing" },
-        { label: "Partnerships", href: "/rehab-marketing" },
+        { label: "Provider Resources", href: "/providers/resources" },
         { label: config.label },
       ]}
       heroHeadline={config.heroHeadline}
@@ -31,7 +30,7 @@ export default function ProviderPartnershipsPage() {
       insightStats={config.insightStats}
       relatedLinks={[
         { href: "/for-providers", label: "List Your Facility" },
-        { href: "/rehab-marketing", label: "Rehab Marketing Hub" },
+        { href: "/providers/resources", label: "Provider Resource Hub" },
         { href: "/provider-roi-calculator", label: "ROI Calculator" },
         ...providerPartnershipsConfigs
           .filter(c => c.slug !== config.slug)

@@ -12,6 +12,7 @@ import { statesData } from "@/data/locationSeoData";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MapPin, Pill, Clock, Shield, HeartPulse } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { consolidatedHref } from "@/lib/seo/consolidatedLinks";
 
 const getMethadoneFAQs = (location?: { state: string }) => [
   {
@@ -204,7 +205,7 @@ export default function MethadoneClinicNearMe() {
               {statesData.slice(0, 20).map((state) => (
                 <Link
                   key={state.slug}
-                  to={`/methadone-clinic-near-me/${state.slug}`}
+                  to={consolidatedHref(`/methadone-clinic-near-me/${state.slug}`)}
                   className="flex items-center gap-2 p-3 rounded-lg bg-background border hover:border-primary hover:bg-primary/5 transition-all group"
                 >
                   <MapPin className="h-4 w-4 text-muted-foreground group-hover:text-primary" />

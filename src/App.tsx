@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route, Navigate, useParams, useSearchParams, use
 import { HelmetProvider } from "react-helmet-async";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { RouteChangeTracker } from "@/components/RouteChangeTracker";
+import { ConsolidationGate } from "@/components/seo/ConsolidationGate";
 import { TrailingSlashRedirect } from "@/components/TrailingSlashRedirect";
 import { SEORouteBoundary } from "@/components/seo/SEORouteBoundary";
 import { StaticFileRedirect } from "@/components/seo/StaticFileRedirect";
@@ -669,6 +670,7 @@ const AppInner = () => {
               <NavigationProvider>
                 <ScrollToTop />
         <RouteChangeTracker />
+        <ConsolidationGate />
 
         <AppGlobals />
         {/* min-h-screen reserves the viewport during lazy route chunk loads

@@ -19,6 +19,7 @@ import { useNearMeFacilities } from "@/hooks/useNearMeFacilities";
 import { getPHPNearMeFAQs } from "@/components/seo/NearMeFAQData";
 
 import { LandingFeaturedSection } from "@/components/featured/LandingFeaturedSection";
+import { consolidatedHref } from "@/lib/seo/consolidatedLinks";
 export default function PHPNearMe() {
   const { stateSlug } = useParams<{ stateSlug?: string }>();
 
@@ -146,7 +147,7 @@ export default function PHPNearMe() {
               {statesData.slice(0, 20).map((state) => (
                 <Link
                   key={state.slug}
-                  to={`/php-near-me/${state.slug}`}
+                  to={consolidatedHref(`/php-near-me/${state.slug}`)}
                   className="flex items-center gap-2 p-3 rounded-lg bg-background border hover:border-primary hover:bg-primary/5 transition-all group"
                 >
                   <MapPin className="h-4 w-4 text-muted-foreground group-hover:text-primary" />

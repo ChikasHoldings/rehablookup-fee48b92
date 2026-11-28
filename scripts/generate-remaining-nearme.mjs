@@ -8,6 +8,16 @@ import { writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { seoStyles, seoHeader, seoCtaStrip, seoFooter } from "./_seo-page-shell.mjs";
+import { createConsolidator } from "../src/lib/seo/consolidation.mjs";
+
+// /{topic}-near-me/{state} pages are consolidated (301, 2026-11-28) into the
+// state topic page or the state hub, so link those directly.
+const CONSOLIDATOR = createConsolidator();
+const stateHref = (slug, stateSlug) => CONSOLIDATOR.target(`/${slug}/${stateSlug}`) ?? `/${slug}/${stateSlug}`;
+const BROWSE_STATES = [
+  ["california", "California"], ["florida", "Florida"], ["texas", "Texas"], ["new-york", "New York"],
+  ["ohio", "Ohio"], ["pennsylvania", "Pennsylvania"], ["illinois", "Illinois"], ["georgia", "Georgia"],
+];
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(__dirname, "../public");
@@ -99,14 +109,7 @@ function buildHtml(slug, title, desc) {
       <h2>Browse by State</h2>
       <p>Select your state to find ${safeTitle.toLowerCase()} in your area:</p>
       <p>
-        <a href="/${slug}/california">California</a> &middot;
-        <a href="/${slug}/florida">Florida</a> &middot;
-        <a href="/${slug}/texas">Texas</a> &middot;
-        <a href="/${slug}/new-york">New York</a> &middot;
-        <a href="/${slug}/ohio">Ohio</a> &middot;
-        <a href="/${slug}/pennsylvania">Pennsylvania</a> &middot;
-        <a href="/${slug}/illinois">Illinois</a> &middot;
-        <a href="/${slug}/georgia">Georgia</a>
+        ${BROWSE_STATES.map(([stateSlug, name]) => `<a href="${stateHref(slug, stateSlug)}">${name}</a>`).join(" &middot;\n        ")}
       </p>
       <h2>Insurance Coverage</h2>
       <p>Most major insurance plans cover addiction treatment under the Mental Health Parity and Addiction Equity Act. Call the member services number on your insurance card to check your benefits before starting treatment.</p>

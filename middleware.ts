@@ -66,6 +66,8 @@ import { rewrite, next } from "@vercel/edge";
 // prerender-manifest.ts at build time.
 import { PRERENDERED_PATHS } from "./prerender-manifest.js";
 import { CRAWLER_REDIRECTS } from "./crawler-redirects.js";
+import { createConsolidator, createCityHubIndex } from "./src/lib/seo/consolidation.mjs";
+import { topCities } from "./src/data/seoPageConfig.js";
 
 export const config = {
   matcher: [
@@ -75,6 +77,16 @@ export const config = {
 };
 
 const PRERENDERED = new Set(PRERENDERED_PATHS);
+
+// Thin template families consolidated with 301s (owner-approved 2026-11-28).
+// Targets are checked against the prerendered page list, so a redirect never
+// points at a page that does not exist. See src/lib/seo/consolidation.mjs.
+const CONSOLIDATOR = createConsolidator({
+  exists: (p) => PRERENDERED.has(p),
+  comboCities: new Map(topCities.map((c) => [c.slug, { stateSlug: c.stateSlug }])),
+  // Combos for cities outside topCities (old static pages linked those too).
+  cityHubFor: createCityHubIndex(PRERENDERED),
+});
 
 // Search engines, social previews and AI search/assistant agents. None of the
 // AI agents execute JavaScript reliably, so they must receive the prerendered
@@ -266,6 +278,14 @@ export default function middleware(request: Request) {
   const bestCities = /^\/rehab-centers\/([a-z-]+)\/articles\/best-cities-in-([a-z-]+)-for-addiction-treatment\/?$/.exec(pathname);
   if (bestCities) {
     const target = new URL(`/rehab-centers/${bestCities[1]}/articles/best-cities-for-addiction-treatment-in-${bestCities[2]}`, url);
+    return new Response(null, { status: 301, headers: { Location: target.toString(), "Cache-Control": "public, max-age=3600" } });
+  }
+
+  // Thin template families → one 301 to the best existing page, for every
+  // client (crawlers and visitors alike).
+  const consolidated = CONSOLIDATOR.target(pathname);
+  if (consolidated && consolidated !== (pathname.replace(/\/+$/, "") || "/")) {
+    const target = new URL(consolidated, url);
     return new Response(null, { status: 301, headers: { Location: target.toString(), "Cache-Control": "public, max-age=3600" } });
   }
 

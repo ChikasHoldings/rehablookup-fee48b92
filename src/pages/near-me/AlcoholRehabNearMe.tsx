@@ -11,6 +11,7 @@ import { useNearMeFacilities } from "@/hooks/useNearMeFacilities";
 import { statesData } from "@/data/locationSeoData";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MapPin } from "lucide-react";
+import { consolidatedHref } from "@/lib/seo/consolidatedLinks";
 
 
 export default function AlcoholRehabNearMe() {
@@ -156,7 +157,7 @@ export default function AlcoholRehabNearMe() {
               {statesData.slice(0, 20).map((state) => (
                 <Link
                   key={state.slug}
-                  to={`/alcohol-rehab-near-me/${state.slug}`}
+                  to={consolidatedHref(`/alcohol-rehab-near-me/${state.slug}`)}
                   className="flex items-center gap-2 p-3 rounded-lg bg-background border hover:border-primary hover:bg-primary/5 transition-all group"
                 >
                   <MapPin className="h-4 w-4 text-muted-foreground group-hover:text-primary" />

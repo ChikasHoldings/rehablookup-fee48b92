@@ -5,7 +5,8 @@ import { SEOLandingTemplate } from "@/components/seo/SEOLandingTemplate";
 import { useStaticFacilities } from "@/hooks/useStaticFacilities";
 import { treatmentCenters } from "@/data/treatmentCenters";
 import { substancePages } from "@/data/seoSubstanceConfig";
-import { topCities, seoTreatmentTypes, getCityTreatmentSlug } from "@/data/seoPageConfig";
+import { topCities } from "@/data/seoPageConfig";
+import { cityHubLinks } from "@/lib/seo/locationHubs";
 import { validatePage } from "@/utils/seoPageValidator";
 import { TOPIC_HERO_IMAGES } from "@/data/locationImages";
 
@@ -36,17 +37,7 @@ export default function SubstanceTreatmentPage() {
 
   const validation = validatePage("substance-treatment", facilities.length);
 
-  const relatedCityLinks = useMemo(() => {
-    if (!substance) return [];
-    const treatmentType = seoTreatmentTypes.find(
-      (t) => t.slug === substance.relatedTreatmentSlug
-    );
-    if (!treatmentType) return [];
-    return topCities.slice(0, 8).map((c) => ({
-      title: `${treatmentType.shortLabel} in ${c.city}`,
-      href: `/${getCityTreatmentSlug(treatmentType, c)}`,
-    }));
-  }, [substance]);
+  const relatedCityLinks = useMemo(() => cityHubLinks(topCities, 8), []);
 
   if (!substance) {
     return <InlineNotFound />;

@@ -20,7 +20,7 @@ export default function InsuranceProviderPage() {
       keywords={config.keywords}
       breadcrumbs={[
         { label: "For Providers", href: "/for-providers" },
-        { label: "Rehab Marketing", href: "/rehab-marketing" },
+        { label: "Provider Resources", href: "/providers/resources" },
         { label: `${config.label} Patients` },
       ]}
       heroHeadline={config.headline}
@@ -34,7 +34,7 @@ export default function InsuranceProviderPage() {
         { label: "Market Share", value: config.slug === "blue-cross" ? "#1" : "Top 5" },
       ]}
       relatedLinks={[
-        { href: "/rehab-marketing", label: "Rehab Marketing Hub" },
+        { href: "/providers/resources", label: "Provider Resource Hub" },
         { href: "/provider-guides/rehab-insurance-verification", label: "Insurance Verification Guide" },
         ...insuranceProviderConfigs
           .filter(c => c.slug !== config.slug)

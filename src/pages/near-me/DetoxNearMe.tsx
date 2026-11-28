@@ -11,6 +11,7 @@ import { useNearMeFacilities } from "@/hooks/useNearMeFacilities";
 import { statesData } from "@/data/locationSeoData";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MapPin } from "lucide-react";
+import { consolidatedHref } from "@/lib/seo/consolidatedLinks";
 
 
 export default function DetoxNearMe() {
@@ -133,7 +134,7 @@ export default function DetoxNearMe() {
             <h2 className="text-2xl font-bold text-foreground mb-6">Detox by State</h2>
             <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {statesData.slice(0, 20).map((state) => (
-                <Link key={state.slug} to={`/detox-near-me/${state.slug}`} className="flex items-center gap-2 p-3 rounded-lg bg-background border hover:border-primary hover:bg-primary/5 transition-all group">
+                <Link key={state.slug} to={consolidatedHref(`/detox-near-me/${state.slug}`)} className="flex items-center gap-2 p-3 rounded-lg bg-background border hover:border-primary hover:bg-primary/5 transition-all group">
                   <MapPin className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                   <span className="font-medium text-foreground group-hover:text-primary">{state.name}</span>
                 </Link>

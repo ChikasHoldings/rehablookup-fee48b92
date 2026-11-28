@@ -6,7 +6,8 @@ import { getStateImage } from "@/data/locationImages";
 import { useStaticFacilities } from "@/hooks/useStaticFacilities";
 import { treatmentCenters } from "@/data/treatmentCenters";
 import { bestInStateConfigs } from "@/data/seoBestInStateConfig";
-import { topCities, seoTreatmentTypes, getCityTreatmentSlug } from "@/data/seoPageConfig";
+import { topCities } from "@/data/seoPageConfig";
+import { cityHubLinks } from "@/lib/seo/locationHubs";
 import { insurerConfigs } from "@/data/seoInsuranceStateConfig";
 import { validatePage } from "@/utils/seoPageValidator";
 import { NotFoundInPlace } from "@/components/seo/NotFoundInPlace";
@@ -44,14 +45,7 @@ export default function BestInStatePage() {
 
   const relatedCityLinks = useMemo(() => {
     if (!stateConfig) return [];
-    const stateCities = topCities.filter(
-      (c) => c.stateSlug === stateConfig.slug
-    );
-    const treatmentType = seoTreatmentTypes[0]; // alcohol-rehab as default
-    return stateCities.slice(0, 8).map((c) => ({
-      title: `${treatmentType.shortLabel} in ${c.city}`,
-      href: `/${getCityTreatmentSlug(treatmentType, c)}`,
-    }));
+    return cityHubLinks(topCities.filter((c) => c.stateSlug === stateConfig.slug), 8);
   }, [stateConfig]);
 
   const relatedStateLinks = useMemo(() => {
