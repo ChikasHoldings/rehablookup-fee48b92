@@ -277,6 +277,401 @@
       "statusCode": 301
     },
     {
+      "source": "/resources/addiction-and-chronic-pain-treatment",
+      "destination": "/resources/chronic-pain-addiction",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/addiction-recovery-success-stories",
+      "destination": "/resources/rebuilding-life-after-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/alcohol-detox-timeline-what-to-expect",
+      "destination": "/resources/alcohol-withdrawal-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/arizona-drug-rehab-guide",
+      "destination": "/rehab-centers/arizona",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/art-music-therapy-addiction",
+      "destination": "/treatment-types/holistic-therapy",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/atlanta-drug-rehab-guide",
+      "destination": "/rehab-centers/georgia/atlanta",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/best-rehab-aetna-2026",
+      "destination": "/insurance/aetna-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/best-rehab-unitedhealthcare-2026",
+      "destination": "/insurance/united-healthcare-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/best-states-for-rehab",
+      "destination": "/locations",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/best-therapy-for-addiction",
+      "destination": "/treatment-types",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/california-drug-rehab-guide",
+      "destination": "/rehab-centers/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/california-drug-rehab-resources-guide",
+      "destination": "/rehab-centers/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/can-you-force-someone-into-rehab",
+      "destination": "/resources/court-ordered-treatment",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/can-you-use-your-phone-in-rehab",
+      "destination": "/resources/what-to-bring-to-rehab-packing-list",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/celebrities-who-went-to-rehab",
+      "destination": "/resources",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/chicago-drug-rehab-guide",
+      "destination": "/rehab-centers/illinois/chicago",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/cocaine-meth-stimulant-addiction",
+      "destination": "/cocaine-addiction-treatment",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/day-1-in-rehab",
+      "destination": "/resources/what-to-bring-to-rehab-packing-list",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/denver-drug-rehab-guide",
+      "destination": "/resources/denver-drug-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/does-cigna-cover-rehab-2026",
+      "destination": "/insurance/cigna-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/does-insurance-cover-detox",
+      "destination": "/insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/does-insurance-cover-rehab",
+      "destination": "/insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/does-rehab-actually-work",
+      "destination": "/resources/how-to-find-good-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/free-low-cost-rehab-options",
+      "destination": "/free-rehab-options",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/free-low-cost-rehab-texas-2026",
+      "destination": "/resources/texas-rehab-medicaid-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/georgia-drug-rehab-guide",
+      "destination": "/rehab-centers/georgia",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/georgia-drug-rehab-resources-guide",
+      "destination": "/rehab-centers/georgia",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/heroin-opioid-addiction",
+      "destination": "/heroin-addiction-treatment",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/how-long-does-alcohol-detox-take",
+      "destination": "/resources/alcohol-withdrawal-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/how-much-does-rehab-cost-complete-guide",
+      "destination": "/resources/how-much-does-rehab-cost-per-day",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/how-to-find-free-rehab-near-me",
+      "destination": "/free-rehab-options",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/how-to-get-fmla-for-rehab",
+      "destination": "/resources/fmla-addiction-treatment-employee-rights",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/how-to-get-someone-into-rehab",
+      "destination": "/resources/how-to-convince-someone-to-go-to-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/illinois-drug-rehab-guide",
+      "destination": "/resources/illinois-drug-rehab-resources-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/inpatient-vs-outpatient-rehab",
+      "destination": "/resources/outpatient-vs-inpatient",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/involuntary-rehab-guide",
+      "destination": "/resources/court-ordered-treatment",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/is-loved-one-alcoholic",
+      "destination": "/resources/how-to-help-loved-one",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/leaving-rehab-early-ama",
+      "destination": "/resources/how-long-does-rehab-take",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/lgbtq-friendly-rehab-centers",
+      "destination": "/resources/lgbtq-addiction-treatment",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/los-angeles-drug-rehab",
+      "destination": "/rehab-centers/california/los-angeles",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/los-angeles-drug-rehab-guide",
+      "destination": "/rehab-centers/california/los-angeles",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/luxury-rehab-usa-international",
+      "destination": "/resources/international-patients-usa-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/marijuana-addiction-is-it-real",
+      "destination": "/marijuana-addiction-treatment",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/marijuana-addiction-treatment",
+      "destination": "/marijuana-addiction-treatment",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/medical-visa-addiction-usa",
+      "destination": "/resources/international-patients-usa-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/men-addiction-treatment",
+      "destination": "/mens-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/michigan-drug-rehab-resources-guide",
+      "destination": "/rehab-centers/michigan",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/mindfulness-meditation-recovery",
+      "destination": "/treatment-types/holistic-therapy",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/new-york-drug-rehab-guide",
+      "destination": "/rehab-centers/new-york",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/new-york-state-drug-rehab-resources-guide",
+      "destination": "/rehab-centers/new-york",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/ohio-drug-rehab-guide",
+      "destination": "/resources/ohio-drug-rehab-resources-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/online-vs-inperson-addiction-treatment",
+      "destination": "/treatment-types/outpatient-programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/pay-for-rehab-without-insurance",
+      "destination": "/resources/how-to-pay-for-rehab-without-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/phoenix-drug-rehab-guide",
+      "destination": "/resources/phoenix-drug-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/questions-to-ask-before-choosing-rehab",
+      "destination": "/resources/questions-to-ask-before-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/rehab-compliance-regulations",
+      "destination": "/resources/rehab-accreditation-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/rehab-cost-usa-vs-europe",
+      "destination": "/resources/international-patients-usa-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/rehab-for-anxiety-and-addiction",
+      "destination": "/anxiety-and-addiction-treatment",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/rehab-for-couples-addiction-treatment",
+      "destination": "/resources/rehab-for-couples-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/rehab-for-functioning-alcoholics",
+      "destination": "/treatment-types/alcohol-rehabilitation",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/rehab-for-nurses-and-doctors",
+      "destination": "/resources/healthcare-worker-addiction-treatment",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/rehab-for-spanish-speakers",
+      "destination": "/resources",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/rehab-program-length-30-60-90-days",
+      "destination": "/resources/30-vs-90-day-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/rehab-success-rates-by-program-type",
+      "destination": "/resources/how-to-find-good-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/relapse-prevention-plan-template",
+      "destination": "/resources/relapse-prevention",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/san-diego-drug-rehab-guide",
+      "destination": "/rehab-centers/california/san-diego",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/san-jose-drug-rehab-guide",
+      "destination": "/rehab-centers/california/san-jose",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/seattle-drug-rehab-guide",
+      "destination": "/rehab-centers/washington/seattle",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/signs-of-drug-addiction-in-a-loved-one",
+      "destination": "/resources/how-to-help-loved-one",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/signs-you-need-rehab",
+      "destination": "/resources/how-to-get-into-rehab-today",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/sober-living-vs-halfway-house",
+      "destination": "/resources/sober-living-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/teen-adolescent-drug-rehab",
+      "destination": "/teen-rehab-programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/texas-drug-rehab-resources-guide",
+      "destination": "/rehab-centers/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/us-treatment-guide-non-citizens",
+      "destination": "/resources/international-patients-usa-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/what-happens-after-rehab",
+      "destination": "/resources/rebuilding-life-after-rehab",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/what-is-a-sober-living-house",
+      "destination": "/resources/sober-living-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/what-to-pack-for-rehab",
+      "destination": "/resources/what-to-bring-to-rehab-packing-list",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/wilderness-adventure-therapy",
+      "destination": "/treatment-types/holistic-therapy",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/women-addiction-treatment",
+      "destination": "/womens-rehab",
+      "statusCode": 301
+    },
+    {
       "source": "/resources/aftercare-planning",
       "destination": "/resources/understanding-rehab-aftercare-programs",
       "statusCode": 301

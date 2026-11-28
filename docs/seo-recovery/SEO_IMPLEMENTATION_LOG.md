@@ -4,7 +4,7 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
-## 2026-11-28 · Phase 1 batch 8 · missing location hubs answer with a 301, not a 404
+## 2026-11-28 · Phase 1 batch 8 · crawler 404s and doorway pages: missing hubs and empty resource pages 301 to real pages
 
 **Owner request:** "continue fixing".
 
@@ -14,8 +14,11 @@ ClaudeBot 2,139 (11-25), Amazonbot 705 (11-28, still going), PerplexityBot 101, 
 ### Change
 `consolidation.mjs` gains `nearestHub()`, used by the middleware after the consolidation rules: a `/rehab-centers/{state}/{city}` or `/rehab-centers/{state}/county/{c}` path **with no page of its own** answers with a 301 to the city's hub under its real slug (`arlington` → `arlington-tx`, `saint-petersburg` → `st-petersburg`), else the state hub (a missing county → the state hub). It never fires for a path that has a page (all 1,103 SPA city hubs and 465 SPA county hubs are prerendered, checked), and it is not part of `target()`/`matches()`, so the sitemap and the SPA are unaffected. Of the 2,030 city URLs the profiles used to link: 478 are real hubs (untouched), **107 → their city hub, 1,444 → the state hub**, 1 (no state hub) unchanged.
 
+### Also: 79 empty `/resources/*` doorway pages → their real page (301)
+Found while auditing prerendered pages that are in no sitemap: **86 `/resources/{slug}` HTML files with no article** (0 of them among the 108 published `blog_articles`). `generate-all-missing-html` had written a generic fallback for each slug when an old sitemap listed it: the title made from the slug ("Best Rehab Aetna 2026 — Resources") and one sentence ("… on RehabLookup. Our directory lists treatment centers across all 50 states."). Crawlers got them as **200, indexable** (8 had 11–91 GSC impressions); visitors got the app's not-found page. 7 were already 301s (batch 4); the other **79 now 301 to the closest real page**, mapped by hand: state/city guides → the state or city hub (`atlanta-drug-rehab-guide` → `/rehab-centers/georgia/atlanta`), insurer pages → the carrier page (`best-rehab-aetna-2026` → `/insurance/aetna-rehab`), topic pages → the published article or national page on the same subject (`relapse-prevention-plan-template` → `/resources/relapse-prevention`, `teen-adolescent-drug-rehab` → `/teen-rehab-programs`), otherwise `/resources`. Every target checked: a real page, not a redirect source, not consolidated, no chain (`check-redirect-targets`: 338 rules, 0 dead, 0 chained). The 79 stub files are deleted, and the homepage's no-script block, which linked 10 of them, links the target pages instead.
+
 ### Validation (local)
-`vitest run` 64 files / 1,187 passed: new cases for missing city/county hubs and alternate spellings, and a check that no existing hub (1,500+) is ever redirected; the middleware suite's "non-prerendered dynamic slug" examples moved to a non-location path.
+`vitest run` 64 files / 1,187 passed: new cases for missing city/county hubs and alternate spellings, and a check that no existing hub (1,500+) is ever redirected; the middleware suite's "non-prerendered dynamic slug" examples moved to a non-location path. `check:internal-links`, `check:redirect-parity`, `check:public-navigation`: pass.
 
 ---
 
