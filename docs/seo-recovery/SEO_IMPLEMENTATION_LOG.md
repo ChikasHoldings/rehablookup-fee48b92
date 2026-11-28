@@ -19,7 +19,7 @@ Of the 42,628 consolidated URLs (16-month GSC): 458 had any impression, **37 had
 
 ### How deletion is served
 * **410 Gone for everyone** (middleware), with a short page linking search, locations and resources. No redirect, no noindex.
-* **No file:** `remove-retired-pages` runs in the build after the last generator; `check:retired-pages` (in `validate:blocking`) fails the build if a deleted page has a file in `dist/`. `generate-seo-html` no longer writes the combo pages (1,510 → 810 pages).
+* **No file:** `remove-retired-pages` runs in the build after the last generator; the build fails if a deleted page has a file in the committed `public/` (`check:retired-pages`, in `validate:blocking`) or in `dist/` after vite and the crawler snapshots (`check:retired-pages:dist`). `generate-seo-html` no longer writes the combo pages (1,510 → 810 pages).
 * **No route renders one:** `<RetiredRoutes>` wraps the app's routes and renders the not-found page for a deleted path; 39 SPA redirect routes into deleted pages removed; SmartCatchAll renders not-found for combos.
 * **Sitemaps:** deleted pages are excluded (`generate-sitemaps`); `sitemap.xml` stays at 3,140 URLs.
 * **vercel.json: 338 → 153 rules**, only true moves (aliases and renames: `/insurance/aetna` → `/insurance/aetna-rehab`, `/alcohol-rehabilitation/{state}` → `/treatment-types/alcohol-rehabilitation/{state}`, `/rehab-centers/new-york/new-york` → `…/new-york-city`, `/privacy` → `/privacy-policy`) and app flows (account, login, ads, retired service links from old emails and bookmarks, which are not SEO pages). 185 rules that sent a page to a different page are gone; 0 dead, 0 chained.

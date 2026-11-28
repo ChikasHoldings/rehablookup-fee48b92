@@ -8,9 +8,12 @@
  *       Runs in build:vercel right after the last HTML generator, so a
  *       generator that still writes such a page cannot ship it.
  *   node --experimental-strip-types scripts/remove-retired-pages.mjs --check [--root dist]
- *       Fails (exit 1) if any such file exists. Part of validate:blocking.
+ *       Fails (exit 1) if any such file exists: check:retired-pages checks the
+ *       committed public/ (validate:blocking, before and after the build);
+ *       check:retired-pages:dist checks dist/ after vite and the crawler
+ *       snapshots, i.e. exactly what ships.
  */
-import { readdirSync, unlinkSync } from "node:fs";
+import { existsSync, readdirSync, unlinkSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRetiredMatcher } from "../src/lib/seo/retired.mjs";
@@ -21,6 +24,10 @@ const args = process.argv.slice(2);
 const CHECK = args.includes("--check");
 const rootArg = args.includes("--root") ? args[args.indexOf("--root") + 1] : "public";
 const dir = path.resolve(ROOT, rootArg);
+if (!existsSync(dir)) {
+  console.error(`✗ check-retired-pages: ${rootArg}/ does not exist`);
+  process.exit(1);
+}
 
 const isRetired = createRetiredMatcher({
   comboCities: new Map(topCities.map((c) => [c.slug, { stateSlug: c.stateSlug }])),
