@@ -11,91 +11,62 @@ import { treatmentCenters } from "@/data/treatmentCenters";
 // different visual treatment that broke cross-page consistency.
 import { SearchResultCard } from "@/components/cards/SearchResultCard";
 import { SearchResultCardSkeleton } from "@/components/skeletons/SearchResultSkeleton";
-import {
-  TREATMENT_FILTERS,
-  matchesTreatmentFilter,
-  asSearchableFacility,
-} from "@/lib/searchFilters";
+import { cityBreakdown, neighbourStatesWithCare, stateListings } from "@/lib/seo/stateTreatmentListings";
+import { getNearbyStates } from "@/data/locationSeoData";
+import { locationHubs } from "@/lib/seo/locationHubs";
 
 interface StateFacilitiesSectionProps {
   stateName: string;
   stateSlug: string;
   abbreviation: string;
-  /** Optional filter — only show facilities matching these treatment types */
-  treatmentFilter?: string[];
+  /**
+   * Canonical treatment filter (src/lib/searchFilters.ts TREATMENT_FILTERS:
+   * "detox", "inpatient", "outpatient", "dual-diagnosis"). Omit to list every
+   * program in the state.
+   */
+  careFilter?: string;
+  /** The care in words, for the empty state ("medical detox"). */
+  careLabel: string;
+  /** /treatment-types/{typeSlug}/{state}: links to neighbouring states. */
+  typeSlug: string;
   /** Section heading override */
   heading?: string;
   /** Subheading override */
   subheading?: string;
 }
 
+/**
+ * Programs on a state treatment page (src/lib/seo/stateTreatmentListings.ts):
+ * only programs whose records list the care, the real count, where they are,
+ * and, when there are none yet, the neighbouring states that have them. All
+ * live data, so the page fills in as facilities join.
+ */
 export function StateFacilitiesSection({
   stateName,
   stateSlug,
   abbreviation,
-  treatmentFilter,
+  careFilter,
+  careLabel,
+  typeSlug,
   heading,
   subheading,
 }: StateFacilitiesSectionProps) {
   const { data: approvedFacilities = [], isLoading } = useStaticFacilities();
 
-  const facilities = useMemo(() => {
-    const allFacilities = [...treatmentCenters, ...approvedFacilities];
-    const stateLower = stateName.toLowerCase();
-
-    let filtered = allFacilities.filter(
-      (f) => f.state.toLowerCase() === stateLower
+  const { listings, cities, neighbours, stateTotal } = useMemo(() => {
+    const all = [...treatmentCenters, ...approvedFacilities];
+    const matched = stateListings(all, stateName, careFilter, abbreviation).sort((a, b) =>
+      a.featured === b.featured ? 0 : a.featured ? -1 : 1,
     );
-
-    // Optional treatment type filter. Callers pass a mix of canonical filter
-    // values ("detox", "inpatient") and raw substring keywords ("IOP",
-    // "withdrawal", "opioid"). Test each entry against the canonical matcher
-    // first — that captures the services → facility_type → description
-    // fallback chain, so "inpatient" surfaces the 44 facility_type=
-    // 'Residential Treatment Center' rows that the old substring match
-    // missed. Unknown entries fall back to a normalized substring search
-    // across services + facility_type + description so condition/substance
-    // keywords (drug, opioid, etc.) keep working.
-    if (treatmentFilter?.length) {
-      const canonicalValues = new Set(TREATMENT_FILTERS.map((o) => o.value));
-      const matchEntry = (entry: string, f: typeof allFacilities[number]): boolean => {
-        const key = entry.toLowerCase().trim();
-        if (canonicalValues.has(key)) {
-          return matchesTreatmentFilter(asSearchableFacility(f), key);
-        }
-        const needle = key.replace(/\s+/g, "");
-        const haystack = [
-          ...(f.treatmentTypes ?? []),
-          f.facilityType ?? "",
-          f.description ?? "",
-        ]
-          .join(" ")
-          .toLowerCase()
-          .replace(/\s+/g, "");
-        return needle.length > 0 && haystack.includes(needle);
-      };
-      const withMatch = filtered.filter((f) =>
-        treatmentFilter.some((entry) => matchEntry(entry, f)),
-      );
-      // If filter yields results, use them; otherwise show all state facilities
-      // (preserves the existing "graceful degradation" UX so a niche
-      // city/treatment combo doesn't render an empty state).
-      if (withMatch.length > 0) filtered = withMatch;
-    }
-
-    return filtered
-      .sort((a, b) => {
-        if (a.featured && !b.featured) return -1;
-        if (!a.featured && b.featured) return 1;
-        return 0;
-      })
-      // 8 cards in a list view is a comfortable above-the-fold-ish
-      // length; was 12 in a 3-col grid (4 rows). The 33% reduction
-      // keeps the section from becoming a long scroll while still
-      // showing meaningful selection. CTA to /rehab-centers/<state>
-      // below the list opens the full directory.
-      .slice(0, 8);
-  }, [approvedFacilities, stateName, treatmentFilter]);
+    return {
+      listings: matched,
+      cities: cityBreakdown(matched),
+      neighbours: matched.length === 0 ? neighbourStatesWithCare(all, getNearbyStates(stateSlug, 6), careFilter) : [],
+      stateTotal: matched.length === 0 ? stateListings(all, stateName, undefined, abbreviation).length : 0,
+    };
+  }, [approvedFacilities, stateName, stateSlug, abbreviation, careFilter]);
+  const facilities = listings.slice(0, 8);
+  const total = listings.length;
 
   return (
     <section className="py-12 bg-muted/30">
@@ -104,7 +75,7 @@ export function StateFacilitiesSection({
           <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 mb-3">
             <Building2 className="h-4 w-4 text-primary" />
             <span className="text-sm font-semibold text-primary">
-              {isLoading ? "Loading..." : `${facilities.length} Treatment Centers`}
+              {isLoading ? "Loading..." : `${total} listed ${total === 1 ? "program" : "programs"}`}
             </span>
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-foreground">
@@ -138,22 +109,60 @@ export function StateFacilitiesSection({
             ))}
           </div>
         ) : (
-          <div className="text-center py-12 rounded-2xl border bg-card max-w-2xl mx-auto">
-            <Building2 className="h-12 w-12 text-muted-foreground/50 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-foreground mb-2">
-              No {stateName} listings match this view yet
+          <div className="rounded-2xl border bg-card max-w-3xl mx-auto p-6 md:p-8">
+            <h3 className="text-lg font-semibold text-foreground">
+              No program in {stateName} lists {careLabel} in our directory yet
             </h3>
-            <p className="text-muted-foreground mb-2">
-              Widen the search to nearby cities or neighbouring states — the directory covers licensed programs nationwide.
+            <p className="mt-2 text-sm text-muted-foreground">
+              This page fills in on its own as {stateName} programs that offer {careLabel} join the directory.
+              {stateTotal > 0 ? ` ${stateTotal} other ${stateTotal === 1 ? "program is" : "programs are"} listed in ${stateName}; they may be able to refer you.` : ""}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
-              <Button asChild variant="default">
-                <Link to="/search-results">Browse Nationwide</Link>
-              </Button>
+            {neighbours.length > 0 && (
+              <div className="mt-5">
+                <p className="text-sm font-semibold text-foreground">Listed in neighboring states</p>
+                <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+                  {neighbours.map((n) => (
+                    <li key={n.slug}>
+                      <Link to={`/treatment-types/${typeSlug}/${n.slug}`} className="text-sm text-primary hover:underline">
+                        {n.name}: {n.count} {n.count === 1 ? "program" : "programs"}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className="flex flex-wrap items-center gap-3 mt-6">
+              {stateTotal > 0 && (
+                <Button asChild variant="default">
+                  <Link to={`/rehab-centers/${stateSlug}`}>All {stateName} programs</Link>
+                </Button>
+              )}
               <Button asChild variant="outline">
-                <Link to="/locations">Browse by Location</Link>
+                <Link to="/search-results">Search nationwide</Link>
               </Button>
             </div>
+          </div>
+        )}
+
+        {cities.length > 1 && (
+          <div className="max-w-5xl mx-auto mt-8 rounded-2xl border bg-card p-6">
+            <h3 className="text-base font-semibold text-foreground">
+              Where the {total} {total === 1 ? "program is" : "programs are"}
+            </h3>
+            <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2 md:grid-cols-3">
+              {cities.slice(0, 18).map((c) => {
+                const href = locationHubs.cityPath(stateSlug, c.city);
+                const label = `${c.city}: ${c.count}`;
+                return (
+                  <li key={c.city} className="text-muted-foreground">
+                    {href ? <Link to={href} className="text-primary hover:underline">{label}</Link> : label}
+                  </li>
+                );
+              })}
+            </ul>
+            {cities.length > 18 && (
+              <p className="mt-2 text-xs text-muted-foreground">and {cities.length - 18} more {cities.length - 18 === 1 ? "city" : "cities"}</p>
+            )}
           </div>
         )}
 

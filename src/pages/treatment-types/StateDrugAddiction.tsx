@@ -116,9 +116,9 @@ const StateDrugAddiction = () => {
 
       <StateFacilitiesSection
         stateName={stateName} stateSlug={stateSlug!} abbreviation={abbreviation}
-        treatmentFilter={["drug", "substance", "opioid", "heroin", "cocaine", "meth"]}
+        careLabel="drug addiction treatment" typeSlug="drug-addiction"
         heading={`Drug Rehab Centers in ${stateName}`}
-        subheading={`Browse verified drug addiction treatment facilities across ${stateName}`}
+        subheading={`Every substance use treatment program listed in ${stateName}. Confirm the substances and services each one treats before you go.`}
       />
 
       {sections.map((section, idx) => (

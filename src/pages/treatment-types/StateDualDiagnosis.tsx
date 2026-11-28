@@ -130,9 +130,9 @@ const StateDualDiagnosis = () => {
       </section>
 
       <StateFacilitiesSection stateName={stateName} stateSlug={stateSlug!} abbreviation={abbreviation}
-        treatmentFilter={["dual diagnosis", "co-occurring", "mental health"]}
+        careFilter="dual-diagnosis" careLabel="dual diagnosis treatment" typeSlug="dual-diagnosis-treatment"
         heading={`Dual Diagnosis Centers in ${stateName}`}
-        subheading={`Browse verified dual diagnosis treatment facilities across ${stateName}`} />
+        subheading={`Programs in ${stateName} whose records list treatment for co-occurring mental health and substance use disorders. Confirm the services with each program.`} />
 
       {/* State-Specific Content */}
       {sections.map((section, idx) => (

@@ -132,9 +132,9 @@ const StateInpatientRehab = () => {
       </section>
 
       <StateFacilitiesSection stateName={stateName} stateSlug={stateSlug!} abbreviation={abbreviation}
-        treatmentFilter={["inpatient", "residential"]}
+        careFilter="inpatient" careLabel="residential (inpatient) treatment" typeSlug="residential-inpatient"
         heading={`Inpatient Rehab Centers in ${stateName}`}
-        subheading={`Browse verified residential treatment facilities across ${stateName}`} />
+        subheading={`Programs in ${stateName} whose records list residential or inpatient care. Confirm bed availability and admission criteria with each program.`} />
 
       {sections.map((section, idx) => (
         <section key={idx} className={`py-12 md:py-16 ${idx % 2 === 0 ? "bg-muted/30" : ""}`}>
