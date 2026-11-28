@@ -39,10 +39,31 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   fetchAllFacilities,
   groupByStateCity,
+  stateCityKey,
   stateCityKeyFromSlugs,
   renderFacilityList,
   ALLOW_EMPTY_FACILITY_DATA,
 } from "./_facility-data.mjs";
+import { statesData } from "../src/data/locationSeoData.ts";
+
+/**
+ * Hub slug → the city it is for (locationSeoData). Hub slugs carry a state
+ * suffix where a city name repeats across states (`madison-al`, `aurora-co`)
+ * or differ from the name (`coeur-d-alene`), so keying the page by its slug
+ * found nothing for 102 hubs whose city has listings — crawlers saw an empty
+ * page while visitors (CityPage matches the hub's city NAME) saw the listings.
+ * Matching by the hub's own city name is the same city, not proximity.
+ */
+const HUB_CITY = new Map(
+  statesData.flatMap((s) => s.cities.map((c) => [`${s.slug}/${c.slug}`, { state: s.name, city: c.name }])),
+);
+
+/** Facilities for a city hub page: by the hub's city name, else by its slug (previous behaviour). */
+export function hubMatches(byCity, stateSlug, citySlug) {
+  const hub = HUB_CITY.get(`${stateSlug}/${citySlug}`);
+  const byName = hub ? byCity.get(stateCityKey(hub.state, hub.city)) : undefined;
+  return byName?.length ? byName : byCity.get(stateCityKeyFromSlugs(stateSlug, citySlug)) ?? [];
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -132,7 +153,7 @@ async function main() {
       // facility's recorded city to the same value, so
       // /rehab-centers/missouri/st-charles finds the facilities stored
       // as "Saint Charles" instead of shipping an empty inventory block.
-      const matches = byCity.get(stateCityKeyFromSlugs(stateSlug, city)) ?? [];
+      const matches = hubMatches(byCity, stateSlug, city);
       if (matches.length === 0) {
         pagesWithout++;
         continue;

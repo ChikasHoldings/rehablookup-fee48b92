@@ -30,6 +30,7 @@ const PRERENDERED = vi.hoisted(() => [
   "/drug-rehab-near-me", // near-me national
   "/rehab-centers/california/county/los-angeles", // county page
   "/rehab-centers/california/san-bruno", // city page outside the combo city list
+  "/rehab-centers/new-york/new-york-city", // city page (…/new-york/new-york 301s to it in vercel.json)
   // Consolidated families (2026-11-28) are prerendered too, but answer with a
   // 301 before any crawler/human branch: see the consolidation suite below.
 ]);
@@ -122,6 +123,8 @@ describe("consolidated template families answer with a 301 for everyone", () => 
     ["/alcohol-rehab-in-los-angeles/", "/rehab-centers/california/los-angeles"],
     // A combo for a city outside topCities still lands on that city's hub.
     ["/luxury-rehab-in-san-bruno", "/rehab-centers/california/san-bruno"],
+    // The vercel.json 301 /rehab-centers/new-york/new-york is followed: one hop.
+    ["/drug-rehab-near-me/new-york/new-york", "/rehab-centers/new-york/new-york-city"],
   ];
 
   describe.each([

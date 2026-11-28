@@ -5,16 +5,23 @@ import { createCityHubIndex, createConsolidator } from "@/lib/seo/consolidation.
 import { consolidatedHref } from "@/lib/seo/consolidatedLinks";
 import { cityHubLinks } from "@/lib/seo/locationHubs";
 import { topCities } from "@/data/seoPageConfig";
+import { PRERENDERED_REDIRECTS } from "../../../../prerender-redirects";
 
 // The real build list of prerendered pages: what the middleware checks targets against.
 const manifestSrc = readFileSync(path.resolve(__dirname, "../../../../prerender-manifest.ts"), "utf8");
 const PRERENDERED = new Set<string>(
   JSON.parse(manifestSrc.slice(manifestSrc.indexOf("= [") + 2, manifestSrc.lastIndexOf("]") + 1)),
 );
+// Same target rules as middleware.ts: a page vercel.json redirects is never a
+// target; a literal rule is followed to its destination.
+const REDIRECTS: Readonly<Record<string, string | null>> = PRERENDERED_REDIRECTS;
+const isLandingPage = (p: string) => PRERENDERED.has(p) && !Object.prototype.hasOwnProperty.call(REDIRECTS, p);
+const followRedirect = (p: string) => (Object.prototype.hasOwnProperty.call(REDIRECTS, p) ? REDIRECTS[p] ?? p : p);
 const consolidator = createConsolidator({
-  exists: (p) => PRERENDERED.has(p),
+  exists: isLandingPage,
+  alias: followRedirect,
   comboCities: new Map(topCities.map((c) => [c.slug, { stateSlug: c.stateSlug }])),
-  cityHubFor: createCityHubIndex(PRERENDERED),
+  cityHubFor: createCityHubIndex([...PRERENDERED].filter(isLandingPage)),
 });
 
 describe("consolidation (301) of thin template families", () => {
@@ -25,7 +32,10 @@ describe("consolidation (301) of thin template families", () => {
       const t = consolidator.target(p);
       if (!t) continue;
       consolidated++;
-      const ok = (PRERENDERED.has(t) || t === "/for-providers" || t === "/locations" || t === "/insurance") && !consolidator.matches(t);
+      const ok =
+        (isLandingPage(t) || t === "/for-providers" || t === "/locations" || t === "/insurance") &&
+        !consolidator.matches(t) &&
+        !Object.prototype.hasOwnProperty.call(REDIRECTS, t);
       if (!ok && bad.length < 10) bad.push(`${p} -> ${t}`);
     }
     expect(bad).toEqual([]);
@@ -67,6 +77,8 @@ describe("consolidation (301) of thin template families", () => {
     ["/suboxone-clinic-in-houston", "/rehab-centers/texas/houston"],
     // Outside topCities: the city's own hub (old static city pages linked these).
     ["/alcohol-rehab-in-san-bruno", "/rehab-centers/california/san-bruno"],
+    // /rehab-centers/new-york/new-york is itself a 301: follow it, no chain.
+    ["/drug-rehab-near-me/new-york/new-york", "/rehab-centers/new-york/new-york-city"],
   ])("%s → %s", (from, to) => {
     expect(consolidator.target(from)).toBe(to);
   });

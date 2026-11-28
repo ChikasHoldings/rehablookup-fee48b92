@@ -82,7 +82,7 @@
     "generate:all-missing-html": "node scripts/generate-all-missing-html.mjs",
     "generate:remaining-nearme": "node scripts/generate-remaining-nearme.mjs",
     "generate:missing-nearme": "node scripts/generate-missing-nearme-html.mjs",
-    "inject:city-inventory": "node scripts/inject-city-facility-inventory.mjs",
+    "inject:city-inventory": "node --experimental-strip-types scripts/inject-city-facility-inventory.mjs",
     "check:location-inventory": "node scripts/check-location-inventory-smoke.mjs",
     "check:facility-inventory": "REQUIRE_FACILITY_MANIFEST=1 node scripts/check-facility-sitemap-sync.mjs",
     "check:location-inventory:strict": "REQUIRE_FACILITY_MANIFEST=1 node scripts/check-location-inventory-smoke.mjs",
