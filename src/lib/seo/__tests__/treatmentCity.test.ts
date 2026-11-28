@@ -33,6 +33,14 @@ describe("treatment x city pages: built only where distinct", () => {
     expect(pages.map((p: { city: { slug: string }; matching: unknown[]; total: number }) => [p.city.slug, p.matching.length, p.total])).toEqual([["houston", 3, 4]]);
   });
 
+  it("lists each page once, even when a city appears twice in the location data", () => {
+    const states = [{ name: "Texas", slug: "texas", abbreviation: "TX", cities: [{ name: "Houston", slug: "houston" }, { name: "Houston", slug: "houston" }] }];
+    const f = (id: string) => ({ id, city: "Houston", state: "Texas", facility_type: "Outpatient Program" });
+    const services = new Map([["1", ["Detoxification"]], ["2", ["Detoxification"]], ["3", ["Detoxification"]]]);
+    expect(distinctPages(states, [f("1"), f("2"), f("3"), f("4")], services).length).toBe(1);
+    expect(new Set(TREATMENT_CITY_PAGES).size).toBe(TREATMENT_CITY_PAGES.length);
+  });
+
   it("the deleted-page matcher keeps exactly the built pages", () => {
     const isRetired = createRetiredMatcher();
     expect(TREATMENT_CITY_PAGES.length).toBeGreaterThan(0);

@@ -671,7 +671,7 @@ async function ensureTreatmentCityPagesInSitemap(prerenderedPaths) {
   const mainPath = path.join(publicDir, "sitemap.xml");
   let xml = await readFile(mainPath, "utf8");
   const listed = new Set([...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => (urlPath(m[1]) || "").replace(/\/$/, "")));
-  const add = TREATMENT_CITY_PAGES.filter((p) => prerenderedPaths.has(p) && !listed.has(p) && !pathIsRobotsBlocked(p));
+  const add = [...new Set(TREATMENT_CITY_PAGES)].filter((p) => prerenderedPaths.has(p) && !listed.has(p) && !pathIsRobotsBlocked(p));
   console.log(`[sitemap] treatment x city pages: ${TREATMENT_CITY_PAGES.length} built; adding ${add.length} missing from sitemap.xml`);
   if (add.length === 0) return;
   const lastmod = new Date().toISOString().slice(0, 10);

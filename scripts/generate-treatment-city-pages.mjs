@@ -36,13 +36,18 @@ const esc = (s = "") =>
 /** Every distinct page: { care, state, city, matching, total }. */
 export function distinctPages(statesData, facilities, services) {
   const pages = [];
+  const seen = new Set(); // statesData lists a few cities twice (e.g. Winston-Salem)
   for (const state of statesData) {
     const inState = facilities.filter((f) => statesMatch(f.state, state.name));
     for (const city of state.cities) {
       const inCity = inState.filter((f) => citiesMatch(f.city, city.name));
       for (const care of CITY_CARE) {
         const matching = inCity.filter((f) => offersCityCare(care, services.get(f.id), f.facility_type));
-        if (isDistinct(matching.length, inCity.length)) pages.push({ care, state, city, matching, total: inCity.length });
+        const key = treatmentCityPath(care.typeSlug, state.slug, city.slug);
+        if (!seen.has(key) && isDistinct(matching.length, inCity.length)) {
+          seen.add(key);
+          pages.push({ care, state, city, matching, total: inCity.length });
+        }
       }
     }
   }
