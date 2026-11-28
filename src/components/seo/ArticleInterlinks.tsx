@@ -2,171 +2,42 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// Topic-based article linking matrix for SEO crawlability
-// Maps keywords/topics to related article slugs
+// Topic-based article linking matrix for SEO crawlability.
+// Maps keywords/topics to related article slugs. Every slug must be a
+// published article (ArticleInterlinks.test.ts checks the prerender manifest):
+// links to articles that do not exist, or to deleted pages, are never shown.
 export const topicArticleMatrix: Record<string, string[]> = {
   // Substance-specific topics
-  "alcohol": [
-    "signs-of-alcohol-addiction",
-    "alcohol-detox-timeline",
-    "alcohol-withdrawal-guide",
-    "alcohol-rehab-what-to-expect",
-    "alcohol-addiction-and-liver-health",
-  ],
-  "opioid": [
-    "opioid-epidemic-facts",
-    "fentanyl-crisis-guide",
-    "medication-assisted-treatment-guide",
-    "naloxone-saves-lives",
-    "prescription-opioid-addiction",
-  ],
-  "fentanyl": [
-    "fentanyl-crisis-guide",
-    "fentanyl-addiction-treatment",
-    "opioid-epidemic-facts",
-    "medication-assisted-treatment-guide",
-  ],
-  "heroin": [
-    "heroin-addiction-treatment",
-    "opioid-epidemic-facts",
-    "medication-assisted-treatment-guide",
-    "fentanyl-crisis-guide",
-  ],
-  "cocaine": [
-    "cocaine-addiction-treatment",
-    "stimulant-addiction-recovery",
-    "cocaine-detox-process",
-  ],
-  "meth": [
-    "meth-addiction-treatment",
-    "stimulant-addiction-recovery",
-    "crystal-meth-recovery",
-  ],
-  "prescription": [
-    "prescription-drug-addiction",
-    "prescription-opioid-addiction",
-    "benzo-addiction-treatment",
-    "adderall-addiction-treatment",
-  ],
-  
+  "alcohol": ["alcohol-withdrawal-guide", "drug-rehab-vs-alcohol-rehab", "detox-timeline", "what-happens-after-detox"],
+  "opioid": ["opioid-epidemic-facts", "fentanyl-crisis-guide", "medication-assisted-treatment-guide", "naloxone-narcan-overdose-rescue-guide", "suboxone-vs-methadone-comparison"],
+  "fentanyl": ["fentanyl-crisis-guide", "naloxone-narcan-overdose-rescue-guide", "opioid-epidemic-facts", "medication-assisted-treatment-guide"],
+  "heroin": ["opioid-epidemic-facts", "medication-assisted-treatment-guide", "suboxone-vs-methadone-comparison", "fentanyl-crisis-guide"],
+  "cocaine": ["drug-withdrawal-symptoms-timeline", "drug-rehab-vs-alcohol-rehab", "dual-diagnosis-explained"],
+  "meth": ["drug-withdrawal-symptoms-timeline", "drug-rehab-vs-alcohol-rehab", "dual-diagnosis-explained"],
+  "prescription": ["prescription-drug-addiction", "opioid-epidemic-facts", "medication-assisted-treatment-guide"],
+
   // Treatment type topics
-  "detox": [
-    "detox-timeline",
-    "what-to-expect-in-detox",
-    "medical-detox-benefits",
-    "alcohol-detox-timeline",
-    "opioid-detox-timeline",
-  ],
-  "inpatient": [
-    "inpatient-vs-outpatient",
-    "what-to-expect-in-rehab",
-    "residential-treatment-guide",
-    "choosing-right-program",
-    "30-vs-90-day-rehab",
-  ],
-  "outpatient": [
-    "inpatient-vs-outpatient",
-    "php-vs-iop",
-    "outpatient-treatment-guide",
-    "iop-program-guide",
-    "php-program-guide",
-  ],
-  "mat": [
-    "medication-assisted-treatment-guide",
-    "suboxone-treatment-guide",
-    "methadone-maintenance",
-    "vivitrol-shot-guide",
-    "naltrexone-treatment",
-  ],
-  "dual-diagnosis": [
-    "dual-diagnosis-explained",
-    "anxiety-and-addiction",
-    "depression-and-addiction",
-    "ptsd-and-substance-abuse",
-    "mental-health-addiction-connection",
-  ],
-  
+  "detox": ["detox-timeline", "detox-vs-rehab", "drug-withdrawal-symptoms-timeline", "alcohol-withdrawal-guide", "what-happens-after-detox"],
+  "inpatient": ["outpatient-vs-inpatient", "how-long-does-rehab-take", "30-vs-90-day-rehab", "what-to-bring-to-rehab-packing-list", "can-you-visit-someone-in-rehab"],
+  "outpatient": ["outpatient-vs-inpatient", "php-vs-iop-vs-outpatient", "what-is-php-treatment"],
+  "mat": ["medication-assisted-treatment-guide", "suboxone-vs-methadone-comparison", "naloxone-narcan-overdose-rescue-guide"],
+  "dual-diagnosis": ["dual-diagnosis-explained", "mental-health-addiction-connection", "rehab-for-depression-and-addiction", "trauma-informed-care"],
+
   // Process topics
-  "choosing": [
-    "choosing-right-program",
-    "questions-to-ask-rehab",
-    "what-to-look-for-in-rehab",
-    "accreditation-matters",
-    "best-states-for-rehab",
-  ],
-  "insurance": [
-    "insurance-coverage-guide",
-    "verifying-insurance-benefits",
-    "insurance-appeal-rehab-denial",
-    "paying-for-rehab",
-    "medicaid-coverage-rehab",
-  ],
-  "cost": [
-    "paying-for-rehab",
-    "insurance-coverage-guide",
-    "free-rehab-options",
-    "scholarship-programs-rehab",
-    "state-funded-treatment",
-  ],
-  "family": [
-    "how-to-help-loved-one",
-    "family-support-guide",
-    "intervention-guide",
-    "supporting-recovery",
-    "enabling-vs-helping",
-  ],
-  "aftercare": [
-    "aftercare-planning",
-    "sober-living-guide",
-    "relapse-prevention",
-    "building-support-network",
-    "life-after-rehab",
-  ],
-  "relapse": [
-    "relapse-prevention",
-    "relapse-warning-signs",
-    "what-to-do-after-relapse",
-    "building-support-network",
-    "triggers-and-cravings",
-  ],
-  
+  "choosing": ["how-to-find-good-rehab", "questions-to-ask-before-rehab", "how-to-verify-rehab-center", "rehab-accreditation-guide", "luxury-rehab-vs-standard"],
+  "insurance": ["does-medicaid-cover-drug-rehab", "insurance-appeal-rehab-denial", "private-pay-vs-insurance-rehab", "how-to-pay-for-rehab-without-insurance"],
+  "cost": ["how-much-does-rehab-cost-per-day", "how-to-pay-for-rehab-without-insurance", "private-pay-vs-insurance-rehab", "does-medicaid-cover-drug-rehab"],
+  "family": ["how-to-help-loved-one", "how-to-convince-someone-to-go-to-rehab", "how-to-stage-an-intervention", "how-to-support-someone-in-recovery", "how-to-help-someone-who-doesnt-want-help"],
+  "aftercare": ["understanding-rehab-aftercare-programs", "sober-living-guide", "rebuilding-life-after-rehab", "relapse-prevention"],
+  "relapse": ["relapse-prevention", "signs-of-relapse-warning-signs", "understanding-rehab-aftercare-programs", "building-sober-relationships"],
+
   // Demographics
-  "veterans": [
-    "veterans-addiction-resources",
-    "va-addiction-treatment",
-    "ptsd-and-substance-abuse",
-    "military-rehab-programs",
-  ],
-  "teens": [
-    "teen-adolescent-drug-rehab",
-    "youth-addiction-warning-signs",
-    "talking-to-teens-about-drugs",
-    "teen-intervention-guide",
-  ],
-  "women": [
-    "womens-rehab-programs",
-    "pregnancy-and-addiction",
-    "trauma-informed-care",
-    "gender-specific-treatment",
-  ],
-  "lgbtq": [
-    "lgbtq-addiction-treatment",
-    "lgbtq-affirming-rehab",
-    "trauma-informed-care",
-    "inclusive-recovery-spaces",
-  ],
-  "first-responder": [
-    "first-responder-addiction-treatment",
-    "ptsd-and-substance-abuse",
-    "confidential-treatment-programs",
-    "peer-support-programs",
-  ],
-  "healthcare": [
-    "healthcare-worker-addiction-treatment",
-    "php-programs-professionals",
-    "confidential-treatment-programs",
-    "professional-licensing-and-rehab",
-  ],
+  "veterans": ["veterans-addiction-resources", "trauma-informed-care"],
+  "teens": ["youth-addiction-warning-signs", "young-adult-treatment"],
+  "women": ["trauma-informed-care", "rehab-for-depression-and-addiction"],
+  "lgbtq": ["lgbtq-addiction-treatment", "trauma-informed-care"],
+  "first-responder": ["first-responder-addiction-treatment", "rehab-for-police-fire-ems", "is-rehab-confidential"],
+  "healthcare": ["healthcare-worker-addiction-treatment", "executive-professional-rehab", "is-rehab-confidential", "fmla-addiction-treatment-employee-rights"],
 };
 
 // Category to related categories mapping
@@ -186,18 +57,17 @@ export const categoryRelationships: Record<string, string[]> = {
   "financial": ["insurance-and-payment", "getting-started"],
 };
 
-// Featured article pillars that should be linked frequently
+// Featured article pillars that should be linked frequently (published articles only).
 export const pillarArticles = [
-  { slug: "types-of-addiction-treatment", title: "Types of Addiction Treatment", topic: "treatment" },
-  { slug: "choosing-right-program", title: "How to Choose the Right Rehab", topic: "choosing" },
-  { slug: "insurance-coverage-guide", title: "Insurance Coverage Guide", topic: "insurance" },
-  { slug: "what-to-expect-in-rehab", title: "What to Expect in Rehab", topic: "inpatient" },
+  { slug: "how-to-find-good-rehab", title: "How to Choose the Right Rehab", topic: "choosing" },
+  { slug: "outpatient-vs-inpatient", title: "Inpatient vs. Outpatient Treatment", topic: "inpatient" },
+  { slug: "does-medicaid-cover-drug-rehab", title: "Does Medicaid Cover Rehab?", topic: "insurance" },
   { slug: "medication-assisted-treatment-guide", title: "MAT Treatment Guide", topic: "mat" },
   { slug: "dual-diagnosis-explained", title: "Dual Diagnosis Explained", topic: "dual-diagnosis" },
   { slug: "relapse-prevention", title: "Relapse Prevention Guide", topic: "relapse" },
   { slug: "how-to-help-loved-one", title: "Helping a Loved One", topic: "family" },
   { slug: "detox-timeline", title: "Detox Timeline Guide", topic: "detox" },
-  { slug: "paying-for-rehab", title: "Paying for Rehab", topic: "cost" },
+  { slug: "how-much-does-rehab-cost-per-day", title: "What Rehab Costs", topic: "cost" },
 ];
 
 interface ArticleInterlinksProps {
