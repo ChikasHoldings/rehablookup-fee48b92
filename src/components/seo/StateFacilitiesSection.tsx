@@ -14,6 +14,7 @@ import { SearchResultCardSkeleton } from "@/components/skeletons/SearchResultSke
 import { cityBreakdown, neighbourStatesWithCare, stateListings } from "@/lib/seo/stateTreatmentListings";
 import { getNearbyStates } from "@/data/locationSeoData";
 import { locationHubs } from "@/lib/seo/locationHubs";
+import { StateResources } from "@/components/seo/StateResources";
 
 interface StateFacilitiesSectionProps {
   stateName: string;
@@ -177,6 +178,7 @@ export function StateFacilitiesSection({
           </div>
         )}
       </div>
+      <StateResources stateName={stateName} />
     </section>
   );
 }

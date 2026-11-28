@@ -14,6 +14,7 @@ import { LandingFeaturedSection } from "@/components/featured/LandingFeaturedSec
 import { useFacilityChildData } from "@/hooks/useFacilityChildData";
 import { computeLocationFacts } from "@/lib/seo/locationFacts";
 import { LocationFacts } from "@/components/seo/LocationFacts";
+import { StateResources } from "@/components/seo/StateResources";
 import { useStaticFacilities } from "@/hooks/useStaticFacilities";
 import { citiesMatch } from "@/lib/cityNameMatch";
 
@@ -452,6 +453,7 @@ const CityPage = () => {
       </section>
 
       <LocationFacts facts={facts} place={`${cityData.name}, ${stateData.abbreviation}`} />
+      <StateResources stateName={stateData.name} place={cityData.name} />
 
       {/* Trust signals — compact dense row (matches StatePage) */}
       <section className="border-b bg-secondary/30 py-6">

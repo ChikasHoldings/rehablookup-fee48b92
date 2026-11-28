@@ -9,6 +9,7 @@ import { useStaticFacilities } from "@/hooks/useStaticFacilities";
 import { useFacilityChildData } from "@/hooks/useFacilityChildData";
 import { computeLocationFacts } from "@/lib/seo/locationFacts";
 import { LocationFacts } from "@/components/seo/LocationFacts";
+import { StateResources } from "@/components/seo/StateResources";
 import { cityInList } from "@/lib/cityNameMatch";
 import { getStateBySlug } from "@/data/locationSeoData";
 import { getCountiesForState, getStateCountyData } from "@/data/countySeoData";
@@ -580,6 +581,7 @@ export default function CountyPage() {
         })()}
 
         <LocationFacts facts={facts} place={`${countyData.name} County`} />
+        <StateResources stateName={stateData.name} place={`${countyData.name} County`} />
 
         {/* Smart Internal Links */}
         <SmartInternalLinks

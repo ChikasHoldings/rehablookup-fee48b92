@@ -764,7 +764,7 @@ const StatePage = () => {
                 </h2>
               </div>
               <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-                Most {stateData.abbreviation} facilities accept major insurance under the ACA and Mental Health Parity.
+                Payment differs by program. Most programs listed in the directory record Medicaid and self-pay; commercial plan networks are rarely on record, so ask your insurer which {stateData.abbreviation} programs are in network.
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {[

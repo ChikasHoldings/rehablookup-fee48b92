@@ -1,0 +1,466 @@
+{
+  "source": "SAMHSA FindTreatment.gov, State Agencies (https://findtreatment.gov/state-agencies)",
+  "sourceData": "https://findtreatment.gov/locator/stateAgencyList.json",
+  "fetched": "2026-11-28",
+  "agencies": {
+    "Alabama": {
+      "name": "Alabama Department of Mental Health",
+      "url": "https://www.mh.alabama.gov",
+      "phone": "(334)-242-3454",
+      "hotline": "(800)-367-0955",
+      "crisisUrl": "https://mh.alabama.gov/988-2/",
+      "city": "Montgomery",
+      "updated": "2025-09-23"
+    },
+    "Alaska": {
+      "name": "Alaska Division of Behavioral Health",
+      "url": "https://health.alaska.gov/en/division-of-behavioral-health/",
+      "phone": "(907)-269-3600",
+      "hotline": "(800)-770-3930",
+      "crisisUrl": null,
+      "city": "Juneau",
+      "updated": "2025-09-23"
+    },
+    "Arizona": {
+      "name": "Arizona Department of Health Services",
+      "url": "https://www.azahcccs.gov",
+      "phone": "(602)-542-1025",
+      "hotline": null,
+      "crisisUrl": null,
+      "city": "Phoenix",
+      "updated": "2023-02-08"
+    },
+    "Arkansas": {
+      "name": "Arkansas Division of Human Services",
+      "url": "https://humanservices.arkansas.gov",
+      "phone": "(501)-686-9164",
+      "hotline": null,
+      "crisisUrl": null,
+      "city": "Little Rock",
+      "updated": "2025-03-12"
+    },
+    "California": {
+      "name": "California Dept of Health Care Services, Behavioral Health Services",
+      "url": "https://www.dhcs.ca.gov/services/Pages/BHS.aspx",
+      "phone": "(800)-879-2772",
+      "hotline": "(916)-445-1943",
+      "crisisUrl": "https://www.dhcs.ca.gov/services/Pages/default.aspx",
+      "city": "Sacramento",
+      "updated": "2025-09-23"
+    },
+    "Colorado": {
+      "name": "Colorado Department of Human Services Office of Behavioral Health",
+      "url": "https://bha.colorado.gov/about/programs-we-fund/adults",
+      "phone": "(303)-866-7400",
+      "hotline": null,
+      "crisisUrl": "https://ownpath.co/",
+      "city": "Denver",
+      "updated": "2025-09-23"
+    },
+    "Connecticut": {
+      "name": "Connecticut Department of Mental Health and Addiction Services",
+      "url": "https://portal.ct.gov/dmhas",
+      "phone": "(860)-418-7000",
+      "hotline": null,
+      "crisisUrl": "https://portal.ct.gov/DMHAS/Programs-and-Services/Finding-Services/Crisis-Services",
+      "city": "Hartford",
+      "updated": "2025-03-12"
+    },
+    "Delaware": {
+      "name": "Delaware Health and Social Services Division of Substance and MH",
+      "url": "https://dhss.delaware.gov/dsamh/policies/index/",
+      "phone": "(302)-255-9399",
+      "hotline": null,
+      "crisisUrl": null,
+      "city": "New Castle",
+      "updated": "2025-09-25"
+    },
+    "District of Columbia": {
+      "name": "DC Department of Behavioral Health",
+      "url": "https://dbh.dc.gov",
+      "phone": "(202)-673-2200",
+      "hotline": "(888)-793-4357",
+      "crisisUrl": "https://dbh.dc.gov/page/where-get-help",
+      "city": "Washington",
+      "updated": "2026-10-05"
+    },
+    "Florida": {
+      "name": "Florida Department of Children and Families, Office of SA and MH",
+      "url": "https://www.myflfamilies.com",
+      "phone": "(850)-487-2920",
+      "hotline": null,
+      "crisisUrl": "https://www.myflfamilies.com/SAMH-Get-Help",
+      "city": "Tallahassee",
+      "updated": "2025-09-23"
+    },
+    "Georgia": {
+      "name": "Georgia Dept of Behavioral Health and IDD",
+      "url": "https://dbhdd.georgia.gov",
+      "phone": "(404)-657-2252",
+      "hotline": "(800)-715-4225",
+      "crisisUrl": "https://providersearch.carelonbehavioralhealth.com/#/provider/home/277",
+      "city": "Atlanta",
+      "updated": "2025-09-23"
+    },
+    "Hawaii": {
+      "name": "Hawaii Department of Health, Alcohol and Drug Abuse Division",
+      "url": "https://health.hawaii.gov/substance-abuse",
+      "phone": "(808)-692-7506",
+      "hotline": null,
+      "crisisUrl": null,
+      "city": "Kapolei",
+      "updated": "2025-09-23"
+    },
+    "Idaho": {
+      "name": "Idaho Department of Health and Welfare",
+      "url": "https://healthandwelfare.idaho.gov/services-programs/behavioral-health",
+      "phone": "(208)-334-6997",
+      "hotline": null,
+      "crisisUrl": "https://healthandwelfare.idaho.gov/services-programs/behavioral-health/about-substance-use-disorder",
+      "city": "Boise",
+      "updated": "2025-09-23"
+    },
+    "Illinois": {
+      "name": "Illinois Dept of Human Servs, Division of Mental Health and Recovery",
+      "url": "https://www.dhs.state.il.us/page.aspx?item=173457",
+      "phone": "(312)-814-3840",
+      "hotline": null,
+      "crisisUrl": null,
+      "city": "Chicago",
+      "updated": "2025-09-02"
+    },
+    "Indiana": {
+      "name": "Indiana Division of Mental Health and Addiction",
+      "url": "https://www.in.gov/fssa/dmha/",
+      "phone": "(317)-232-7800",
+      "hotline": "(800)-662-4357",
+      "crisisUrl": null,
+      "city": "Indianapolis",
+      "updated": "2026-07-07"
+    },
+    "Iowa": {
+      "name": "IA Dept of Health and Human Services",
+      "url": "https://hhs.iowa.gov/",
+      "phone": "(515)-281-7689",
+      "hotline": "(866)-242-4111",
+      "crisisUrl": "https://yourlifeiowa.org/",
+      "city": "Des Moines",
+      "updated": "2024-06-17"
+    },
+    "Kansas": {
+      "name": "Behav Hlth Servs Commission, KS Dept for Aging & Disability Servs",
+      "url": "https://www.kdads.ks.gov/services-programs/behavioral-health",
+      "phone": "(785)-296-3471",
+      "hotline": "(866)-645-8216",
+      "crisisUrl": "https://www.kdads.ks.gov/services-programs/behavioral-health/contact-behavioral-health",
+      "city": "Topeka",
+      "updated": "2025-03-13"
+    },
+    "Kentucky": {
+      "name": "Kentucky Dept for Behavioral Health, DD/ID Disabilities",
+      "url": "https://dbhdid.ky.gov/",
+      "phone": "(502)-564-4527",
+      "hotline": null,
+      "crisisUrl": "https://dbhdid.ky.gov/providerdirectory",
+      "city": "Frankfort",
+      "updated": "2025-09-02"
+    },
+    "Louisiana": {
+      "name": "Louisiana Department of Health, Office of Behavioral Health",
+      "url": "https://ldh.la.gov/microsite/10",
+      "phone": "(225)-342-2540",
+      "hotline": null,
+      "crisisUrl": null,
+      "city": "Baton Rouge",
+      "updated": "2025-09-23"
+    },
+    "Maine": {
+      "name": "Maine Dept of Health & Human Services, Office of Behavioral Health",
+      "url": "https://www.maine.gov/dhhs/obh",
+      "phone": "(207)-287-2595",
+      "hotline": null,
+      "crisisUrl": null,
+      "city": "Augusta",
+      "updated": "2025-03-13"
+    },
+    "Maryland": {
+      "name": "Maryland Dept of Health Spring Grove Hospital Center-Dix Bldg",
+      "url": "https://health.maryland.gov/bha/pages/index.aspx",
+      "phone": "(410)-402-8300",
+      "hotline": null,
+      "crisisUrl": null,
+      "city": "Catonsville",
+      "updated": "2025-09-23"
+    },
+    "Massachusetts": {
+      "name": "Massachusetts Dept of Public Health, Bureau of SA Addiction Services",
+      "url": "https://www.mass.gov/orgs/bureau-of-substance-addiction-services",
+      "phone": "(617)-624-5111",
+      "hotline": "(800)-327-5050",
+      "crisisUrl": null,
+      "city": "Boston",
+      "updated": "2022-08-17"
+    },
+    "Michigan": {
+      "name": "Michigan Dept of Health and Human Services",
+      "url": "http://www.michigan.gov/mdhhs",
+      "phone": "(517)-335-2300",
+      "hotline": "(844)-275-6324",
+      "crisisUrl": "https://www.michigan.gov/mdhhs/keep-mi-healthy/mentalhealth/drugcontrol/welcome/get-help-now-behavioral-health_1",
+      "city": "Lansing",
+      "updated": "2026-02-11"
+    },
+    "Minnesota": {
+      "name": "Minnesota Department of Human Services, Behavioral Health Division",
+      "url": "https://mn.gov/dhs/",
+      "phone": "(651)-431-2460",
+      "hotline": null,
+      "crisisUrl": "http://licensinglookup.dhs.state.mn.us",
+      "city": "Saint Paul",
+      "updated": "2022-03-28"
+    },
+    "Mississippi": {
+      "name": "Mississippi Department of Mental Health",
+      "url": "https://www.dmh.ms.gov/service-options/alcohol-and-drug-services/",
+      "phone": "(601)-359-1288",
+      "hotline": "(877)-210-8513",
+      "crisisUrl": "https://www.dmh.ms.gov",
+      "city": "Jackson",
+      "updated": "2025-09-23"
+    },
+    "Missouri": {
+      "name": "Missouri Department of Mental Health",
+      "url": "https://dmh.mo.gov/behavioral-health",
+      "phone": "(573)-751-4942",
+      "hotline": "(800)-575-7480",
+      "crisisUrl": "https://dmh.mo.gov/crisis-assistance",
+      "city": "Jefferson City",
+      "updated": "2022-08-23"
+    },
+    "Montana": {
+      "name": "Montana Department of Public Health & Human Services",
+      "url": "https://dphhs.mt.gov/bhdd/",
+      "phone": "(406)-444-3964",
+      "hotline": null,
+      "crisisUrl": null,
+      "city": "Helena",
+      "updated": "2025-09-03"
+    },
+    "Nebraska": {
+      "name": "Nebraska Dept of Health & Human Services Div of Behav Health",
+      "url": "https://dhhs.ne.gov/Pages/Behavioral-Health.aspx",
+      "phone": "(402)-471-7818",
+      "hotline": "(800)-648-4444",
+      "crisisUrl": "https://dhhs.ne.gov/Pages/Nebraska-Family-Helpline.aspx",
+      "city": "Lincoln",
+      "updated": "2025-09-23"
+    },
+    "Nevada": {
+      "name": "Nevada Division of Public and Behavioral Health",
+      "url": "https://dpbh.nv.gov",
+      "phone": "(775)-684-4200",
+      "hotline": "(775)-684-5920",
+      "crisisUrl": "https://cssnv.org/",
+      "city": "Carson City",
+      "updated": "2025-09-23"
+    },
+    "New Hampshire": {
+      "name": "New Hampshire Department of Health and Human Services",
+      "url": "https://www.dhhs.nh.gov/programs-services/health-care/substance-misuse-treatment-services",
+      "phone": "(603)-271-6110",
+      "hotline": null,
+      "crisisUrl": "https://www.dhhs.nh.gov/programs-services/health-care/substance-misuse-treatment-services",
+      "city": "Concord",
+      "updated": "2023-04-25"
+    },
+    "New Jersey": {
+      "name": "New Jersey Department of Human Services",
+      "url": "https://www.nj.gov/humanservices/dmhas/home/",
+      "phone": "(609)-438-4352",
+      "hotline": "(800)-382-6717",
+      "crisisUrl": null,
+      "city": "Trenton",
+      "updated": "2026-02-05"
+    },
+    "New Mexico": {
+      "name": "Health Care Authority/Behavioral Health Services",
+      "url": "https://www.hca.nm.gov/about_the_department/behavioral_health_services_division/",
+      "phone": "(505)-476-9266",
+      "hotline": "(800)-362-2013",
+      "crisisUrl": "https://nmcrisisline.com/",
+      "city": "Santa Fe",
+      "updated": "2025-09-02"
+    },
+    "New York": {
+      "name": "New York State Office of Addiction Services and Supports",
+      "url": "https://oasas.ny.gov",
+      "phone": "(518)-473-3460",
+      "hotline": "(877)-846-7369",
+      "crisisUrl": null,
+      "city": "Albany",
+      "updated": "2025-09-23"
+    },
+    "North Carolina": {
+      "name": "North Carolina Department of Health and Human Services",
+      "url": "https://www.ncdhhs.gov/divisions/mental-health-developmental-disabilities-and-substance-use-services",
+      "phone": "(984)-236-5230",
+      "hotline": "(800)-662-7030",
+      "crisisUrl": "http://crisissolutionsnc.org/",
+      "city": "Raleigh",
+      "updated": "2026-10-05"
+    },
+    "North Dakota": {
+      "name": "Behavioral Health Division Department of Health and Human Services",
+      "url": "https://www.hhs.nd.gov/behavioral-health",
+      "phone": "(701)-328-8920",
+      "hotline": null,
+      "crisisUrl": "https://www.hhs.nd.gov/behavioral-health/substance-abuse-treatment-programs",
+      "city": "Bismarck",
+      "updated": "2025-09-23"
+    },
+    "Ohio": {
+      "name": "Ohio Department of Mental Health & Addiction Services",
+      "url": "https://dbh.ohio.gov/",
+      "phone": "(614)-466-2596",
+      "hotline": "(800)-788-7254",
+      "crisisUrl": "https://dbh.ohio.gov/",
+      "city": "Columbus",
+      "updated": "2026-01-14"
+    },
+    "Oklahoma": {
+      "name": "Oklahoma Department of Mental Health and Substance Abuse Services",
+      "url": "https://oklahoma.gov/odmhsas.html",
+      "phone": "(405)-248-9200",
+      "hotline": "(800)-522-9054",
+      "crisisUrl": null,
+      "city": "Oklahoma City",
+      "updated": "2026-02-05"
+    },
+    "Oregon": {
+      "name": "Oregon Health Authority",
+      "url": "https://www.oregon.gov/oha/BH/Pages/index.aspx",
+      "phone": "(503)-947-2340",
+      "hotline": "(800)-375-2863",
+      "crisisUrl": null,
+      "city": "Salem",
+      "updated": "2026-10-05"
+    },
+    "Pennsylvania": {
+      "name": "Pennsylvania Department of Drug and Alcohol Programs",
+      "url": "https://www.pa.gov/agencies/ddap",
+      "phone": "(717)-783-8200",
+      "hotline": null,
+      "crisisUrl": null,
+      "city": "Harrisburg",
+      "updated": "2025-09-23"
+    },
+    "Rhode Island": {
+      "name": "RI Dept of Behavioral Healthcare, Developmental Disabilities & Hosp",
+      "url": "https://www.bhddh.ri.gov",
+      "phone": "(401)-462-3291",
+      "hotline": null,
+      "crisisUrl": "https://bhddh.ri.gov/behavioral-health/substance-useaddiction",
+      "city": "Cranston",
+      "updated": "2026-04-03"
+    },
+    "South Carolina": {
+      "name": "South Carolina Department of Alcohol & Other Drug Abuse Services",
+      "url": "https://bhdd.sc.gov/",
+      "phone": "(803)-896-5555",
+      "hotline": null,
+      "crisisUrl": null,
+      "city": "Columbia",
+      "updated": "2026-11-03"
+    },
+    "South Dakota": {
+      "name": "South Dakota Department of Social Services",
+      "url": "https://dss.sd.gov/behavioralhealth/",
+      "phone": "(605)-339-4357",
+      "hotline": "(855)-878-6057",
+      "crisisUrl": "https://dss.sd.gov/behavioralhealth/",
+      "city": "Pierre",
+      "updated": "2022-10-06"
+    },
+    "Tennessee": {
+      "name": "Tennessee Department of Mental Health and Substance Abuse Services",
+      "url": "https://www.tn.gov/behavioral-health/substance-abuse-services.html",
+      "phone": "(800)-560-5767",
+      "hotline": "(800)-560-5767",
+      "crisisUrl": null,
+      "city": "Nashville",
+      "updated": "2025-03-13"
+    },
+    "Texas": {
+      "name": "Texas Health and Human Services Commission",
+      "url": "https://www.hhs.texas.gov/services/mental-health-substance-use",
+      "phone": "(512)-424-6500",
+      "hotline": "(877)-966-3784",
+      "crisisUrl": "https://www.hhs.texas.gov/services/mental-health-substance-use",
+      "city": "Austin",
+      "updated": "2026-01-14"
+    },
+    "Utah": {
+      "name": "UT Dept of Human Servs, Div of Substance Abuse and Mental Health",
+      "url": "https://sumh.utah.gov",
+      "phone": "(801)-538-3939",
+      "hotline": null,
+      "crisisUrl": null,
+      "city": "Salt Lake City",
+      "updated": "2026-01-15"
+    },
+    "Vermont": {
+      "name": "Vermont Department of Health Division of Substance Use Programs",
+      "url": "https://www.healthvermont.gov/alcohol-drugs",
+      "phone": "(802)-651-1550",
+      "hotline": null,
+      "crisisUrl": "https://healthvermont.gov/local",
+      "city": "Burlington",
+      "updated": "2025-09-23"
+    },
+    "Virginia": {
+      "name": "Virginia Department of Behavioral Health & Developmental Services",
+      "url": "https://www.dbhds.virginia.gov",
+      "phone": "(804)-786-3921",
+      "hotline": "(800)-451-5544",
+      "crisisUrl": "https://www.dbhds.virginia.gov",
+      "city": "Richmond",
+      "updated": "2025-09-23"
+    },
+    "Washington": {
+      "name": "Washington State Health Care Authority",
+      "url": "https://www.hca.wa.gov/",
+      "phone": "(360)-725-1500",
+      "hotline": "(866)-789-1511",
+      "crisisUrl": "https://crisisconnections.org/programs/recovery-help-line/",
+      "city": "Olympia",
+      "updated": "2026-03-03"
+    },
+    "West Virginia": {
+      "name": "West Virginia Bureau for Behavioral Health",
+      "url": "https://bbh.wv.gov/",
+      "phone": "(304)-352-5548",
+      "hotline": null,
+      "crisisUrl": "https://www.help4wv.com",
+      "city": "Charleston",
+      "updated": "2025-09-23"
+    },
+    "Wisconsin": {
+      "name": "Wisconsin Department of Health Services",
+      "url": "https://www.dhs.wisconsin.gov/dcts/index.htm",
+      "phone": "(608)-266-2717",
+      "hotline": null,
+      "crisisUrl": "https://www.dhs.wisconsin.gov/",
+      "city": "Madison",
+      "updated": "2025-09-25"
+    },
+    "Wyoming": {
+      "name": "Wyoming Department of Health, Behavioral Health Division",
+      "url": "https://health.wyo.gov/behavioralhealth/mhsa",
+      "phone": "(307)-777-6494",
+      "hotline": "(800)-535-4006",
+      "crisisUrl": "https://health.wyo.gov/behavioralhealth/mhsa/treatment",
+      "city": "Cheyenne",
+      "updated": "2021-02-22"
+    }
+  }
+}

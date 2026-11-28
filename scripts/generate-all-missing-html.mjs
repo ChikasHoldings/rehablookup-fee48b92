@@ -314,7 +314,7 @@ function nearMeCityPage(urlPath) {
       <h2>Treatment Options in ${cityName}</h2>
       <p>Facilities in ${cityName} offer a range of programs including medical detox, residential inpatient, partial hospitalization (PHP), intensive outpatient (IOP), and outpatient treatment.</p>
       <h2>Insurance Accepted in ${cityName}</h2>
-      <p>Most rehab centers in ${cityName} accept major insurance plans. Call the member services number on your insurance card to ask which facilities are in your plan's network.</p>
+      <p>Payment differs by program. Across the directory, most listed programs record Medicaid and self-pay; commercial plan networks are rarely on record, so call the member services number on your insurance card to ask which programs are in network.</p>
       <p><a href="/${nearMeSlug}/${stateSlug}">All ${toTitleCase(nearMeSlug)} in ${stateName}</a> &middot; <a href="/rehab-centers/${stateSlug}">All Rehab Centers in ${stateName}</a></p>`,
     breadcrumbs: [
       { name: "Home", url: "/" },
@@ -697,7 +697,7 @@ function nearMeCountyPage(urlPath) {
       <h2>Treatment Options in ${countyName} County</h2>
       <p>Facilities in ${countyName} County offer a range of programs including medical detox, residential inpatient, partial hospitalization (PHP), intensive outpatient (IOP), and outpatient treatment.</p>
       <h2>Insurance Accepted in ${countyName} County</h2>
-      <p>Most rehab centers in ${countyName} County accept major insurance plans. Call the member services number on your insurance card to ask which facilities are in your plan's network.</p>
+      <p>Payment differs by program. Across the directory, most listed programs record Medicaid and self-pay; commercial plan networks are rarely on record, so call the member services number on your insurance card to ask which programs are in network.</p>
       <p><a href="/${nearMeSlug}/${stateSlug}">All ${toTitleCase(nearMeSlug)} in ${stateName}</a> &middot; <a href="/rehab-centers/${stateSlug}">All Rehab Centers in ${stateName}</a></p>`,
     breadcrumbs: [
       { name: "Home", url: "/" },
@@ -728,7 +728,7 @@ function substanceCityPage(urlPath) {
       <h2>Treatment Options in ${cityName}</h2>
       <p>Facilities in ${cityName} offer a range of ${typeName.toLowerCase()} programs including medical detox, residential inpatient, partial hospitalization (PHP), intensive outpatient (IOP), and outpatient treatment.</p>
       <h2>Insurance Coverage in ${cityName}</h2>
-      <p>Most rehab centers in ${cityName} accept major insurance plans under the Mental Health Parity and Addiction Equity Act. Call the member services number on your insurance card to ask which facilities are in your plan's network.</p>
+      <p>Payment differs by program. Across the directory, most listed programs record Medicaid and self-pay; commercial plan networks are rarely on record, so call the member services number on your insurance card to ask which programs are in network.</p>
       <p><a href="/${typeSlug}/${stateSlug}">All ${typeName} in ${stateName}</a> &middot; <a href="/rehab-centers/${stateSlug}">All Rehab Centers in ${stateName}</a></p>`,
     breadcrumbs: [
       { name: "Home", url: "/" },

@@ -53,6 +53,9 @@ export const BANNED = [
   // 2026-11-28: hero badges and subtitles ("Verified Programs", "verified, accredited programs").
   [/\bVerified Programs\b/, "listings are not verified", { publicOnly: true }],
   [/\bbrowse verified\b/i, "listings are not verified", { publicOnly: true }],
+  // 2026-11-28: commercial carriers are on record for ~5 facilities each, so no
+  // page may say local facilities generally accept "major insurance".
+  [/\b(?:most|many)\b[^.<]{0,60}\b(?:facilities|rehab centers|centers|programs)\b[^.<]{0,40}\baccept (?:most )?major insurance/i, "commercial coverage is not on record for most listings", { publicOnly: true }],
   [/verified,\s+accredited programs/i, "listings are not independently verified", { publicOnly: true }],
   [/Verified facilities receive \d/i, "unsupported verified-listing statistic"],
   [/Each accreditation is independently reviewed by our team/i, "accreditations are not independently reviewed"],
