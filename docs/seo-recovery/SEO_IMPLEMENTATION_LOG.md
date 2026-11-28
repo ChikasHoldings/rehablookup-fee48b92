@@ -25,6 +25,15 @@ Three drafts are in `blog_articles` with `status = 'draft'`: ASAM levels of care
 * Reviewer, review date and `published_at` are empty.
 * Claims to verify and the review steps: `GUIDE_DRAFTS_FOR_REVIEW.md`.
 
+### Deployment record (PR #101)
+* PR #101 squash-merged as `d184d34`; production was live at 23:39 UTC.
+* Verified on production:
+  * all 93 built pages return 200 for Googlebot and a browser, each with an h1 and its listings (≥ 3 `/center/` links);
+  * combinations that are not built return 410 for both: Bakersfield detox, Houston outpatient, Houston residential, an unknown city, luxury × state;
+  * the live `sitemap.xml` lists all 93 with no duplicate URLs;
+  * the Texas detox state page links the Houston detox page.
+* No runtime errors after deploy.
+
 ## 2026-11-28 · Build phase 1 · original content for hubs and state treatment pages; crawler fixes (PR #100)
 
 **Owner decisions:**
