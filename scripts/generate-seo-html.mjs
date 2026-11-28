@@ -16,6 +16,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchAllFacilities, groupByState, renderFacilityList } from "./_facility-data.mjs";
 import { seoStyles, seoHeader, seoCtaStrip, seoFooter } from "./_seo-page-shell.mjs";
+import { createConsolidator } from "../src/lib/seo/consolidation.mjs";
+
+const CONSOLIDATOR = createConsolidator();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -97,6 +100,16 @@ const treatmentTypes = [
   { slug: "womens-rehab", label: "Women's Rehab", shortLabel: "Women's", filterKey: "women", description: "Find women-only rehabilitation centers with gender-specific treatment programs for women's recovery." },
   { slug: "mens-rehab", label: "Men's Rehab", shortLabel: "Men's", filterKey: "men", description: "Find men-only rehabilitation centers with gender-specific treatment programs for men's recovery." },
 ];
+
+/** State-level treatment page (/treatment-types/{page}/{state}) for each combo treatment that has one. */
+const STATE_TREATMENT_PAGE = {
+  "alcohol-rehab": "alcohol-rehabilitation",
+  "drug-rehab": "drug-addiction",
+  "detox-centers": "detox-programs",
+  "inpatient-rehab": "residential-inpatient",
+  "outpatient-rehab": "outpatient-programs",
+  "dual-diagnosis-treatment": "dual-diagnosis-treatment",
+};
 
 const treatmentHubs = [
   { slug: "alcohol-rehab-centers", title: "Alcohol Rehab Centers", metaTitle: "Alcohol Rehab Centers Near You — Find Treatment Today | RehabLookup", metaDescription: "Search accredited alcohol rehab centers with verified reviews. Compare inpatient, outpatient & detox programs. Insurance accepted.", overview: "Alcohol use disorder affects over 14 million adults in the United States. Professional alcohol rehab centers provide structured treatment programs designed to help individuals safely detox, address underlying causes of addiction, and build sustainable recovery skills." },
@@ -400,6 +413,22 @@ async function generateSubstancePages() {
 }
 
 // --- Near Me Pages ---
+// /{topic}-near-me/{state} pages are consolidated (301, 2026-11-28) into the
+// state topic page or the state hub, so link those directly, one per state.
+function nearMeStateLinks(nm) {
+  const seen = new Set();
+  const items = [];
+  for (const c of topCities.slice(0, 20)) {
+    const statePath = `/${nm.slug}/${stateToSlug(c.state)}`;
+    const href = CONSOLIDATOR.target(statePath) ?? statePath;
+    if (seen.has(href)) continue;
+    seen.add(href);
+    const label = href.startsWith("/rehab-centers/") ? `Rehab centers in ${c.state}` : `${nm.title.replace(/ Near Me$/, "")} in ${c.state}`;
+    items.push(`<li><a href="${href}">${label}</a></li>`);
+  }
+  return items.join("");
+}
+
 async function generateNearMePages() {
   for (const nm of nearMePages) {
     const html = generatePage({
@@ -411,8 +440,8 @@ async function generateNearMePages() {
       content: `<p>Search for ${nm.title.toLowerCase()} in your area. RehabLookup's directory includes facility listings across all 50 states.</p>
         <h2>How to Find Treatment Near You</h2>
         <p>Enter your city, zip code, or state to find nearby facilities. Filter by insurance, treatment type, and amenities to find the right program for your needs.</p>
-        <h2>Browse by City</h2>
-        <ul style="columns:2;list-style:disc;padding-left:20px">${topCities.slice(0, 20).map((c) => `<li><a href="/${nm.slug}/${stateToSlug(c.state)}">${nm.title} in ${c.state}</a></li>`).join("")}</ul>`,
+        <h2>Browse by State</h2>
+        <ul style="columns:2;list-style:disc;padding-left:20px">${nearMeStateLinks(nm)}</ul>`,
       breadcrumbs: [
         { name: "Home", url: "/" },
         { name: nm.title, url: `/${nm.slug}` },
@@ -704,7 +733,11 @@ async function generateCityPages() {
         description: `Addiction treatment centers in ${city.city}, ${city.stateAbbr}`,
         url: `${BASE_URL}/rehab-centers/${stateSlug}/${city.slug}`,
       }],
-      relatedLinks: treatmentTypes.map((tt) => ({ title: `${tt.label} in ${city.city}`, href: `/${tt.slug}-in-${city.slug}` })),
+      // Treatment × city combos are consolidated into this hub (301, 2026-11-28),
+      // so link the state-level treatment pages instead of the combos.
+      relatedLinks: treatmentTypes
+        .filter((tt) => STATE_TREATMENT_PAGE[tt.slug])
+        .map((tt) => ({ title: `${tt.label} in ${city.state}`, href: `/treatment-types/${STATE_TREATMENT_PAGE[tt.slug]}/${stateSlug}` })),
     });
     await writePage(path.join(publicDir, "rehab-centers", stateSlug, `${city.slug}.html`), html);
   }

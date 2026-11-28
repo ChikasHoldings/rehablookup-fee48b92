@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, MapPin, AlertTriangle, Pill, Heart, Clock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { consolidatedHref } from "@/lib/seo/consolidatedLinks";
 
 const getFentanylRehabFAQs = (location?: { state: string }) => [
   {
@@ -214,7 +215,7 @@ export default function FentanylRehabNearMe() {
               {statesData.slice(0, 20).map((state) => (
                 <Link
                   key={state.slug}
-                  to={`/fentanyl-rehab-near-me/${state.slug}`}
+                  to={consolidatedHref(`/fentanyl-rehab-near-me/${state.slug}`)}
                   className="flex items-center gap-2 p-3 rounded-lg bg-background border hover:border-primary hover:bg-primary/5 transition-all group"
                 >
                   <MapPin className="h-4 w-4 text-muted-foreground group-hover:text-primary" />

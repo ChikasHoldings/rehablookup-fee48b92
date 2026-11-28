@@ -5,7 +5,8 @@ import { SEOLandingTemplate } from "@/components/seo/SEOLandingTemplate";
 import { useStaticFacilities } from "@/hooks/useStaticFacilities";
 import { treatmentCenters } from "@/data/treatmentCenters";
 import { demographicPages } from "@/data/seoDemographicConfig";
-import { topCities, seoTreatmentTypes, getCityTreatmentSlug } from "@/data/seoPageConfig";
+import { topCities } from "@/data/seoPageConfig";
+import { cityHubLinks } from "@/lib/seo/locationHubs";
 import { validatePage } from "@/utils/seoPageValidator";
 import { TOPIC_HERO_IMAGES } from "@/data/locationImages";
 
@@ -40,13 +41,7 @@ export default function DemographicTreatmentPage() {
 
   const validation = validatePage("demographic-treatment", facilities.length);
 
-  const relatedCityLinks = useMemo(() => {
-    const treatmentType = seoTreatmentTypes[0];
-    return topCities.slice(0, 8).map((city) => ({
-      title: `${treatmentType.shortLabel} in ${city.city}`,
-      href: `/${getCityTreatmentSlug(treatmentType, city)}`,
-    }));
-  }, []);
+  const relatedCityLinks = useMemo(() => cityHubLinks(topCities, 8), []);
 
   if (!config) {
     return <InlineNotFound />;

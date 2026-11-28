@@ -6,7 +6,7 @@
   "packageManager": "pnpm@10.13.1",
   "scripts": {
     "dev": "vite",
-    "generate:sitemaps": "node scripts/generate-sitemaps.mjs",
+    "generate:sitemaps": "node --experimental-strip-types scripts/generate-sitemaps.mjs",
     "generate:seo-html": "node scripts/generate-seo-html.mjs",
     "generate:county-pages": "node --experimental-strip-types scripts/generate-county-pages.mjs",
     "generate:missing-html": "node scripts/generate-missing-html.mjs",
@@ -17,7 +17,7 @@
     "check:prerendered-shell": "node scripts/sync-prerendered-shell.mjs",
     "check:bot-routes": "node scripts/check-bot-routes.mjs",
     "validate:seo-schema": "node scripts/validate-seo-schema.mjs",
-    "validate:sitemap-robots": "node scripts/validate-sitemap-robots.mjs",
+    "validate:sitemap-robots": "node --experimental-strip-types scripts/validate-sitemap-robots.mjs",
     "check:sitemap-coverage": "node scripts/check-sitemap-coverage.mjs",
     "check:facility-sitemap-sync": "node scripts/check-facility-sitemap-sync.mjs",
     "check:gsc-indexing": "node scripts/check-gsc-indexing.mjs",

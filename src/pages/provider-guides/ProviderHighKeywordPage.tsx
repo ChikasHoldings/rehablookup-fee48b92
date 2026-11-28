@@ -18,7 +18,7 @@ export default function ProviderHighKeywordPage() {
       keywords={config.keywords}
       breadcrumbs={[
         { label: "For Providers", href: "/for-providers" },
-        { label: "Rehab Marketing", href: "/rehab-marketing" },
+        { label: "Provider Resources", href: "/providers/resources" },
         { label: config.label },
       ]}
       heroHeadline={config.heroHeadline}
@@ -30,7 +30,7 @@ export default function ProviderHighKeywordPage() {
       insightStats={config.insightStats}
       relatedLinks={[
         { href: "/for-providers", label: "List Your Facility Now" },
-        { href: "/rehab-marketing", label: "Rehab Marketing Hub" },
+        { href: "/providers/resources", label: "Provider Resource Hub" },
         { href: "/provider-roi-calculator", label: "Calculate Your ROI" },
         { href: "/provider-guides/rehab-local-seo-domination", label: "Local SEO Guide" },
         ...highKeywordConfigs

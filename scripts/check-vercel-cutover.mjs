@@ -101,6 +101,10 @@ const REDIRECT_SAMPLES = [
   ["/privacy", "/privacy-policy"],
   ["/seeker", "/account"],
   ["/sitemap", "/sitemap-index.xml"],
+  // Consolidated template families (middleware, src/lib/seo/consolidation.mjs).
+  ["/rehab-marketing/california", "/provider-guides/rehab-marketing-strategies"],
+  ["/detox-near-me/texas/county/harris", "/rehab-centers/texas/county/harris"],
+  ["/alcohol-rehab-in-houston", "/rehab-centers/texas/houston"],
 ];
 for (const [from, to] of REDIRECT_SAMPLES) {
   await check(`${from} → ${to} 301`, async () => {
@@ -117,9 +121,7 @@ const DEEP_LINKS = [
   "/rehab-centers/california",
   "/treatment-types",
   "/insurance/aetna-rehab",
-  "/rehab-marketing/california",
-  "/rehab-marketing/alabama/county/calhoun/dual-diagnosis",
-  "/rehab-marketing/pennsylvania/county/york/insurance/cigna",
+  "/provider-guides/rehab-marketing-strategies",
   "/compare",
   "/for-providers",
   "/resources",

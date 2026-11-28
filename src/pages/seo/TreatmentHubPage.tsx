@@ -4,7 +4,8 @@ import { InlineNotFound } from "@/components/InlineNotFound";
 import { SEOLandingTemplate } from "@/components/seo/SEOLandingTemplate";
 import { useStaticFacilities } from "@/hooks/useStaticFacilities";
 import { treatmentCenters } from "@/data/treatmentCenters";
-import { treatmentHubPages, topCities, seoTreatmentTypes, getCityTreatmentSlug } from "@/data/seoPageConfig";
+import { treatmentHubPages, topCities, seoTreatmentTypes } from "@/data/seoPageConfig";
+import { cityHubLinks } from "@/lib/seo/locationHubs";
 import { TOPIC_HERO_IMAGES } from "@/data/locationImages";
 
 export default function TreatmentHubPage() {
@@ -34,13 +35,7 @@ export default function TreatmentHubPage() {
       .slice(0, 12);
   }, [approvedFacilities, config]);
 
-  const relatedCityLinks = useMemo(() => {
-    if (!matchingTreatment) return [];
-    return topCities.slice(0, 12).map((city) => ({
-      title: `${matchingTreatment.shortLabel} in ${city.city}`,
-      href: `/${getCityTreatmentSlug(matchingTreatment, city)}`,
-    }));
-  }, [matchingTreatment]);
+  const relatedCityLinks = useMemo(() => cityHubLinks(topCities, 12), []);
 
   if (!config) {
     return <InlineNotFound />;
