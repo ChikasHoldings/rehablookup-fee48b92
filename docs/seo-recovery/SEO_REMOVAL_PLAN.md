@@ -1,5 +1,7 @@
 # Page Removal and Consolidation Plan (reassessed in Phase 1)
 
+**Status update 2026-11-28 (later): waves A–C are DELETED — 410 Gone, no file, no route, no sitemap entry, no redirect (owner: "no redirect, no noindex — build them correctly or delete them"; implementation log, batch 9; `src/lib/seo/retired.mjs`). Redirects remain only for the same content at a new address. The earlier 301 consolidation below is superseded.**
+
 **Status update 2026-11-28: waves A–C executed as 301 consolidation (owner: "301-consolidate all").** Every family in waves A–C now answers with a 301 to its real equivalent (no 404/410) and is out of the sitemaps; see `SEO_IMPLEMENTATION_LOG.md`, batch 6, for the rule set, targets and validation. Departures from §6: the page files and SPA routes are kept (the middleware answers first), so reverting the PR restores everything; no 410 is used anywhere. Wave D is not executed.
 
 2026-11-23. **Status: proposal only. Nothing in this plan has been executed. Every removal, merge and redirect needs explicit owner approval, wave by wave.** Per-URL data: `SEO_PAGE_DECISIONS.csv` (columns `phase1_class`, `destination_check`, `evidence_gaps`, `confidence`, `approval_status`). Reproduce with `tools/reassess_decisions.py`.

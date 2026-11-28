@@ -75,8 +75,8 @@ function parseLocationSeoData() {
   return out;
 }
 
-// Treatment × city combos (/{treatment}-in-{city}) are consolidated into this
-// city hub (301, 2026-11-28), so link the state-level treatment pages instead.
+// Treatment × city combos (/{treatment}-in-{city}) are deleted (410,
+// 2026-11-28), so link the state-level treatment pages instead.
 const STATE_TREATMENT_PAGES = [
   ["alcohol-rehabilitation", "Alcohol Rehab"], ["drug-addiction", "Drug Rehab"], ["detox-programs", "Detox Programs"],
   ["residential-inpatient", "Inpatient Rehab"], ["outpatient-programs", "Outpatient Programs"], ["dual-diagnosis-treatment", "Dual Diagnosis Treatment"],

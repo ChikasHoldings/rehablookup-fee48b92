@@ -33,6 +33,7 @@ import {
   Search,
 } from "lucide-react";
 import type { TreatmentCenter } from "@/data/treatmentCenters";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 
 interface SEOLandingTemplateProps {
   // SEO
@@ -129,8 +130,8 @@ export function SEOLandingTemplate({
   faqs,
   faqTreatmentType,
   faqLocation,
-  relatedCityLinks,
-  relatedStateLinks,
+  relatedCityLinks: rawCityLinks,
+  relatedStateLinks: rawStateLinks,
   showTreatmentLinks = true,
   showInsuranceLinks = true,
   showNearMeLinks = false,
@@ -145,6 +146,9 @@ export function SEOLandingTemplate({
   waitlistTreatmentType,
   children,
 }: SEOLandingTemplateProps) {
+  // Deleted pages (410, src/lib/seo/retired.mjs) are never linked.
+  const relatedCityLinks = rawCityLinks?.filter((l) => !isRetiredPath(l.href));
+  const relatedStateLinks = rawStateLinks?.filter((l) => !isRetiredPath(l.href));
   const displayFacilities = facilities.slice(0, 12);
   // Batch fetch side-table data (services, insurance, age groups,
   // accreditations) for every visible card — 4 IN-list queries instead

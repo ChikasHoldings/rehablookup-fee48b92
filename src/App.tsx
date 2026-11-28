@@ -7,7 +7,7 @@ import { BrowserRouter, Routes, Route, Navigate, useParams, useSearchParams, use
 import { HelmetProvider } from "react-helmet-async";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { RouteChangeTracker } from "@/components/RouteChangeTracker";
-import { ConsolidationGate } from "@/components/seo/ConsolidationGate";
+import { RetiredRoutes } from "@/components/seo/RetiredRoutes";
 import { TrailingSlashRedirect } from "@/components/TrailingSlashRedirect";
 import { SEORouteBoundary } from "@/components/seo/SEORouteBoundary";
 import { StaticFileRedirect } from "@/components/seo/StaticFileRedirect";
@@ -25,7 +25,6 @@ import { safeReturnTo } from "@/lib/safeReturnTo";
 import Index from "./pages/Index";
 const InquiryConfirmationPage = lazy(() => import("./pages/InquiryConfirmation"));
 import { SmartCatchAll } from "./components/SmartCatchAll";
-import { locationHubs } from "@/lib/seo/locationHubs";
 
 // Lazy load all other public pages for reduced initial bundle
 // RehabCenters page is no longer routed — bare /rehab-centers redirects to
@@ -77,7 +76,6 @@ const ProviderClaims = lazy(() => import("./pages/provider/Claims"));
 const ProviderROICalculator = lazy(() => import("./pages/ProviderROICalculator"));
 
 // SEO Landing Pages - City+Treatment, Comparisons, Treatment Hubs, Cost/Insurance
-// CityTreatmentPage routes handled by SmartCatchAll
 const ComparisonPage = lazy(() => import("./pages/seo/ComparisonPage"));
 const FacilityCompare = lazy(() => import("./pages/Comparison"));
 const TreatmentHubPage = lazy(() => import("./pages/seo/TreatmentHubPage"));
@@ -257,8 +255,6 @@ const AlcoholRehabNearMe = lazy(() => import("./pages/near-me/AlcoholRehabNearMe
 const DetoxNearMe = lazy(() => import("./pages/near-me/DetoxNearMe"));
 const DualDiagnosisNearMe = lazy(() => import("./pages/near-me/DualDiagnosisNearMe"));
 const InpatientRehabNearMe = lazy(() => import("./pages/near-me/InpatientRehabNearMe"));
-// OutpatientNearMe orphaned — legacy slug now Navigates to canonical
-// outpatient-rehab-near-me (see NavigateOutpatientNearMe + App.tsx route).
 const FreeRehabNearMe = lazy(() => import("./pages/near-me/FreeRehabNearMe"));
 const LuxuryRehabNearMe = lazy(() => import("./pages/near-me/LuxuryRehabNearMe"));
 const WomensRehabNearMe = lazy(() => import("./pages/near-me/WomensRehabNearMe"));
@@ -272,8 +268,6 @@ const CourtOrderedRehabNearMe = lazy(() => import("./pages/near-me/CourtOrderedR
 const SuboxoneClinicNearMe = lazy(() => import("./pages/near-me/SuboxoneClinicNearMe"));
 const MethadoneClinicNearMe = lazy(() => import("./pages/near-me/MethadoneClinicNearMe"));
 const OutpatientRehabNearMe = lazy(() => import("./pages/near-me/OutpatientRehabNearMe"));
-// DualDiagnosisRehabNearMe orphaned — legacy slug now Navigates to canonical
-// dual-diagnosis-near-me (see NavigateDualDiagnosisRehabNearMe).
 const FaithBasedRehabNearMe = lazy(() => import("./pages/near-me/FaithBasedRehabNearMe"));
 const HolisticRehabNearMe = lazy(() => import("./pages/near-me/HolisticRehabNearMe"));
 const ChristianRehabNearMe = lazy(() => import("./pages/near-me/ChristianRehabNearMe"));
@@ -420,29 +414,10 @@ function BlogRedirect() {
   return <Navigate to={`/resources/${id}`} replace />;
 }
 
-// Location consolidations. vercel.json carries the matching 301s.
-// * Specialty × location (luxury, sober living, free, faith-based, fentanyl,
-//   veterans, women's, men's, holistic), 2026-11-24: no facility attribute
-//   supports the specialty, so each page was a template over the state or
-//   city hub's listings. The national specialty guides remain.
-// * Treatment × city (alcohol, detox, drug, dual diagnosis, residential,
-//   outpatient), 2026-11-28: they listed 74–92% of the city hub's facilities
-//   and most had no crawler page (crawlers got 404s from the state pages'
-//   city links). State-level treatment pages remain.
-function NavigateToLocationHub() {
-  const { stateSlug, citySlug } = useParams();
-  const statePath = locationHubs.statePath(stateSlug) ?? "/locations";
-  const cityPath = citySlug ? locationHubs.cityPath(stateSlug, citySlug) : null;
-  return <Navigate to={cityPath ?? statePath} replace />;
-}
-
-// Legacy /outpatient-near-me/<state> → canonical /outpatient-rehab-near-me/<state>.
-// The canonical slug lives in src/data/nearMeTypes.ts. Preserving the state
-// segment ensures backlink rescue keeps geo context.
-function NavigateOutpatientNearMe() {
-  const { stateSlug } = useParams();
-  return <Navigate to={`/outpatient-rehab-near-me/${stateSlug}`} replace />;
-}
+// Deleted page families (specialty × location, treatment × city, near-me
+// state/county/city, …) have no routes that render or redirect: the
+// middleware answers 410 Gone and <RetiredRoutes> renders the not-found page
+// in-app. See src/lib/seo/retired.mjs.
 
 // 2026-05-20 unification: legacy provider-entry routes collapse into
 // /provider/onboarding. These tiny inline redirects replace the
@@ -474,10 +449,6 @@ function NavigateProviderClaim() {
 }
 
 // Legacy /dual-diagnosis-rehab-near-me/<state> → canonical /dual-diagnosis-near-me/<state>.
-function NavigateDualDiagnosisRehabNearMe() {
-  const { stateSlug } = useParams();
-  return <Navigate to={`/dual-diagnosis-near-me/${stateSlug}`} replace />;
-}
 
 // ============================================================
 // Legacy slug redirects — backlink rescue
@@ -670,7 +641,6 @@ const AppInner = () => {
               <NavigationProvider>
                 <ScrollToTop />
         <RouteChangeTracker />
-        <ConsolidationGate />
 
         <AppGlobals />
         {/* min-h-screen reserves the viewport during lazy route chunk loads
@@ -683,6 +653,7 @@ const AppInner = () => {
         <Suspense fallback={<RouteLoadingFallback />}>
           <TrailingSlashRedirect>
           <SEORouteBoundary>
+          <RetiredRoutes>
           <Routes>
             {/* Public Routes - Providers are redirected away */}
             <Route path="/" element={<PublicRouteGuard><Index /></PublicRouteGuard>} />
@@ -713,22 +684,16 @@ const AppInner = () => {
             <Route path="/treatment-types/drug-addiction" element={<Navigate to="/treatment-types/drug-addiction-treatment" replace />} />
             <Route path="/treatment-types/drug-addiction-treatment" element={<PublicRouteGuard><DrugAddictionTreatment /></PublicRouteGuard>} />
             <Route path="/treatment-types/drug-addiction/:stateSlug" element={<PublicRouteGuard><StateDrugAddiction /></PublicRouteGuard>} />
-            <Route path="/treatment-types/drug-addiction/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
             <Route path="/treatment-types/alcohol-rehabilitation" element={<PublicRouteGuard><AlcoholRehabilitation /></PublicRouteGuard>} />
             <Route path="/treatment-types/alcohol-rehabilitation/:stateSlug" element={<PublicRouteGuard><StateAlcoholRehab /></PublicRouteGuard>} />
-            <Route path="/treatment-types/alcohol-rehabilitation/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
             <Route path="/treatment-types/dual-diagnosis" element={<Navigate to="/treatment-types/dual-diagnosis-treatment" replace />} />
             <Route path="/treatment-types/dual-diagnosis-treatment" element={<PublicRouteGuard><DualDiagnosisTreatment /></PublicRouteGuard>} />
             <Route path="/treatment-types/dual-diagnosis-treatment/:stateSlug" element={<PublicRouteGuard><StateDualDiagnosis /></PublicRouteGuard>} />
-            <Route path="/treatment-types/dual-diagnosis-treatment/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
             <Route path="/treatment-types/residential-inpatient" element={<PublicRouteGuard><ResidentialInpatient /></PublicRouteGuard>} />
             <Route path="/treatment-types/residential-inpatient/:stateSlug" element={<PublicRouteGuard><StateInpatientRehab /></PublicRouteGuard>} />
-            <Route path="/treatment-types/residential-inpatient/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
             <Route path="/treatment-types/outpatient-programs" element={<PublicRouteGuard><OutpatientPrograms /></PublicRouteGuard>} />
             <Route path="/treatment-types/outpatient-programs/:stateSlug" element={<PublicRouteGuard><StateOutpatientPrograms /></PublicRouteGuard>} />
-            <Route path="/treatment-types/outpatient-programs/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
             <Route path="/treatment-types/holistic-therapy" element={<PublicRouteGuard><HolisticTherapy /></PublicRouteGuard>} />
-            <Route path="/treatment-types/holistic-therapy/:stateSlug" element={<NavigateToLocationHub />} />
             <Route path="/treatment-types/holistic-treatment" element={<Navigate to="/treatment-types/holistic-therapy" replace />} />
             {/* Legacy /treatment-types/holistic/<state> — the sitemap edge
                 fn used to emit this short slug, which doesn't match the
@@ -736,26 +701,7 @@ const AppInner = () => {
                 the canonical URL so Googlebot and visitors land on a
                 real page instead of the SPA 404. */}
             <Route path="/treatment-types/holistic" element={<Navigate to="/treatment-types/holistic-therapy" replace />} />
-            <Route path="/treatment-types/holistic/:stateSlug" element={<NavigateToLocationHub />} />
             <Route path="/treatment-types/luxury-rehab" element={<PublicRouteGuard><LuxuryRehab /></PublicRouteGuard>} />
-            <Route path="/treatment-types/luxury-rehab/:stateSlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/sober-living/:stateSlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/free-rehab/:stateSlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/faith-based-rehab/:stateSlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/fentanyl-rehab/:stateSlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/veterans-rehab/:stateSlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/womens-rehab/:stateSlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/mens-rehab/:stateSlug" element={<NavigateToLocationHub />} />
-
-            {/* City-level specialty pages: consolidated into the city hub (see NavigateToLocationHub). */}
-            <Route path="/treatment-types/luxury-rehab/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/sober-living/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/free-rehab/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/faith-based-rehab/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/fentanyl-rehab/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/veterans-rehab/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/womens-rehab/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
-            <Route path="/treatment-types/mens-rehab/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
 
             {/* National hub pages for expanded treatment types */}
             <Route path="/treatment-types/sober-living" element={<PublicRouteGuard><ExpandedTreatmentNationalHub treatmentKey="sober-living" /></PublicRouteGuard>} />
@@ -768,7 +714,6 @@ const AppInner = () => {
             {/* luxury-rehab national hub defined at line 524 */}
             <Route path="/treatment-types/detox-programs" element={<PublicRouteGuard><DetoxPrograms /></PublicRouteGuard>} />
             <Route path="/treatment-types/detox-programs/:stateSlug" element={<PublicRouteGuard><StateDetoxPrograms /></PublicRouteGuard>} />
-            <Route path="/treatment-types/detox-programs/:stateSlug/:citySlug" element={<NavigateToLocationHub />} />
             
             {/* SEO Treatment Hub Pages */}
             <Route path="/alcohol-rehab-centers" element={<PublicRouteGuard><TreatmentHubPage /></PublicRouteGuard>} />
@@ -1017,7 +962,6 @@ const AppInner = () => {
                 must Navigate to canonical so internal SPA traffic + Vercel
                 edge redirects converge on the same indexable URL. */}
             <Route path="/outpatient-near-me" element={<Navigate to="/outpatient-rehab-near-me" replace />} />
-            <Route path="/outpatient-near-me/:stateSlug" element={<NavigateOutpatientNearMe />} />
             <Route path="/free-rehab-near-me" element={<PublicRouteGuard><FreeRehabNearMe /></PublicRouteGuard>} />
             <Route path="/free-rehab-near-me/:stateSlug" element={<PublicRouteGuard><FreeRehabNearMe /></PublicRouteGuard>} />
             <Route path="/luxury-rehab-near-me" element={<PublicRouteGuard><LuxuryRehabNearMe /></PublicRouteGuard>} />
@@ -1049,7 +993,6 @@ const AppInner = () => {
                 Navigate + Vercel edge redirect) now converge on the same
                 indexable URL. */}
             <Route path="/dual-diagnosis-rehab-near-me" element={<Navigate to="/dual-diagnosis-near-me" replace />} />
-            <Route path="/dual-diagnosis-rehab-near-me/:stateSlug" element={<NavigateDualDiagnosisRehabNearMe />} />
             <Route path="/faith-based-rehab-near-me" element={<PublicRouteGuard><FaithBasedRehabNearMe /></PublicRouteGuard>} />
             <Route path="/faith-based-rehab-near-me/:stateSlug" element={<PublicRouteGuard><FaithBasedRehabNearMe /></PublicRouteGuard>} />
             <Route path="/holistic-rehab-near-me" element={<PublicRouteGuard><HolisticRehabNearMe /></PublicRouteGuard>} />
@@ -1314,15 +1257,6 @@ const AppInner = () => {
                 articles. These MUST come before /resources/:id so the
                 Navigate fires first. */}
             {/* Retired article slugs (no article record) → closest live guide, 2026-11-24. */}
-            <Route path="/resources/aftercare-planning" element={<Navigate to="/resources/understanding-rehab-aftercare-programs" replace />} />
-            <Route path="/resources/luxury-vs-standard-rehab" element={<Navigate to="/resources/luxury-rehab-vs-standard" replace />} />
-            <Route path="/resources/recovery-support-groups" element={<Navigate to="/resources/12-step-program-guide" replace />} />
-            <Route path="/resources/understanding-levels-of-care" element={<Navigate to="/resources/php-vs-iop-vs-outpatient" replace />} />
-            <Route path="/resources/holistic-recovery-approaches" element={<Navigate to="/treatment-types/holistic-therapy" replace />} />
-            <Route path="/resources/signs-of-addiction" element={<Navigate to="/resources/youth-addiction-warning-signs" replace />} />
-            <Route path="/resources/what-to-expect-in-rehab" element={<Navigate to="/resources/drug-withdrawal-symptoms-timeline" replace />} />
-            <Route path="/resources/insurance-coverage-guide" element={<Navigate to="/resources/insurance-appeal-rehab-denial" replace />} />
-            <Route path="/resources/paying-for-rehab" element={<Navigate to="/resources/how-much-does-rehab-cost-per-day" replace />} />
             <Route path="/resources/choosing-right-program" element={<Navigate to="/resources/how-to-find-good-rehab" replace />} />
             {/* Phase AE: 12 more legacy /resources/<slug> URLs that
                 internal components still reference (Footer,
@@ -1331,15 +1265,12 @@ const AppInner = () => {
                 closest canonical published article in blog_articles.
                 Mapping verified by direct SQL against the live table. */}
             <Route path="/resources/choosing-rehab-center" element={<Navigate to="/resources/how-to-find-good-rehab" replace />} />
-            <Route path="/resources/first-week-treatment" element={<Navigate to="/resources/what-happens-after-detox" replace />} />
             <Route path="/resources/free-rehab-options" element={<Navigate to="/free-rehab-options" replace />} />
             <Route path="/resources/inpatient-vs-outpatient" element={<Navigate to="/resources/outpatient-vs-inpatient" replace />} />
             <Route path="/resources/intervention-guide" element={<Navigate to="/resources/how-to-stage-an-intervention" replace />} />
             <Route path="/resources/php-vs-iop" element={<Navigate to="/resources/php-vs-iop-vs-outpatient" replace />} />
             <Route path="/resources/questions-to-ask-rehab" element={<Navigate to="/resources/questions-to-ask-before-rehab" replace />} />
-            <Route path="/resources/rehab-success-rates" element={<Navigate to="/resources/relapse-prevention" replace />} />
             <Route path="/resources/supporting-loved-one" element={<Navigate to="/resources/how-to-help-loved-one" replace />} />
-            <Route path="/resources/types-of-addiction-treatment" element={<Navigate to="/resources/category/treatment" replace />} />
             <Route path="/resources/understanding-dual-diagnosis" element={<Navigate to="/resources/dual-diagnosis-explained" replace />} />
             <Route path="/resources/what-to-expect-in-detox" element={<Navigate to="/resources/detox-timeline" replace />} />
             {/* Phase AF: two more legacy /resources/<slug> URLs that
@@ -1350,7 +1281,6 @@ const AppInner = () => {
                 may still hold the old URLs. Redirect to the same
                 canonical targets the migration used. */}
             <Route path="/resources/family-support-guide" element={<Navigate to="/resources/how-to-support-someone-in-recovery" replace />} />
-            <Route path="/resources/non-12-step-alternatives" element={<Navigate to="/resources/rehab-vs-aa-na" replace />} />
             <Route path="/resources/:id" element={<PublicRouteGuard><ArticleDetail /></PublicRouteGuard>} />
             <Route path="/authors" element={<PublicRouteGuard><Authors /></PublicRouteGuard>} />
             <Route path="/authors/:slug" element={<PublicRouteGuard><AuthorProfile /></PublicRouteGuard>} />
@@ -1407,7 +1337,6 @@ const AppInner = () => {
             <Route path="/editorial-policy" element={<PublicRouteGuard><EditorialPolicy /></PublicRouteGuard>} />
             {/* /rehab-score retired 2026-05-23 (composite score deprecated).
                 Redirect to the editorial policy where the methodology lives. */}
-            <Route path="/rehab-score" element={<Navigate to="/editorial-policy" replace />} />
             <Route path="/medical-disclaimer" element={<PublicRouteGuard><MedicalDisclaimer /></PublicRouteGuard>} />
             <Route path="/how-we-make-money" element={<PublicRouteGuard><HowWeMakeMoney /></PublicRouteGuard>} />
             <Route path="/ekra" element={<Navigate to="/how-we-make-money" replace />} />
@@ -1950,6 +1879,7 @@ const AppInner = () => {
             <Route path="/404" element={<SmartCatchAll />} />
             <Route path="*" element={<SmartCatchAll />} />
           </Routes>
+          </RetiredRoutes>
           </SEORouteBoundary>
           </TrailingSlashRedirect>
         </Suspense>

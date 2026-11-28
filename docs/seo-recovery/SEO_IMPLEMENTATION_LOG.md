@@ -4,6 +4,45 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-28 · Phase 1 batch 9 · delete the thin pages: 410 Gone, no redirects, no noindex
+
+**Owner decision (2026-11-28):** "the point of these fixes is not to redirect, we have to delete the pages that are not useful … then build others that are useful with original contents. So no redirect, no noindex. It's either we build them correctly or delete them." Follow-up answers: keep redirects only where the same content moved to a new address; build the hubs with listings, the empty hubs, the state treatment pages, treatment × city pages where the listings are distinct, and original guides (drafts for the medical reviewer). This replaces the 301 approach of batches 5–8.
+
+### Why deleting costs nothing measurable
+Of the 42,628 consolidated URLs (16-month GSC): 458 had any impression, **37 had a click (38 clicks in total)**.
+
+### What is deleted (one list: `src/lib/seo/retired.mjs`)
+* The 15 thin template families of batch 6 (near-me state/county/city, insurance × county/city, county × service, specialty × state/city, provider-marketing pages, provider landings, treatment × city combos).
+* Treatment × city and specialty × location under `/treatment-types/` (batches 4–5) and their legacy aliases (`/detox/{state}/{city}`, `/treatment/iop/{state}`, …).
+* 92 `/resources/*` URLs with no article of their own (the 79 doorway stubs of batch 8, the 5 of batch 4, and old slugs that pointed at a different article), and `/rehab-score`.
+* **42,936 of the 46,674 prerendered paths; 42,801 committed HTML files removed.** Kept: all 1,767 location hubs, the 300 state treatment pages, insurance, provider guides, published articles, national pages (checked: no kept page matches).
+
+### How deletion is served
+* **410 Gone for everyone** (middleware), with a short page linking search, locations and resources. No redirect, no noindex.
+* **No file:** `remove-retired-pages` runs in the build after the last generator; the build fails if a deleted page has a file in the committed `public/` (`check:retired-pages`, in `validate:blocking`) or in `dist/` after vite and the crawler snapshots (`check:retired-pages:dist`). `generate-seo-html` no longer writes the combo pages (1,510 → 810 pages).
+* **No route renders one:** `<RetiredRoutes>` wraps the app's routes and renders the not-found page for a deleted path; 39 SPA redirect routes into deleted pages removed; SmartCatchAll renders not-found for combos.
+* **Sitemaps:** deleted pages are excluded (`generate-sitemaps`); `sitemap.xml` stays at 3,140 URLs.
+* **vercel.json: 338 → 153 rules**, only true moves (aliases and renames: `/insurance/aetna` → `/insurance/aetna-rehab`, `/alcohol-rehabilitation/{state}` → `/treatment-types/alcohol-rehabilitation/{state}`, `/rehab-centers/new-york/new-york` → `…/new-york-city`, `/privacy` → `/privacy-policy`) and app flows (account, login, ads, retired service links from old emails and bookmarks, which are not SEO pages). 185 rules that sent a page to a different page are gone; 0 dead, 0 chained.
+* The batch 8 missing-hub fallback is removed: a city with no hub is an ordinary not-found (cities with listings get hubs in the build phase).
+
+### No kept page links to a deleted page
+Running the build's generators with production data found 52 shipped pages still linking to deleted ones. All are fixed at the source:
+* **50 state hubs** listed the 8 deleted specialty × state pages under "Related Pages". `generate-seo-html` now links only the 6 state treatment pages that exist, as the city hubs already did.
+* **`SmartInternalLinks` (SPA)** built treatment × city combo links. It now links state treatment pages and city hubs, and drops any link to a deleted page.
+* **2 published articles** (`english-speaking-rehab-america`, `best-rehab-usa-foreigners`) linked to the deleted `/resources/medical-visa-addiction-usa`. They now link the "Visa Requirements" section of `/resources/international-patients-usa-rehab`, and "Our visa guide provides detailed information" is reworded so it does not promise a guide that does not exist.
+  * Migration: `20261128000100_articles_link_visa_section_not_deleted_page.sql`, applied 2026-11-28.
+  * Backup: `seo_recovery_backup.blog_articles_visa_link_20261128` (id, slug, content, updated_at).
+  * `updated_at` is unchanged, because a link correction is not an editorial update. Rollback is in the migration header.
+* **Guard:** `check:retired-pages:dist` (`--links`) also fails the build if any page in `dist/` links to a deleted page. This covers the generated HTML and the SPA snapshots alike. `SmartInternalLinks.test.tsx` covers every page type.
+
+### Validation (local)
+`vitest run` 65 files / 1,210 passed (new `retired.test.ts`: every deleted family matched, every prerendered page kept, true moves kept, no vercel.json rule starts from or points at a deleted page, links on kept pages reach kept pages; the middleware suite checks 17 deleted paths → 410 for a browser and Googlebot with no Location, and that kept paths are neither deleted nor redirected). `check:redirect-targets`, `check:redirect-parity`, `check:internal-links`, `check:public-navigation`, `check:undefined-identifiers`, `check-sitemap-coverage`, eslint and tsc on changed files: pass.
+
+### Next (owner-approved build phase)
+City/county hubs with listings (computed facts), hubs for the empty locations (original local content), state treatment pages, treatment × city pages where the listings are distinct, guide drafts for medical review.
+
+---
+
 ## 2026-11-28 · Phase 1 batch 8 · crawler 404s and doorway pages: missing hubs and empty resource pages 301 to real pages
 
 **Owner request:** "continue fixing".

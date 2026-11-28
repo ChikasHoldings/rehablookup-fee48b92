@@ -155,7 +155,7 @@ export default function SubstanceCityPage() {
       heroTitle={pageTitle}
       heroSubtitle={`Find verified ${substance.conditionName.toLowerCase()} treatment programs in ${cityName}, ${stateName}. Every facility is checked for licensing, accreditation, and clinical quality.`}
       heroLocation={`${cityName}, ${abbreviation}`}
-      heroBadge="Verified Programs"
+      heroBadge="Listed Programs"
       heroImage={getCityImage(stateSlug, citySlug)}
       introContent={`Searching for ${substance.conditionName.toLowerCase()} treatment in ${cityName}, ${stateName}? RehabLookup lists facilities offering evidence-based care. Whether you need medical detox, residential treatment, or outpatient support, our verified directory helps you compare programs and find the right fit in ${cityName}.`}
       sections={[

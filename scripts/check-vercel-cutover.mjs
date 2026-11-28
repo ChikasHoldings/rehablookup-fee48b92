@@ -101,10 +101,14 @@ const REDIRECT_SAMPLES = [
   ["/privacy", "/privacy-policy"],
   ["/seeker", "/account"],
   ["/sitemap", "/sitemap-index.xml"],
-  // Consolidated template families (middleware, src/lib/seo/consolidation.mjs).
-  ["/rehab-marketing/california", "/provider-guides/rehab-marketing-strategies"],
-  ["/detox-near-me/texas/county/harris", "/rehab-centers/texas/county/harris"],
-  ["/alcohol-rehab-in-houston", "/rehab-centers/texas/houston"],
+];
+
+// Deleted pages answer 410 Gone, never a redirect (src/lib/seo/retired.mjs).
+const GONE_SAMPLES = [
+  "/rehab-marketing/california",
+  "/detox-near-me/texas/county/harris",
+  "/alcohol-rehab-in-houston",
+  "/treatment-types/detox-programs/texas/houston",
 ];
 for (const [from, to] of REDIRECT_SAMPLES) {
   await check(`${from} → ${to} 301`, async () => {
@@ -112,6 +116,13 @@ for (const [from, to] of REDIRECT_SAMPLES) {
     if (![301, 308].includes(r.status)) throw new Error(`status ${r.status}`);
     const loc = (r.headers.get("location") || "").replace(/^https?:\/\/[^/]+/, "");
     if (loc !== to) throw new Error(`location ${loc} != ${to}`);
+  });
+}
+
+for (const path of GONE_SAMPLES) {
+  await check(`${path} → 410 Gone`, async () => {
+    const r = await fetchHead(`${HOST}${path}`);
+    if (r.status !== 410) throw new Error(`status ${r.status}`);
   });
 }
 

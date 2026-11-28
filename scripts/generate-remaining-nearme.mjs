@@ -10,8 +10,8 @@ import { fileURLToPath } from "node:url";
 import { seoStyles, seoHeader, seoCtaStrip, seoFooter } from "./_seo-page-shell.mjs";
 import { createConsolidator } from "../src/lib/seo/consolidation.mjs";
 
-// /{topic}-near-me/{state} pages are consolidated (301, 2026-11-28) into the
-// state topic page or the state hub, so link those directly.
+// /{topic}-near-me/{state} pages are deleted (410, 2026-11-28); link the state
+// topic page or the state hub that covers the topic.
 const CONSOLIDATOR = createConsolidator();
 const stateHref = (slug, stateSlug) => CONSOLIDATOR.target(`/${slug}/${stateSlug}`) ?? `/${slug}/${stateSlug}`;
 const BROWSE_STATES = [

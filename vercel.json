@@ -187,676 +187,6 @@
       "statusCode": 301
     },
     {
-      "source": "/treatment-types/faith-based-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/faith-based-rehab/:state",
-      "destination": "/rehab-centers/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/fentanyl-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/fentanyl-rehab/:state",
-      "destination": "/rehab-centers/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/free-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/free-rehab/:state",
-      "destination": "/rehab-centers/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/luxury-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/luxury-rehab/:state",
-      "destination": "/rehab-centers/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/mens-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/mens-rehab/:state",
-      "destination": "/rehab-centers/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/sober-living/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/sober-living/:state",
-      "destination": "/rehab-centers/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/veterans-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/veterans-rehab/:state",
-      "destination": "/rehab-centers/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/womens-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/womens-rehab/:state",
-      "destination": "/rehab-centers/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/holistic-therapy/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/holistic-therapy/:state",
-      "destination": "/rehab-centers/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/addiction-and-chronic-pain-treatment",
-      "destination": "/resources/chronic-pain-addiction",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/addiction-recovery-success-stories",
-      "destination": "/resources/rebuilding-life-after-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/alcohol-detox-timeline-what-to-expect",
-      "destination": "/resources/alcohol-withdrawal-guide",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/arizona-drug-rehab-guide",
-      "destination": "/rehab-centers/arizona",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/art-music-therapy-addiction",
-      "destination": "/treatment-types/holistic-therapy",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/atlanta-drug-rehab-guide",
-      "destination": "/rehab-centers/georgia/atlanta",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/best-rehab-aetna-2026",
-      "destination": "/insurance/aetna-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/best-rehab-unitedhealthcare-2026",
-      "destination": "/insurance/united-healthcare-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/best-states-for-rehab",
-      "destination": "/locations",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/best-therapy-for-addiction",
-      "destination": "/treatment-types",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/california-drug-rehab-guide",
-      "destination": "/rehab-centers/california",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/california-drug-rehab-resources-guide",
-      "destination": "/rehab-centers/california",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/can-you-force-someone-into-rehab",
-      "destination": "/resources/court-ordered-treatment",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/can-you-use-your-phone-in-rehab",
-      "destination": "/resources/what-to-bring-to-rehab-packing-list",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/celebrities-who-went-to-rehab",
-      "destination": "/resources",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/chicago-drug-rehab-guide",
-      "destination": "/rehab-centers/illinois/chicago",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/cocaine-meth-stimulant-addiction",
-      "destination": "/cocaine-addiction-treatment",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/day-1-in-rehab",
-      "destination": "/resources/what-to-bring-to-rehab-packing-list",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/denver-drug-rehab-guide",
-      "destination": "/resources/denver-drug-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/does-cigna-cover-rehab-2026",
-      "destination": "/insurance/cigna-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/does-insurance-cover-detox",
-      "destination": "/insurance",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/does-insurance-cover-rehab",
-      "destination": "/insurance",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/does-rehab-actually-work",
-      "destination": "/resources/how-to-find-good-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/free-low-cost-rehab-options",
-      "destination": "/free-rehab-options",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/free-low-cost-rehab-texas-2026",
-      "destination": "/resources/texas-rehab-medicaid-guide",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/georgia-drug-rehab-guide",
-      "destination": "/rehab-centers/georgia",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/georgia-drug-rehab-resources-guide",
-      "destination": "/rehab-centers/georgia",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/heroin-opioid-addiction",
-      "destination": "/heroin-addiction-treatment",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/how-long-does-alcohol-detox-take",
-      "destination": "/resources/alcohol-withdrawal-guide",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/how-much-does-rehab-cost-complete-guide",
-      "destination": "/resources/how-much-does-rehab-cost-per-day",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/how-to-find-free-rehab-near-me",
-      "destination": "/free-rehab-options",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/how-to-get-fmla-for-rehab",
-      "destination": "/resources/fmla-addiction-treatment-employee-rights",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/how-to-get-someone-into-rehab",
-      "destination": "/resources/how-to-convince-someone-to-go-to-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/illinois-drug-rehab-guide",
-      "destination": "/resources/illinois-drug-rehab-resources-guide",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/inpatient-vs-outpatient-rehab",
-      "destination": "/resources/outpatient-vs-inpatient",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/involuntary-rehab-guide",
-      "destination": "/resources/court-ordered-treatment",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/is-loved-one-alcoholic",
-      "destination": "/resources/how-to-help-loved-one",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/leaving-rehab-early-ama",
-      "destination": "/resources/how-long-does-rehab-take",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/lgbtq-friendly-rehab-centers",
-      "destination": "/resources/lgbtq-addiction-treatment",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/los-angeles-drug-rehab",
-      "destination": "/rehab-centers/california/los-angeles",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/los-angeles-drug-rehab-guide",
-      "destination": "/rehab-centers/california/los-angeles",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/luxury-rehab-usa-international",
-      "destination": "/resources/international-patients-usa-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/marijuana-addiction-is-it-real",
-      "destination": "/marijuana-addiction-treatment",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/marijuana-addiction-treatment",
-      "destination": "/marijuana-addiction-treatment",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/medical-visa-addiction-usa",
-      "destination": "/resources/international-patients-usa-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/men-addiction-treatment",
-      "destination": "/mens-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/michigan-drug-rehab-resources-guide",
-      "destination": "/rehab-centers/michigan",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/mindfulness-meditation-recovery",
-      "destination": "/treatment-types/holistic-therapy",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/new-york-drug-rehab-guide",
-      "destination": "/rehab-centers/new-york",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/new-york-state-drug-rehab-resources-guide",
-      "destination": "/rehab-centers/new-york",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/ohio-drug-rehab-guide",
-      "destination": "/resources/ohio-drug-rehab-resources-guide",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/online-vs-inperson-addiction-treatment",
-      "destination": "/treatment-types/outpatient-programs",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/pay-for-rehab-without-insurance",
-      "destination": "/resources/how-to-pay-for-rehab-without-insurance",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/phoenix-drug-rehab-guide",
-      "destination": "/resources/phoenix-drug-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/questions-to-ask-before-choosing-rehab",
-      "destination": "/resources/questions-to-ask-before-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/rehab-compliance-regulations",
-      "destination": "/resources/rehab-accreditation-guide",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/rehab-cost-usa-vs-europe",
-      "destination": "/resources/international-patients-usa-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/rehab-for-anxiety-and-addiction",
-      "destination": "/anxiety-and-addiction-treatment",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/rehab-for-couples-addiction-treatment",
-      "destination": "/resources/rehab-for-couples-guide",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/rehab-for-functioning-alcoholics",
-      "destination": "/treatment-types/alcohol-rehabilitation",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/rehab-for-nurses-and-doctors",
-      "destination": "/resources/healthcare-worker-addiction-treatment",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/rehab-for-spanish-speakers",
-      "destination": "/resources",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/rehab-program-length-30-60-90-days",
-      "destination": "/resources/30-vs-90-day-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/rehab-success-rates-by-program-type",
-      "destination": "/resources/how-to-find-good-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/relapse-prevention-plan-template",
-      "destination": "/resources/relapse-prevention",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/san-diego-drug-rehab-guide",
-      "destination": "/rehab-centers/california/san-diego",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/san-jose-drug-rehab-guide",
-      "destination": "/rehab-centers/california/san-jose",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/seattle-drug-rehab-guide",
-      "destination": "/rehab-centers/washington/seattle",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/signs-of-drug-addiction-in-a-loved-one",
-      "destination": "/resources/how-to-help-loved-one",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/signs-you-need-rehab",
-      "destination": "/resources/how-to-get-into-rehab-today",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/sober-living-vs-halfway-house",
-      "destination": "/resources/sober-living-guide",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/teen-adolescent-drug-rehab",
-      "destination": "/teen-rehab-programs",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/texas-drug-rehab-resources-guide",
-      "destination": "/rehab-centers/texas",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/us-treatment-guide-non-citizens",
-      "destination": "/resources/international-patients-usa-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/what-happens-after-rehab",
-      "destination": "/resources/rebuilding-life-after-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/what-is-a-sober-living-house",
-      "destination": "/resources/sober-living-guide",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/what-to-pack-for-rehab",
-      "destination": "/resources/what-to-bring-to-rehab-packing-list",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/wilderness-adventure-therapy",
-      "destination": "/treatment-types/holistic-therapy",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/women-addiction-treatment",
-      "destination": "/womens-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/aftercare-planning",
-      "destination": "/resources/understanding-rehab-aftercare-programs",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/luxury-vs-standard-rehab",
-      "destination": "/resources/luxury-rehab-vs-standard",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/recovery-support-groups",
-      "destination": "/resources/12-step-program-guide",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/understanding-levels-of-care",
-      "destination": "/resources/php-vs-iop-vs-outpatient",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/holistic-recovery-approaches",
-      "destination": "/treatment-types/holistic-therapy",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/hawaii/maui",
-      "destination": "/rehab-centers/hawaii",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/kansas/kansas-city",
-      "destination": "/rehab-centers/kansas/kansas-city-ks",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/louisiana/lafayette",
-      "destination": "/rehab-centers/louisiana/lafayette-la",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/maine/auburn",
-      "destination": "/rehab-centers/maine/auburn-me",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/maine/lewiston",
-      "destination": "/rehab-centers/maine/lewiston-me",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/maine/portland",
-      "destination": "/rehab-centers/maine/portland-me",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/maryland/columbia",
-      "destination": "/rehab-centers/maryland/columbia-md",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/massachusetts/springfield",
-      "destination": "/rehab-centers/massachusetts/springfield-ma",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/minnesota/bloomington",
-      "destination": "/rehab-centers/minnesota/bloomington-mn",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/minnesota/rochester",
-      "destination": "/rehab-centers/minnesota/rochester-mn",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/nebraska/bellevue",
-      "destination": "/rehab-centers/nebraska/bellevue-ne",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/new-hampshire/concord",
-      "destination": "/rehab-centers/new-hampshire/concord-nh",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/new-hampshire/dover",
-      "destination": "/rehab-centers/new-hampshire/dover-nh",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/new-hampshire/manchester",
-      "destination": "/rehab-centers/new-hampshire/manchester-nh",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/new-mexico/roswell",
-      "destination": "/rehab-centers/new-mexico/roswell-nm",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/new-york/brooklyn",
-      "destination": "/rehab-centers/new-york/new-york-city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/new-york/long-island",
-      "destination": "/rehab-centers/new-york",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/new-york/manhattan",
-      "destination": "/rehab-centers/new-york/new-york-city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/new-york/queens",
-      "destination": "/rehab-centers/new-york/new-york-city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/new-york/staten-island",
-      "destination": "/rehab-centers/new-york/new-york-city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/new-york/the-bronx",
-      "destination": "/rehab-centers/new-york/new-york-city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/south-dakota/aberdeen",
-      "destination": "/rehab-centers/south-dakota/aberdeen-sd",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/south-dakota/watertown",
-      "destination": "/rehab-centers/south-dakota/watertown-sd",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/texas/arlington",
-      "destination": "/rehab-centers/texas/arlington-tx",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/texas/garland",
-      "destination": "/rehab-centers/texas",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/:type/virginia/arlington",
-      "destination": "/rehab-centers/virginia",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/alcohol-rehabilitation/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/detox-programs/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/drug-addiction/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/dual-diagnosis-treatment/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/residential-inpatient/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/outpatient-programs/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
       "source": "/lp/social",
       "destination": "/",
       "statusCode": 301
@@ -1036,11 +366,6 @@
       "statusCode": 301
     },
     {
-      "source": "/rehab-score",
-      "destination": "/editorial-policy",
-      "statusCode": 301
-    },
-    {
       "source": "/rehab-vs-detox",
       "destination": "/detox-vs-rehab",
       "statusCode": 301
@@ -1206,33 +531,8 @@
       "statusCode": 301
     },
     {
-      "source": "/resources/signs-of-addiction",
-      "destination": "/resources/youth-addiction-warning-signs",
-      "statusCode": 301
-    },
-    {
       "source": "/resources/family-support-guide",
       "destination": "/resources/how-to-support-someone-in-recovery",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/non-12-step-alternatives",
-      "destination": "/resources/rehab-vs-aa-na",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/what-to-expect-in-rehab",
-      "destination": "/resources/drug-withdrawal-symptoms-timeline",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/insurance-coverage-guide",
-      "destination": "/resources/insurance-appeal-rehab-denial",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/paying-for-rehab",
-      "destination": "/resources/how-much-does-rehab-cost-per-day",
       "statusCode": 301
     },
     {
@@ -1243,11 +543,6 @@
     {
       "source": "/resources/choosing-rehab-center",
       "destination": "/resources/how-to-find-good-rehab",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/first-week-treatment",
-      "destination": "/resources/what-happens-after-detox",
       "statusCode": 301
     },
     {
@@ -1276,18 +571,8 @@
       "statusCode": 301
     },
     {
-      "source": "/resources/rehab-success-rates",
-      "destination": "/resources/relapse-prevention",
-      "statusCode": 301
-    },
-    {
       "source": "/resources/supporting-loved-one",
       "destination": "/resources/how-to-help-loved-one",
-      "statusCode": 301
-    },
-    {
-      "source": "/resources/types-of-addiction-treatment",
-      "destination": "/resources/category/treatment",
       "statusCode": 301
     },
     {
@@ -1326,18 +611,8 @@
       "statusCode": 301
     },
     {
-      "source": "/treatment-types/holistic/:state",
-      "destination": "/rehab-centers/:state",
-      "statusCode": 301
-    },
-    {
       "source": "/treatment-types/dual-diagnosis/:state",
       "destination": "/treatment-types/dual-diagnosis-treatment/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/dual-diagnosis/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
       "statusCode": 301
     },
     {
@@ -1346,18 +621,8 @@
       "statusCode": 301
     },
     {
-      "source": "/treatment-types/drug-addiction-treatment/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
       "source": "/treatment-types/alcohol-rehab/:state",
       "destination": "/treatment-types/alcohol-rehabilitation/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/alcohol-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
       "statusCode": 301
     },
     {
@@ -1366,18 +631,8 @@
       "statusCode": 301
     },
     {
-      "source": "/treatment-types/drug-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
       "source": "/treatment-types/inpatient-rehab/:state",
       "destination": "/treatment-types/residential-inpatient/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment-types/inpatient-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
       "statusCode": 301
     },
     {
@@ -1386,18 +641,8 @@
       "statusCode": 301
     },
     {
-      "source": "/treatment-types/detox-centers/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
       "source": "/drug-addiction-treatment/:state",
       "destination": "/treatment-types/drug-addiction/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/drug-addiction-treatment/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
       "statusCode": 301
     },
     {
@@ -1406,18 +651,8 @@
       "statusCode": 301
     },
     {
-      "source": "/drug-addiction/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
       "source": "/drug-rehab/:state",
       "destination": "/treatment-types/drug-addiction/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/drug-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
       "statusCode": 301
     },
     {
@@ -1426,18 +661,8 @@
       "statusCode": 301
     },
     {
-      "source": "/alcohol-rehabilitation/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
       "source": "/alcohol-rehab/:state",
       "destination": "/treatment-types/alcohol-rehabilitation/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/alcohol-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
       "statusCode": 301
     },
     {
@@ -1446,18 +671,8 @@
       "statusCode": 301
     },
     {
-      "source": "/dual-diagnosis-treatment/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
       "source": "/dual-diagnosis/:state",
       "destination": "/treatment-types/dual-diagnosis-treatment/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/dual-diagnosis/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
       "statusCode": 301
     },
     {
@@ -1466,18 +681,8 @@
       "statusCode": 301
     },
     {
-      "source": "/residential-inpatient/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
       "source": "/inpatient-rehab/:state",
       "destination": "/treatment-types/residential-inpatient/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/inpatient-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
       "statusCode": 301
     },
     {
@@ -1486,18 +691,8 @@
       "statusCode": 301
     },
     {
-      "source": "/outpatient-programs/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
       "source": "/outpatient-rehab/:state",
       "destination": "/treatment-types/outpatient-programs/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/outpatient-rehab/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
       "statusCode": 301
     },
     {
@@ -1506,18 +701,8 @@
       "statusCode": 301
     },
     {
-      "source": "/detox-programs/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
       "source": "/detox-centers/:state",
       "destination": "/treatment-types/detox-programs/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/detox-centers/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
       "statusCode": 301
     },
     {
@@ -1526,48 +711,8 @@
       "statusCode": 301
     },
     {
-      "source": "/detox/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/holistic-therapy/:state",
-      "destination": "/treatment-types/holistic-therapy/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/holistic-therapy/:state/:city",
-      "destination": "/treatment-types/holistic-therapy/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/luxury-rehab/:state",
-      "destination": "/treatment-types/luxury-rehab/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/luxury-rehab/:state/:city",
-      "destination": "/treatment-types/luxury-rehab/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/free-rehab/:state",
-      "destination": "/treatment-types/free-rehab/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/free-rehab/:state/:city",
-      "destination": "/treatment-types/free-rehab/:state/:city",
-      "statusCode": 301
-    },
-    {
       "source": "/treatment/outpatient/:state",
       "destination": "/treatment-types/outpatient-programs/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment/outpatient/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
       "statusCode": 301
     },
     {
@@ -1576,18 +721,8 @@
       "statusCode": 301
     },
     {
-      "source": "/treatment/inpatient/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
       "source": "/treatment/detox/:state",
       "destination": "/treatment-types/detox-programs/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment/detox/:state/:city",
-      "destination": "/rehab-centers/:state/:city",
       "statusCode": 301
     },
     {
@@ -1598,16 +733,6 @@
     {
       "source": "/treatment/rehab/:state/:city",
       "destination": "/rehab-centers/:state/:city",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment/affordable-rehab/:state",
-      "destination": "/treatment-types/free-rehab/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment/affordable-rehab/:state/:city",
-      "destination": "/treatment-types/free-rehab/:state/:city",
       "statusCode": 301
     },
     {
@@ -1626,63 +751,13 @@
       "statusCode": 301
     },
     {
-      "source": "/treatment/iop/:state",
-      "destination": "/iop-programs",
-      "statusCode": 301
-    },
-    {
       "source": "/treatment/php",
       "destination": "/php-programs",
       "statusCode": 301
     },
     {
-      "source": "/treatment/php/:state",
-      "destination": "/php-programs",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment/holistic-rehab/:state",
-      "destination": "/treatment-types/holistic-therapy/:state",
-      "statusCode": 301
-    },
-    {
       "source": "/treatment/drug-rehab/:state",
       "destination": "/treatment-types/drug-addiction/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/treatment/christian-rehab/:state",
-      "destination": "/treatment-types/faith-based-rehab/:state",
-      "statusCode": 301
-    },
-    {
-      "source": "/detox-centers-in-st.-louis",
-      "destination": "/rehab-centers/missouri/st-louis",
-      "statusCode": 301
-    },
-    {
-      "source": "/alcohol-rehab-in-st.-paul",
-      "destination": "/rehab-centers/minnesota/st-paul",
-      "statusCode": 301
-    },
-    {
-      "source": "/alcohol-rehab-in-st.-louis",
-      "destination": "/rehab-centers/missouri/st-louis",
-      "statusCode": 301
-    },
-    {
-      "source": "/alcohol-rehab-in-st.-charles",
-      "destination": "/alcohol-rehab-in-st-charles",
-      "statusCode": 301
-    },
-    {
-      "source": "/insurance/:carrier/missouri/st.-louis",
-      "destination": "/insurance/:carrier/missouri",
-      "statusCode": 301
-    },
-    {
-      "source": "/insurance/:carrier/minnesota/st.-paul",
-      "destination": "/insurance/:carrier/minnesota",
       "statusCode": 301
     },
     {

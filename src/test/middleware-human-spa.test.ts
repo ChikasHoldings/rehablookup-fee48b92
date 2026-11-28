@@ -29,10 +29,8 @@ const PRERENDERED = vi.hoisted(() => [
   "/provider-guides/rehab-marketing-strategies", // provider guide
   "/drug-rehab-near-me", // near-me national
   "/rehab-centers/california/county/los-angeles", // county page
-  "/rehab-centers/california/san-bruno", // city page outside the combo city list
-  "/rehab-centers/new-york/new-york-city", // city page (…/new-york/new-york 301s to it in vercel.json)
-  // Consolidated families (2026-11-28) are prerendered too, but answer with a
-  // 301 before any crawler/human branch: see the consolidation suite below.
+  // Deleted families (2026-11-28) have no prerendered page and answer 410
+  // before any crawler/human branch: see the last suite below.
 ]);
 
 vi.mock("../../prerender-manifest.js", () => ({ PRERENDERED_PATHS: PRERENDERED }));
@@ -104,40 +102,35 @@ describe("middleware invariant: humans never get the SEO shell", () => {
   });
 });
 
-describe("consolidated template families answer with a 301 for everyone", () => {
-  const CASES: Array<[string, string]> = [
-    ["/rehab-marketing", "/provider-guides/rehab-marketing-strategies"],
-    ["/rehab-marketing/california", "/provider-guides/rehab-marketing-strategies"],
-    ["/rehab-marketing/alabama/county/calhoun/dual-diagnosis", "/provider-guides/rehab-marketing-strategies"],
-    ["/for-providers-in-texas", "/for-providers"],
-    ["/get-more-patients-in-columbus-ohio", "/for-providers"],
-    ["/detox-near-me/california", "/treatment-types/detox-programs/california"],
-    ["/drug-rehab-near-me/california/los-angeles", "/rehab-centers/california/los-angeles"],
-    ["/detox-near-me/california/county/los-angeles", "/rehab-centers/california/county/los-angeles"],
-    // A county with no hub falls back to the state hub, never to a missing page.
-    ["/detox-near-me/california/county/nowhere", "/rehab-centers/california"],
-    ["/insurance/aetna-rehab/california/county/los-angeles", "/insurance/aetna-rehab"],
-    ["/rehab-centers/california/county/los-angeles/detox", "/rehab-centers/california/county/los-angeles"],
-    ["/detox-centers/california", "/treatment-types/detox-programs/california"],
-    ["/alcohol-rehab-in-los-angeles", "/rehab-centers/california/los-angeles"],
-    ["/alcohol-rehab-in-los-angeles/", "/rehab-centers/california/los-angeles"],
-    // A combo for a city outside topCities still lands on that city's hub.
-    ["/luxury-rehab-in-san-bruno", "/rehab-centers/california/san-bruno"],
-    // The vercel.json 301 /rehab-centers/new-york/new-york is followed: one hop.
-    ["/drug-rehab-near-me/new-york/new-york", "/rehab-centers/new-york/new-york-city"],
-    // A city or county hub that does not exist (old profile links) → the state hub.
-    ["/rehab-centers/california/lodi", "/rehab-centers/california"],
-    ["/rehab-centers/california/county/nowhere", "/rehab-centers/california"],
+describe("deleted pages answer 410 Gone for everyone (no redirect)", () => {
+  const DELETED = [
+    "/rehab-marketing",
+    "/rehab-marketing/california",
+    "/rehab-marketing/alabama/county/calhoun/dual-diagnosis",
+    "/for-providers-in-texas",
+    "/get-more-patients-in-columbus-ohio",
+    "/detox-near-me/california",
+    "/drug-rehab-near-me/california/los-angeles",
+    "/detox-near-me/california/county/los-angeles",
+    "/insurance/aetna-rehab/california/county/los-angeles",
+    "/rehab-centers/california/county/los-angeles/detox",
+    "/alcohol-rehab-in-los-angeles",
+    "/alcohol-rehab-in-los-angeles/",
+    "/treatment-types/detox-programs/california/los-angeles",
+    "/treatment-types/faith-based-rehab/california",
+    "/detox/california/los-angeles",
+    "/resources/best-rehab-aetna-2026",
+    "/rehab-score",
   ];
 
   describe.each([
     ["human", CHROME_UA],
     ["Googlebot", GOOGLEBOT_UA],
   ])("%s", (_label, ua) => {
-    it.each(CASES)("%s → %s", (from, to) => {
-      const res = run(from, ua);
-      expect(res.status).toBe(301);
-      expect(res.headers.get("location")).toBe(`https://rehablookup.com${to}`);
+    it.each(DELETED)("%s → 410", (path) => {
+      const res = run(path, ua);
+      expect(res.status).toBe(410);
+      expect(res.headers.get("location")).toBeNull();
     });
   });
 
@@ -145,9 +138,14 @@ describe("consolidated template families answer with a 301 for everyone", () => 
     "/detox-centers",
     "/drug-rehab-near-me",
     "/rehab-centers/california/los-angeles",
+    "/treatment-types/detox-programs/california",
     "/affordable-rehab-in-usa", // content page, not a city combo
-    "/alcohol-rehab-in-nowhere", // not a combo city: left to the SPA
-  ])("leaves %s alone", (path) => {
-    expect(run(path, GOOGLEBOT_UA).status).not.toBe(301);
+    "/rehab-centers/california/lodi", // no hub: an ordinary not-found, never a redirect
+  ])("does not delete or redirect %s", (path) => {
+    for (const ua of [CHROME_UA, GOOGLEBOT_UA]) {
+      const res = run(path, ua);
+      expect(res.status).not.toBe(410);
+      expect(res.status).not.toBe(301);
+    }
   });
 });

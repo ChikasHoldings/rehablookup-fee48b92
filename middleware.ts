@@ -66,8 +66,7 @@ import { rewrite, next } from "@vercel/edge";
 // prerender-manifest.ts at build time.
 import { PRERENDERED_PATHS } from "./prerender-manifest.js";
 import { CRAWLER_REDIRECTS } from "./crawler-redirects.js";
-import { PRERENDERED_REDIRECTS } from "./prerender-redirects.js";
-import { createConsolidator, createCityHubIndex } from "./src/lib/seo/consolidation.mjs";
+import { createRetiredMatcher } from "./src/lib/seo/retired.mjs";
 import { topCities } from "./src/data/seoPageConfig.js";
 
 export const config = {
@@ -79,24 +78,12 @@ export const config = {
 
 const PRERENDERED = new Set(PRERENDERED_PATHS);
 
-// Thin template families consolidated with 301s (owner-approved 2026-11-28).
-// Targets are checked against the prerendered page list, so a redirect never
-// points at a page that does not exist. See src/lib/seo/consolidation.mjs.
-// A page that vercel.json (or a mirrored client redirect) sends elsewhere is
-// not a valid target, even though its .html exists: pointing at it would make
-// a two-hop chain. A literal vercel.json rule is followed to its destination.
-const REDIRECTS: Readonly<Record<string, string | null>> = PRERENDERED_REDIRECTS ?? {};
-const isLandingPage = (p: string) =>
-  PRERENDERED.has(p) && !Object.prototype.hasOwnProperty.call(REDIRECTS, p) && !CRAWLER_REDIRECTS[p];
-const followRedirect = (p: string) =>
-  Object.prototype.hasOwnProperty.call(REDIRECTS, p) ? REDIRECTS[p] ?? p : p;
-
-const CONSOLIDATOR = createConsolidator({
-  exists: isLandingPage,
-  alias: followRedirect,
+// Deleted pages (owner decision 2026-11-28: "build them correctly or delete
+// them" - no redirect, no noindex). Every path in a deleted family answers 410
+// Gone for everyone; see src/lib/seo/retired.mjs. Redirects remain only where
+// the same content moved to a new address (vercel.json).
+const isRetired = createRetiredMatcher({
   comboCities: new Map(topCities.map((c) => [c.slug, { stateSlug: c.stateSlug }])),
-  // Combos for cities outside topCities (old static pages linked those too).
-  cityHubFor: createCityHubIndex([...PRERENDERED].filter(isLandingPage)),
 });
 
 // Search engines, social previews and AI search/assistant agents. None of the
@@ -175,6 +162,32 @@ function notFoundResponse(pathname: string): Response {
   return new Response(html, {
     status: 404,
     headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex, nofollow" },
+  });
+}
+
+/**
+ * 410 Gone for a deleted page (src/lib/seo/retired.mjs), for crawlers and
+ * visitors alike: the page was removed on purpose and is not coming back at
+ * this address. Links lead to pages that exist.
+ */
+function goneResponse(): Response {
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page Removed | RehabLookup</title>
+  <style>body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a2b4a;max-width:640px;margin:64px auto;padding:0 20px;line-height:1.6}a{color:#1B365D;font-weight:600}</style>
+</head>
+<body>
+  <h1>This page has been removed</h1>
+  <p>The page you requested is no longer part of RehabLookup.</p>
+  <p><a href="/search-results">Search treatment centers</a> &middot; <a href="/locations">Browse by location</a> &middot; <a href="/resources">Recovery resources</a></p>
+</body>
+</html>`;
+  return new Response(html, {
+    status: 410,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600" },
   });
 }
 
@@ -294,11 +307,7 @@ export default function middleware(request: Request) {
 
   // Thin template families → one 301 to the best existing page, for every
   // client (crawlers and visitors alike).
-  const consolidated = CONSOLIDATOR.target(pathname) ?? CONSOLIDATOR.nearestHub(pathname);
-  if (consolidated && consolidated !== (pathname.replace(/\/+$/, "") || "/")) {
-    const target = new URL(consolidated, url);
-    return new Response(null, { status: 301, headers: { Location: target.toString(), "Cache-Control": "public, max-age=3600" } });
-  }
+  if (isRetired(pathname)) return goneResponse();
 
   // Standalone static pages with no React route: serve the HTML file to
   // everyone (the vercel.json rewrite never fires because this middleware
