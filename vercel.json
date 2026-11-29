@@ -12,6 +12,11 @@
       "statusCode": 301
     },
     {
+      "source": "/how-to-pay-for-rehab-without-insurance",
+      "destination": "/rehab-without-insurance",
+      "statusCode": 301
+    },
+    {
       "source": "/blog",
       "destination": "/resources",
       "statusCode": 301

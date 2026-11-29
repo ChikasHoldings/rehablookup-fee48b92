@@ -19,13 +19,19 @@ export function countyAliases(states) {
     const canon = new Set(st.counties.map((c) => c.slug.toLowerCase()));
     const count = new Map();
     const to = new Map();
+    const add = (base, s) => {
+      count.set(base, (count.get(base) ?? 0) + 1);
+      to.set(base, s);
+    };
     for (const c of st.counties) {
       const s = c.slug.toLowerCase();
       const i = s.lastIndexOf("-");
       if (i < 0) continue;
-      const base = s.slice(0, i);
-      count.set(base, (count.get(base) ?? 0) + 1);
-      to.set(base, s);
+      add(s.slice(0, i), s);
+      // "jackson-ms-co": the bare name ("jackson") is also published by the
+      // sitemap edge function, so it is an alias too.
+      const twoPart = /^(.+)-[a-z]{2}-co$/.exec(s);
+      if (twoPart) add(twoPart[1], s);
     }
     for (const [base, n] of count) if (n === 1 && !canon.has(base)) out[`${st.stateSlug}/${base}`] = to.get(base);
   }

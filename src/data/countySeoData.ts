@@ -647,9 +647,14 @@ const countySlugIndex: Map<string, Map<string, CountyData>> = (() => {
       const slug = county.slug.toLowerCase();
       const lastDash = slug.lastIndexOf("-");
       if (lastDash === -1) continue;
-      const base = slug.slice(0, lastDash);
-      baseCounts.set(base, (baseCounts.get(base) ?? 0) + 1);
-      baseToCounty.set(base, county);
+      const bases = [slug.slice(0, lastDash)];
+      // "jackson-ms-co" also answers to the bare "jackson".
+      const twoPart = /^(.+)-[a-z]{2}-co$/.exec(slug);
+      if (twoPart) bases.push(twoPart[1]);
+      for (const base of bases) {
+        baseCounts.set(base, (baseCounts.get(base) ?? 0) + 1);
+        baseToCounty.set(base, county);
+      }
     }
     for (const [base, count] of baseCounts) {
       if (count === 1 && !stateMap.has(base)) {
