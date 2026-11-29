@@ -80,7 +80,9 @@ jobs:
 
       - name: Generate sitemaps
         if: env.SUPABASE_URL != ''
-        run: npm run generate:sitemaps
+        run: |
+          npm run generate:sitemaps
+          npm run generate:site-index
 
       # With a build manifest this is the full three-way completeness check;
       # without one it degrades to the two-way file-vs-sitemap comparison and

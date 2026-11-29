@@ -74,6 +74,7 @@ jobs:
         run: |
           npm run generate:facility-profiles-html
           npm run generate:sitemaps
+          npm run generate:site-index
       - name: Find unresolved internal URLs (offline)
         run: node scripts/find-404-sources.mjs
       - name: Validate internal links match Routes
@@ -150,6 +151,7 @@ jobs:
         run: |
           npm run generate:facility-profiles-html
           npm run generate:sitemaps
+          npm run generate:site-index
 
       - name: Run link checker
         env:
