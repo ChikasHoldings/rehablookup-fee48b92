@@ -14,7 +14,7 @@ const BestRehabUSA = () => {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "Best Rehab Centers in USA",
-    "description": "Discover the best addiction treatment centers in the United States. Top-rated facilities with proven outcomes for international patients.",
+    "description": "Addiction treatment programs in the United States that list services for international patients, with the accreditation and payment details each facility reports.",
     "provider": {
       "@type": "Organization",
       "name": "RehabLookup",
@@ -52,8 +52,8 @@ const BestRehabUSA = () => {
   return (
     <Layout>
       <SEO
-        title="Best Rehab in USA | Top-Rated Addiction Treatment Centers America"
-        description="Find the best rehab centers in the USA. Top-rated addiction treatment facilities with proven outcomes, world-class staff, and luxury amenities. Listings cover programs that accept international patients."
+        title="Rehab in the USA for International Patients"
+        description="Compare U.S. addiction treatment programs that list services for international patients. See the accreditation, levels of care and payment details each facility reports, then contact programs directly."
         canonical="/us-rehab/best-rehab-usa"
         keywords={["best rehab in USA", "top rehab centers America", "best addiction treatment USA", "highest rated rehab USA", "best drug rehab America", "best alcohol rehab USA"]}
         structuredData={schemaData}
@@ -66,8 +66,8 @@ const BestRehabUSA = () => {
 
       <InternationalHero
         title="Best Rehab Centers in the USA"
-        subtitle="America's Top-Rated Addiction Treatment Facilities"
-        description="Access the highest-quality addiction treatment programs in the United States. Our curated network includes only accredited, outcome-focused facilities with proven track records of success."
+        subtitle="U.S. addiction treatment programs listed for international patients"
+        description="Compare U.S. programs that list services for international patients. Listings show what each facility reports about accreditation, levels of care and payment; confirm details with the program before you travel."
         keywords={["best rehab USA", "top rehab America", "highest rated treatment centers", "best addiction treatment"]}
         breadcrumbItems={[
           { label: "US Rehab", href: "/us-rehab" },

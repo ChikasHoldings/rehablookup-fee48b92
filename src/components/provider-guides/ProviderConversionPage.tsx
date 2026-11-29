@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { fitTitle } from "@/lib/seo/pageTitle";
 import { Helmet } from "react-helmet-async";
 import { BreadcrumbNav, BreadcrumbItem } from "@/components/seo/BreadcrumbNav";
 import { Header } from "@/components/layout/Header";
@@ -54,7 +55,7 @@ export function ProviderConversionPage({
   return (
     <>
       <Helmet>
-        <title>{metaTitle}</title>
+        <title>{fitTitle(metaTitle)}</title>
         <meta name="description" content={metaDescription} />
         <meta name="keywords" content={keywords.join(", ")} />
         <link rel="canonical" href={`https://rehablookup.com${canonical}`} />

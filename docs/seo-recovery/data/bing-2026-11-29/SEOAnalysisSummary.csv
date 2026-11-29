@@ -1,0 +1,5 @@
+﻿"URL","Severity","Page count","Error count"
+"Your site lacks inbound links from high-quality domains. ","Moderate severity","0","1"
+"Important URLs visible in search cannot apppear in Copilot and grounding results ","Moderate severity","30","30"
+"Title too long ","High severity","9","9"
+"The <h1> tag is missing. ","High severity","3","3"

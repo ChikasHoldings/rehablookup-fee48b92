@@ -1,4 +1,6 @@
 import { useParams, Link, useLocation, useNavigate, Navigate } from "react-router-dom";
+import { facilityTitle } from "@/lib/seo/pageTitle";
+import { statesData } from "@/data/locationSeoData";
 import { resolvePublicFacilityPhone } from "@/lib/facilityPhoneVisibility";
 import CenterNotFound from "@/pages/CenterNotFound";
 import { getFacilityPlaceholder } from "@/lib/facilityPlaceholder";
@@ -234,6 +236,14 @@ function TruncatedDescription({ text }: { text: string }) {
   );
 }
 
+
+
+/** "Texas" or "TX" -> "TX" (titles use the short form). */
+function stateAbbr(state: string | null | undefined): string {
+  const s = (state ?? "").trim();
+  const match = statesData.find((d) => d.name.toLowerCase() === s.toLowerCase() || d.abbreviation.toLowerCase() === s.toLowerCase());
+  return match?.abbreviation ?? s;
+}
 
 const CenterProfile = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -763,7 +773,7 @@ const CenterProfile = () => {
   return (
     <Layout>
       <SEO
-        title={`${facility.name} - Addiction Treatment in ${facility.city}, ${facility.state}`}
+        title={facilityTitle(facility.name, facility.city, stateAbbr(facility.state))}
         description={listingDescription
           ? listingDescription.slice(0, 155) + (listingDescription.length > 155 ? '...' : '')
           : `${facility.name} is an addiction treatment facility in ${facility.city}, ${facility.state}. See listed services and payment options, and contact the facility to confirm details.`

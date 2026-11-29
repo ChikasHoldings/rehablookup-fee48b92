@@ -469,10 +469,10 @@ async function generateBestInStatePages() {
     const html = generatePage({
       urlPath: `/${slug}`,
       title,
-      metaTitle: `Best Rehab Centers in ${bis.state} 2026 — Top-Rated | RehabLookup`,
-      metaDescription: `Find the best rehab centers in ${bis.state} for 2026. Compare top-rated addiction treatment facilities. Insurance accepted. Directory listings.`,
+      metaTitle: `Best Rehab Centers in ${bis.state} 2026 | RehabLookup`,
+      metaDescription: `Find the best rehab centers in ${bis.state} for 2026. Compare listed addiction treatment facilities. Insurance accepted. Directory listings.`,
       h1: title,
-      content: `<p>Compare ${bis.state}'s top-rated addiction treatment programs. RehabLookup lists the accreditation and licensing details each facility reports. Confirm them with the facility or the issuing authority.</p>
+      content: `<p>Compare ${bis.state}'s listed addiction treatment programs. RehabLookup lists the accreditation and licensing details each facility reports. Confirm them with the facility or the issuing authority.</p>
         <h2>Treatment Options in ${bis.state}</h2>
         <p>${bis.state} offers diverse treatment options including inpatient rehab, outpatient programs, medical detox, dual diagnosis treatment, and specialty programs. Use our directory to compare facility listings.</p>
         <h2>Insurance Coverage in ${bis.state}</h2>
@@ -487,7 +487,7 @@ async function generateBestInStatePages() {
         "@context": "https://schema.org",
         "@type": "ItemList",
         name: title,
-        description: `Top-rated rehab centers in ${bis.state}`,
+        description: `Rehab centers listed in ${bis.state}`,
         url: `${BASE_URL}/${slug}`,
       }],
       relatedLinks: bestInStates.filter((b) => b.slug !== bis.slug).map((b) => ({ title: `Best in ${b.state}`, href: `/best-rehab-centers-in-${b.slug}` })),

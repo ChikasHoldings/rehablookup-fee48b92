@@ -8,8 +8,8 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     slug: "alabama",
     state: "Alabama",
     stateAbbr: "AL",
-    metaTitle: "Best Rehab Centers in Alabama 2026 — Top-Rated Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Alabama for 2026. Compare top-rated facilities in Birmingham, Huntsville, Mobile. Insurance accepted. Verified listings.",
+    metaTitle: "Best Rehab Centers in Alabama 2026 — Compare Listed Programs | RehabLookup",
+    metaDescription: "Find the best rehab centers in Alabama for 2026. Compare listed facilities in Birmingham, Huntsville, Mobile. Insurance accepted. Directory listings.",
     heroSubtitle: "Explore Alabama's leading addiction treatment programs across Birmingham, Huntsville, Mobile, and communities statewide.",
     introContent: "Alabama offers a growing network of addiction treatment facilities, with Birmingham serving as the state's primary treatment hub. The Alabama Department of Mental Health oversees substance abuse services, coordinating care through a network of community mental health centers across all 67 counties. While Alabama has not expanded Medicaid under the ACA, state-funded programs and community mental health centers provide treatment access for uninsured residents. The state has invested significantly in opioid crisis response, expanding MAT access and implementing prescription drug monitoring programs.",
     sections: [
@@ -45,7 +45,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Alaska",
     stateAbbr: "AK",
     metaTitle: "Best Rehab Centers in Alaska 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Alaska for 2026. Compare top-rated facilities in Anchorage, Fairbanks, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Alaska for 2026. Compare listed facilities in Anchorage, Fairbanks, and statewide. Insurance accepted.",
     heroSubtitle: "Discover Alaska's addiction treatment programs in Anchorage, Fairbanks, and remote communities across the Last Frontier.",
     introContent: "Alaska faces unique addiction treatment challenges due to its vast geography, extreme climate, and remote communities. Anchorage serves as the primary treatment hub, with Fairbanks and Juneau providing additional capacity. Alaska expanded Medicaid in 2015, significantly improving treatment access. The state's Division of Behavioral Health coordinates services, with special attention to Alaska Native communities through tribal health organizations. Alaska's treatment programs often incorporate culturally responsive care, wilderness-based healing, and telehealth to bridge geographic barriers.",
     sections: [
@@ -81,7 +81,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Arkansas",
     stateAbbr: "AR",
     metaTitle: "Best Rehab Centers in Arkansas 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Arkansas for 2026. Compare top-rated facilities in Little Rock, Fayetteville, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Arkansas for 2026. Compare listed facilities in Little Rock, Fayetteville, and statewide. Insurance accepted.",
     heroSubtitle: "Explore Arkansas's leading addiction treatment programs across Little Rock, Fayetteville, and communities statewide.",
     introContent: "Arkansas provides addiction treatment through a network of facilities centered in Little Rock, with additional programs in Fayetteville, Fort Smith, and Jonesboro. The state expanded Medicaid through its innovative 'Arkansas Works' program, using federal funds to purchase private insurance coverage for qualifying adults. The Division of Aging, Adult, and Behavioral Health Services coordinates substance abuse treatment, ensuring quality standards through licensing and oversight. Arkansas treatment centers emphasize community-based recovery and family involvement.",
     sections: [
@@ -117,7 +117,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Connecticut",
     stateAbbr: "CT",
     metaTitle: "Best Rehab Centers in Connecticut 2026 — Top Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Connecticut for 2026. Compare top-rated facilities in Hartford, New Haven, Fairfield County. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Connecticut for 2026. Compare listed facilities in Hartford, New Haven, Fairfield County. Insurance accepted.",
     heroSubtitle: "Discover Connecticut's premier addiction treatment programs from Hartford to the Gold Coast and across the state.",
     introContent: "Connecticut offers exceptional addiction treatment rooted in its world-class healthcare infrastructure, including Yale-affiliated programs and a strong network of community health centers. The state expanded Medicaid early and maintains one of the nation's strongest behavioral health parity laws. The Department of Mental Health and Addiction Services (DMHAS) coordinates comprehensive treatment services across the state. Connecticut's proximity to New York City creates demand for both urban clinical programs and suburban retreat-style facilities, particularly in Fairfield County's Gold Coast area.",
     sections: [
@@ -153,7 +153,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Delaware",
     stateAbbr: "DE",
     metaTitle: "Best Rehab Centers in Delaware 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Delaware for 2026. Compare top-rated facilities in Wilmington, Dover, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Delaware for 2026. Compare listed facilities in Wilmington, Dover, and statewide. Insurance accepted.",
     heroSubtitle: "Explore Delaware's addiction treatment programs across Wilmington, Dover, and communities throughout the First State.",
     introContent: "Delaware, despite its small size, provides comprehensive addiction treatment through a well-coordinated system overseen by the Division of Substance Abuse and Mental Health (DSAMH). Wilmington serves as the primary treatment hub, with programs also available in Dover and throughout the state. Delaware expanded Medicaid and has invested significantly in opioid crisis response, including one of the nation's first statewide treatment-on-demand programs. The state's manageable geography means patients are never far from quality treatment options.",
     sections: [
@@ -189,7 +189,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Hawaii",
     stateAbbr: "HI",
     metaTitle: "Best Rehab Centers in Hawaii 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Hawaii for 2026. Compare top-rated facilities in Honolulu, Maui, and across the islands. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Hawaii for 2026. Compare listed facilities in Honolulu, Maui, and across the islands. Insurance accepted.",
     heroSubtitle: "Discover Hawaii's premier addiction treatment programs — from clinical programs in Honolulu to healing retreat settings across the islands.",
     introContent: "Hawaii offers a unique addiction treatment experience combining clinical excellence with the islands' natural healing environment. Honolulu on Oahu hosts the majority of treatment facilities, with additional programs on Maui, the Big Island, and Kauai. Hawaii expanded Medicaid (Med-QUEST) providing comprehensive coverage, and the state's Alcohol and Drug Abuse Division (ADAD) coordinates services. Hawaii's treatment landscape uniquely incorporates Native Hawaiian healing practices, ocean-based therapy, and the therapeutic benefits of an island environment. Many mainland residents travel to Hawaii for treatment, drawn by the healing climate and separation from triggers.",
     sections: [
@@ -225,7 +225,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Idaho",
     stateAbbr: "ID",
     metaTitle: "Best Rehab Centers in Idaho 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Idaho for 2026. Compare top-rated facilities in Boise, Nampa, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Idaho for 2026. Compare listed facilities in Boise, Nampa, and statewide. Insurance accepted.",
     heroSubtitle: "Explore Idaho's addiction treatment programs across Boise, Nampa, and communities throughout the Gem State.",
     introContent: "Idaho's treatment network is centered in the Boise metropolitan area, with programs extending to Nampa, Meridian, Idaho Falls, and Coeur d'Alene. The state expanded Medicaid through a 2018 voter initiative, significantly improving access to addiction treatment. The Idaho Department of Health and Welfare's Division of Behavioral Health oversees substance abuse services. Idaho's treatment programs often leverage the state's outdoor environment for adventure and wilderness therapy, and the growing Boise metropolitan area has attracted new treatment providers.",
     sections: [
@@ -261,7 +261,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Indiana",
     stateAbbr: "IN",
     metaTitle: "Best Rehab Centers in Indiana 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Indiana for 2026. Compare top-rated facilities in Indianapolis, Fort Wayne, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Indiana for 2026. Compare listed facilities in Indianapolis, Fort Wayne, and statewide. Insurance accepted.",
     heroSubtitle: "Discover Indiana's leading addiction treatment programs in Indianapolis, Fort Wayne, and communities across the Hoosier State.",
     introContent: "Indiana has significantly expanded its addiction treatment infrastructure in response to the opioid crisis that has heavily impacted the state. Indianapolis serves as the treatment hub, with IU Health and other major health systems providing comprehensive services. Indiana expanded Medicaid through the innovative HIP 2.0 (Healthy Indiana Plan), a consumer-driven model requiring participant engagement. The Division of Mental Health and Addiction (DMHA) coordinates services across all 92 counties, and the state's recovery-oriented system of care emphasizes peer support and community-based recovery.",
     sections: [
@@ -297,7 +297,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Iowa",
     stateAbbr: "IA",
     metaTitle: "Best Rehab Centers in Iowa 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Iowa for 2026. Compare top-rated facilities in Des Moines, Cedar Rapids, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Iowa for 2026. Compare listed facilities in Des Moines, Cedar Rapids, and statewide. Insurance accepted.",
     heroSubtitle: "Explore Iowa's addiction treatment programs in Des Moines, Cedar Rapids, and communities across the Hawkeye State.",
     introContent: "Iowa provides addiction treatment through a coordinated system overseen by the Iowa Department of Public Health's Division of Behavioral Health. Des Moines and Cedar Rapids anchor the treatment network, with programs available in Iowa City, Davenport, Sioux City, and Waterloo. Iowa expanded Medicaid, providing broad treatment access, and the state's university partnerships — particularly with the University of Iowa — bring research-informed clinical approaches to treatment settings statewide.",
     sections: [
@@ -333,7 +333,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Kansas",
     stateAbbr: "KS",
     metaTitle: "Best Rehab Centers in Kansas 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Kansas for 2026. Compare top-rated facilities in Wichita, Kansas City, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Kansas for 2026. Compare listed facilities in Wichita, Kansas City, and statewide. Insurance accepted.",
     heroSubtitle: "Discover Kansas's leading addiction treatment programs in Wichita, the Kansas City metro, and communities statewide.",
     introContent: "Kansas provides addiction treatment through the Kansas Department for Aging and Disability Services (KDADS), which licenses and coordinates treatment providers across the state. Wichita and the Kansas City metro area anchor the treatment network. Kansas has not expanded Medicaid under the ACA, but state-funded programs and community mental health centers ensure treatment access. The state's strong faith-based treatment community provides additional low-cost options.",
     sections: [
@@ -369,7 +369,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Kentucky",
     stateAbbr: "KY",
     metaTitle: "Best Rehab Centers in Kentucky 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Kentucky for 2026. Compare top-rated facilities in Louisville, Lexington, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Kentucky for 2026. Compare listed facilities in Louisville, Lexington, and statewide. Insurance accepted.",
     heroSubtitle: "Explore Kentucky's leading addiction treatment programs in Louisville, Lexington, and communities across the Bluegrass State.",
     introContent: "Kentucky has been at the epicenter of the opioid crisis and has responded with one of the nation's most aggressive treatment expansion strategies. The state expanded Medicaid early under Governor Beshear, dramatically increasing treatment access. Louisville and Lexington anchor the treatment network, with UK HealthCare and UofL Health providing academic-affiliated programs. Kentucky's Casey's Law allows families to petition the court for involuntary treatment, similar to Florida's Marchman Act. The state's investment in treatment infrastructure has made it a model for opioid crisis response.",
     sections: [
@@ -405,7 +405,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Louisiana",
     stateAbbr: "LA",
     metaTitle: "Best Rehab Centers in Louisiana 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Louisiana for 2026. Compare top-rated facilities in New Orleans, Baton Rouge, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Louisiana for 2026. Compare listed facilities in New Orleans, Baton Rouge, and statewide. Insurance accepted.",
     heroSubtitle: "Discover Louisiana's addiction treatment programs in New Orleans, Baton Rouge, and communities across the Pelican State.",
     introContent: "Louisiana provides addiction treatment through a network centered in New Orleans and Baton Rouge, with the Office of Behavioral Health (OBH) coordinating services statewide. Louisiana expanded Medicaid in 2016 under Governor Edwards, dramatically increasing treatment access — over 450,000 residents gained coverage. The state's treatment programs reflect Louisiana's unique cultural diversity, offering culturally responsive care for its varied population. Tulane and LSU Health Systems provide academic medical center-affiliated treatment programs.",
     sections: [
@@ -441,7 +441,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Maine",
     stateAbbr: "ME",
     metaTitle: "Best Rehab Centers in Maine 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Maine for 2026. Compare top-rated facilities in Portland, Bangor, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Maine for 2026. Compare listed facilities in Portland, Bangor, and statewide. Insurance accepted.",
     heroSubtitle: "Explore Maine's addiction treatment programs in Portland, Bangor, and communities across the Pine Tree State.",
     introContent: "Maine has been significantly impacted by the opioid crisis, particularly in rural communities, and has responded with expanded treatment access and innovative service delivery models. Portland and Bangor serve as the primary treatment hubs. Maine expanded Medicaid through a 2017 voter initiative, dramatically improving access. The state's Office of Behavioral Health coordinates services, and Maine's treatment providers have embraced telehealth and mobile treatment units to reach remote communities along the coast and in northern Maine.",
     sections: [
@@ -477,7 +477,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Maryland",
     stateAbbr: "MD",
     metaTitle: "Best Rehab Centers in Maryland 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Maryland for 2026. Compare top-rated facilities in Baltimore, Bethesda, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Maryland for 2026. Compare listed facilities in Baltimore, Bethesda, and statewide. Insurance accepted.",
     heroSubtitle: "Discover Maryland's premier addiction treatment programs in Baltimore, the DC suburbs, and communities across the Old Line State.",
     introContent: "Maryland offers exceptional addiction treatment anchored by Johns Hopkins University — home to one of the world's most renowned addiction research and treatment programs. Baltimore and the DC suburban corridor provide diverse treatment options, from academic clinical programs to luxury facilities. Maryland expanded Medicaid and the Behavioral Health Administration (BHA) coordinates comprehensive services. The state's proximity to Washington DC creates demand for executive and professional treatment programs, while Baltimore's treatment community has pioneered innovative approaches to opioid addiction.",
     sections: [
@@ -513,7 +513,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Massachusetts",
     stateAbbr: "MA",
     metaTitle: "Best Rehab Centers in Massachusetts 2026 — Top Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Massachusetts for 2026. Compare top-rated facilities in Boston, Cape Cod, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Massachusetts for 2026. Compare listed facilities in Boston, Cape Cod, and statewide. Insurance accepted.",
     heroSubtitle: "Explore Massachusetts's premier addiction treatment programs from Boston's clinical excellence to Cape Cod's healing retreats.",
     introContent: "Massachusetts has one of the nation's most comprehensive addiction treatment systems, anchored by world-class academic medical centers including Massachusetts General Hospital, McLean Hospital (Harvard-affiliated), and Boston Medical Center. The Bureau of Substance Addiction Services (BSAS) coordinates treatment, and the state was among the first to mandate insurance coverage for addiction treatment. Massachusetts's treatment landscape ranges from cutting-edge urban clinical programs in Boston to retreat-style residential facilities on Cape Cod and the Berkshires.",
     sections: [
@@ -549,7 +549,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Michigan",
     stateAbbr: "MI",
     metaTitle: "Best Rehab Centers in Michigan 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Michigan for 2026. Compare top-rated facilities in Detroit, Grand Rapids, Ann Arbor. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Michigan for 2026. Compare listed facilities in Detroit, Grand Rapids, Ann Arbor. Insurance accepted.",
     heroSubtitle: "Discover Michigan's leading addiction treatment programs across Detroit, Grand Rapids, Ann Arbor, and communities statewide.",
     introContent: "Michigan provides comprehensive addiction treatment coordinated by the Michigan Department of Health and Human Services (MDHHS) through Prepaid Inpatient Health Plans (PIHPs) in each region. The state expanded Medicaid through the Healthy Michigan Plan, significantly improving treatment access. Detroit, Grand Rapids, and Ann Arbor anchor the treatment network, with the University of Michigan's addiction treatment and research programs providing academic leadership. Michigan's treatment system emphasizes integrated care, connecting addiction treatment with physical and mental health services.",
     sections: [
@@ -585,7 +585,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Minnesota",
     stateAbbr: "MN",
     metaTitle: "Best Rehab Centers in Minnesota 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Minnesota for 2026. Compare top-rated facilities in Minneapolis, Rochester (Mayo Clinic). Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Minnesota for 2026. Compare listed facilities in Minneapolis, Rochester (Mayo Clinic). Insurance accepted.",
     heroSubtitle: "Explore Minnesota's premier addiction treatment programs including Hazelden Betty Ford, Mayo Clinic, and programs across the North Star State.",
     introContent: "Minnesota is home to some of the most historically significant names in addiction treatment, including Hazelden Betty Ford Foundation (headquartered in Center City) and Mayo Clinic (Rochester). The state has been a pioneer in the 'Minnesota Model' of addiction treatment — the 28-day residential model that became the national standard. The Department of Human Services coordinates services, and Minnesota expanded Medicaid early, providing comprehensive coverage. The Twin Cities and Rochester provide world-class treatment, while the state's lake-country settings offer healing retreat environments.",
     sections: [
@@ -621,7 +621,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Mississippi",
     stateAbbr: "MS",
     metaTitle: "Best Rehab Centers in Mississippi 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Mississippi for 2026. Compare top-rated facilities in Jackson, Gulfport, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Mississippi for 2026. Compare listed facilities in Jackson, Gulfport, and statewide. Insurance accepted.",
     heroSubtitle: "Explore Mississippi's addiction treatment programs in Jackson, Gulfport, and communities across the Magnolia State.",
     introContent: "Mississippi provides addiction treatment through the Department of Mental Health (DMH), which coordinates services across the state's 15 community mental health regions. Jackson serves as the primary treatment hub, with additional programs in Gulfport, Hattiesburg, and Tupelo. Mississippi has not expanded Medicaid, but state-funded programs and community mental health centers provide treatment access. The state's strong faith-based treatment tradition offers additional low-cost options.",
     sections: [
@@ -657,7 +657,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Missouri",
     stateAbbr: "MO",
     metaTitle: "Best Rehab Centers in Missouri 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Missouri for 2026. Compare top-rated facilities in St. Louis, Kansas City, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Missouri for 2026. Compare listed facilities in St. Louis, Kansas City, and statewide. Insurance accepted.",
     heroSubtitle: "Discover Missouri's leading addiction treatment programs in St. Louis, Kansas City, and communities across the Show-Me State.",
     introContent: "Missouri provides addiction treatment through a network anchored by St. Louis and Kansas City, two major metropolitan areas with diverse treatment options. The state expanded Medicaid in 2021 through a voter-approved constitutional amendment, significantly improving treatment access. The Department of Mental Health (DMH) coordinates substance abuse services, and Washington University and UMKC provide academic medical center-affiliated programs.",
     sections: [
@@ -693,7 +693,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Montana",
     stateAbbr: "MT",
     metaTitle: "Best Rehab Centers in Montana 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Montana for 2026. Compare top-rated facilities in Billings, Missoula, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Montana for 2026. Compare listed facilities in Billings, Missoula, and statewide. Insurance accepted.",
     heroSubtitle: "Explore Montana's addiction treatment programs in Billings, Missoula, and across Big Sky Country.",
     introContent: "Montana provides addiction treatment through the Addictive and Mental Disorders Division (AMDD), with programs concentrated in Billings, Missoula, Great Falls, and Helena. The state expanded Medicaid in 2015, significantly improving access. Montana's vast geography presents access challenges, but the state leverages telehealth, tribal health partnerships, and the therapeutic benefits of its stunning mountain landscapes for wilderness-based treatment programs.",
     sections: [
@@ -729,7 +729,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Nebraska",
     stateAbbr: "NE",
     metaTitle: "Best Rehab Centers in Nebraska 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Nebraska for 2026. Compare top-rated facilities in Omaha, Lincoln, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Nebraska for 2026. Compare listed facilities in Omaha, Lincoln, and statewide. Insurance accepted.",
     heroSubtitle: "Discover Nebraska's addiction treatment programs in Omaha, Lincoln, and communities across the Cornhusker State.",
     introContent: "Nebraska provides addiction treatment through the Division of Behavioral Health, with Omaha and Lincoln serving as the primary treatment hubs. The state expanded Medicaid in 2020 through a voter initiative, improving treatment access. UNMC (University of Nebraska Medical Center) in Omaha provides academic-affiliated addiction treatment programs. Nebraska's treatment community emphasizes family-centered care and community-based recovery support.",
     sections: [
@@ -765,7 +765,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Nevada",
     stateAbbr: "NV",
     metaTitle: "Best Rehab Centers in Nevada 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Nevada for 2026. Compare top-rated facilities in Las Vegas, Reno, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Nevada for 2026. Compare listed facilities in Las Vegas, Reno, and statewide. Insurance accepted.",
     heroSubtitle: "Explore Nevada's addiction treatment programs in Las Vegas, Reno, and communities across the Silver State.",
     introContent: "Nevada's addiction treatment landscape is concentrated in Las Vegas and Reno, with programs addressing the unique challenges of a state known for its entertainment and gambling industries. The state expanded Medicaid, providing broader treatment access. The Division of Public and Behavioral Health oversees substance abuse services. Nevada has invested significantly in treatment capacity, particularly addressing co-occurring gambling and substance use disorders — a specialty unique to the state.",
     sections: [
@@ -801,7 +801,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "New Hampshire",
     stateAbbr: "NH",
     metaTitle: "Best Rehab Centers in New Hampshire 2026 — Top Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in New Hampshire for 2026. Compare top-rated facilities in Manchester, Concord. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in New Hampshire for 2026. Compare listed facilities in Manchester, Concord. Insurance accepted.",
     heroSubtitle: "Discover New Hampshire's addiction treatment programs in Manchester, Concord, and across the Granite State.",
     introContent: "New Hampshire has been significantly impacted by the opioid crisis and has responded with expanded treatment access and innovative programs. The state expanded Medicaid and the Bureau of Drug and Alcohol Services coordinates treatment. Manchester and Concord serve as primary treatment hubs. New Hampshire's treatment programs benefit from the state's natural environment, offering recovery settings in New England's scenic landscapes.",
     sections: [
@@ -837,7 +837,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "New Jersey",
     stateAbbr: "NJ",
     metaTitle: "Best Rehab Centers in New Jersey 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in New Jersey for 2026. Compare top-rated facilities across the Garden State. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in New Jersey for 2026. Compare listed facilities across the Garden State. Insurance accepted.",
     heroSubtitle: "Explore New Jersey's premier addiction treatment programs from North Jersey to the Shore and across the Garden State.",
     introContent: "New Jersey offers comprehensive addiction treatment with strong oversight from the Division of Mental Health and Addiction Services (DMHAS). The state expanded Medicaid, provides strong parity enforcement, and has implemented aggressive opioid crisis response measures. New Jersey's proximity to New York City and Philadelphia provides additional treatment options, while the Jersey Shore and rural areas offer retreat-style settings. The state requires all ERs to provide medication-assisted treatment initiation, ensuring immediate access during crisis.",
     sections: [
@@ -873,7 +873,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "New Mexico",
     stateAbbr: "NM",
     metaTitle: "Best Rehab Centers in New Mexico 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in New Mexico for 2026. Compare top-rated facilities in Albuquerque, Santa Fe. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in New Mexico for 2026. Compare listed facilities in Albuquerque, Santa Fe. Insurance accepted.",
     heroSubtitle: "Discover New Mexico's addiction treatment programs in Albuquerque, Santa Fe, and across the Land of Enchantment.",
     introContent: "New Mexico provides addiction treatment through the Behavioral Health Services Division, with Albuquerque serving as the primary treatment hub. The state expanded Medicaid, providing broad coverage. UNM Health Sciences Center provides academic-affiliated treatment programs. New Mexico's treatment landscape uniquely incorporates Native American healing traditions and the therapeutic benefits of the state's desert and mountain environments. Santa Fe and Taos offer retreat-style treatment settings.",
     sections: [
@@ -909,7 +909,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "North Carolina",
     stateAbbr: "NC",
     metaTitle: "Best Rehab Centers in North Carolina 2026 — Top Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in North Carolina for 2026. Compare top-rated facilities in Charlotte, Raleigh, Asheville. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in North Carolina for 2026. Compare listed facilities in Charlotte, Raleigh, Asheville. Insurance accepted.",
     heroSubtitle: "Explore North Carolina's leading addiction treatment programs in Charlotte, Raleigh-Durham, Asheville, and statewide.",
     introContent: "North Carolina offers diverse addiction treatment options from urban clinical programs in Charlotte and Raleigh-Durham to mountain retreat-style facilities in Asheville and the Blue Ridge. The state expanded Medicaid in 2023 after years of debate, significantly improving treatment access. Duke University, UNC, and Wake Forest provide academic medical center-affiliated treatment programs. North Carolina's treatment landscape benefits from the Research Triangle's healthcare innovation and the Appalachian region's growing treatment infrastructure.",
     sections: [
@@ -981,7 +981,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Oklahoma",
     stateAbbr: "OK",
     metaTitle: "Best Rehab Centers in Oklahoma 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Oklahoma for 2026. Compare top-rated facilities in Oklahoma City, Tulsa, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Oklahoma for 2026. Compare listed facilities in Oklahoma City, Tulsa, and statewide. Insurance accepted.",
     heroSubtitle: "Explore Oklahoma's addiction treatment programs in Oklahoma City, Tulsa, and communities across the Sooner State.",
     introContent: "Oklahoma provides addiction treatment through the Department of Mental Health and Substance Abuse Services (ODMHSAS), with Oklahoma City and Tulsa serving as the primary treatment hubs. The state expanded Medicaid through a 2020 voter initiative (SoonerCare expansion). Oklahoma's treatment landscape uniquely includes strong tribal health services — the state has the largest Native American population in the country, and tribal health organizations provide comprehensive addiction services.",
     sections: [
@@ -1017,7 +1017,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Oregon",
     stateAbbr: "OR",
     metaTitle: "Best Rehab Centers in Oregon 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Oregon for 2026. Compare top-rated facilities in Portland, Eugene, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Oregon for 2026. Compare listed facilities in Portland, Eugene, and statewide. Insurance accepted.",
     heroSubtitle: "Discover Oregon's leading addiction treatment programs in Portland, Eugene, and across the Beaver State.",
     introContent: "Oregon has taken an innovative approach to addiction treatment, passing Measure 110 in 2020 which decriminalized small amounts of drugs and redirected cannabis tax revenue to treatment services. Portland and Eugene anchor the treatment network. Oregon expanded Medicaid (Oregon Health Plan) providing comprehensive coverage. OHSU (Oregon Health & Science University) provides academic-affiliated treatment programs. The state's natural beauty supports outdoor and nature-based treatment approaches.",
     sections: [
@@ -1053,7 +1053,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Rhode Island",
     stateAbbr: "RI",
     metaTitle: "Best Rehab Centers in Rhode Island 2026 — Top Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Rhode Island for 2026. Compare top-rated facilities in Providence and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Rhode Island for 2026. Compare listed facilities in Providence and statewide. Insurance accepted.",
     heroSubtitle: "Explore Rhode Island's addiction treatment programs in Providence and across the Ocean State.",
     introContent: "Rhode Island, though the smallest state, has been a national leader in addiction treatment innovation. Providence serves as the treatment hub, with Brown University providing academic leadership. The state was the first to offer MAT in all correctional facilities, dramatically reducing post-release overdose deaths. Rhode Island expanded Medicaid and the Department of Behavioral Healthcare, Developmental Disabilities and Hospitals (BHDDH) coordinates comprehensive services.",
     sections: [
@@ -1089,7 +1089,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "South Carolina",
     stateAbbr: "SC",
     metaTitle: "Best Rehab Centers in South Carolina 2026 — Top Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in South Carolina for 2026. Compare top-rated facilities in Charleston, Columbia, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in South Carolina for 2026. Compare listed facilities in Charleston, Columbia, and statewide. Insurance accepted.",
     heroSubtitle: "Discover South Carolina's addiction treatment programs in Charleston, Columbia, Greenville, and across the Palmetto State.",
     introContent: "South Carolina provides addiction treatment through the Department of Alcohol and Other Drug Abuse Services (DAODAS), coordinating services through county alcohol and drug authorities in all 46 counties. Charleston, Columbia, and Greenville anchor the treatment network. South Carolina has not expanded Medicaid, but state-funded programs provide treatment access. MUSC (Medical University of South Carolina) in Charleston operates nationally recognized addiction research and treatment programs.",
     sections: [
@@ -1161,7 +1161,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Tennessee",
     stateAbbr: "TN",
     metaTitle: "Best Rehab Centers in Tennessee 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Tennessee for 2026. Compare top-rated facilities in Nashville, Memphis, Knoxville. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Tennessee for 2026. Compare listed facilities in Nashville, Memphis, Knoxville. Insurance accepted.",
     heroSubtitle: "Discover Tennessee's leading addiction treatment programs in Nashville, Memphis, Knoxville, and across the Volunteer State.",
     introContent: "Tennessee provides addiction treatment through the Department of Mental Health and Substance Abuse Services (TDMHSAS), with Nashville, Memphis, and Knoxville serving as major treatment hubs. While Tennessee has not expanded Medicaid under the ACA, the state funds treatment through TennCare and TDMHSAS grants. Vanderbilt University Medical Center in Nashville operates world-class addiction research and treatment programs. Tennessee's treatment landscape spans from clinical programs in Music City to mountain settings in the Great Smokies.",
     sections: [
@@ -1197,7 +1197,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Utah",
     stateAbbr: "UT",
     metaTitle: "Best Rehab Centers in Utah 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Utah for 2026. Compare top-rated facilities in Salt Lake City, Provo, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Utah for 2026. Compare listed facilities in Salt Lake City, Provo, and statewide. Insurance accepted.",
     heroSubtitle: "Explore Utah's addiction treatment programs in Salt Lake City, Provo, and across the Beehive State.",
     introContent: "Utah provides addiction treatment through the Division of Substance Abuse and Mental Health (DSAMH), with Salt Lake City and the Wasatch Front serving as the primary treatment corridor. The state expanded Medicaid through a 2018 voter initiative. University of Utah Health provides academic-affiliated treatment programs. Utah's stunning mountain landscapes support outdoor and adventure-based therapy, and the state has developed particular expertise in treating prescription drug and opioid addiction.",
     sections: [
@@ -1233,7 +1233,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Vermont",
     stateAbbr: "VT",
     metaTitle: "Best Rehab Centers in Vermont 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Vermont for 2026. Compare top-rated facilities in Burlington and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Vermont for 2026. Compare listed facilities in Burlington and statewide. Insurance accepted.",
     heroSubtitle: "Discover Vermont's addiction treatment programs in Burlington and communities across the Green Mountain State.",
     introContent: "Vermont has been a national leader in innovative addiction treatment policy, implementing the Hub and Spoke model that has been adopted by other states. Burlington serves as the primary treatment hub, with programs across the state. Vermont expanded Medicaid (Green Mountain Care), and the Department of Health coordinates comprehensive treatment services. The state's rural New England landscapes provide healing environments for recovery.",
     sections: [
@@ -1269,7 +1269,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Virginia",
     stateAbbr: "VA",
     metaTitle: "Best Rehab Centers in Virginia 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Virginia for 2026. Compare top-rated facilities in Richmond, Virginia Beach, Northern Virginia. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Virginia for 2026. Compare listed facilities in Richmond, Virginia Beach, Northern Virginia. Insurance accepted.",
     heroSubtitle: "Explore Virginia's premier addiction treatment programs in Richmond, Northern Virginia, Virginia Beach, and across the Commonwealth.",
     introContent: "Virginia provides comprehensive addiction treatment coordinated by the Department of Behavioral Health and Developmental Services (DBHDS), with facilities across the state's diverse regions. Virginia expanded Medicaid in 2019, significantly improving treatment access. VCU Health (Virginia Commonwealth University) and UVA Health operate academic-affiliated addiction programs. Northern Virginia serves the DC metro area, Richmond provides the state's clinical center, and the Blue Ridge offers retreat-style residential programs.",
     sections: [
@@ -1305,7 +1305,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Washington",
     stateAbbr: "WA",
     metaTitle: "Best Rehab Centers in Washington 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Washington for 2026. Compare top-rated facilities in Seattle, Tacoma, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Washington for 2026. Compare listed facilities in Seattle, Tacoma, and statewide. Insurance accepted.",
     heroSubtitle: "Discover Washington's leading addiction treatment programs in Seattle, Tacoma, Spokane, and across the Evergreen State.",
     introContent: "Washington State offers comprehensive addiction treatment anchored by Seattle's world-class healthcare infrastructure. The Health Care Authority (HCA) coordinates behavioral health services, and the state expanded Medicaid (Apple Health) providing broad treatment access. University of Washington's Addictions, Drug & Alcohol Institute (ADAI) is nationally recognized for addiction research. Washington's treatment landscape benefits from Pacific Northwest innovation, progressive healthcare policies, and stunning natural environments supporting outdoor therapy.",
     sections: [
@@ -1341,7 +1341,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "West Virginia",
     stateAbbr: "WV",
     metaTitle: "Best Rehab Centers in West Virginia 2026 — Top Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in West Virginia for 2026. Compare top-rated facilities in Charleston, Huntington. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in West Virginia for 2026. Compare listed facilities in Charleston, Huntington. Insurance accepted.",
     heroSubtitle: "Explore West Virginia's addiction treatment programs in Charleston, Huntington, and across the Mountain State.",
     introContent: "West Virginia has experienced the highest per-capita overdose death rate in the nation, driving massive investment in treatment infrastructure. The state expanded Medicaid, and the Bureau for Behavioral Health coordinates comprehensive services. Charleston, Huntington, and Morgantown serve as treatment hubs. WVU Medicine and Marshall University Health provide academic-affiliated programs. The state's treatment system has become a model for crisis-driven innovation.",
     sections: [
@@ -1377,7 +1377,7 @@ export const expandedBestInStateConfigs: BestInStateConfig[] = [
     state: "Wisconsin",
     stateAbbr: "WI",
     metaTitle: "Best Rehab Centers in Wisconsin 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Wisconsin for 2026. Compare top-rated facilities in Milwaukee, Madison, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Wisconsin for 2026. Compare listed facilities in Milwaukee, Madison, and statewide. Insurance accepted.",
     heroSubtitle: "Discover Wisconsin's leading addiction treatment programs in Milwaukee, Madison, and across America's Dairyland.",
     introContent: "Wisconsin provides addiction treatment through the Division of Care and Treatment Services (DCTS), with Milwaukee and Madison serving as the primary treatment hubs. While Wisconsin has not formally expanded Medicaid under the ACA, the state uses a waiver to provide coverage to adults up to 100% of the federal poverty level through BadgerCare Plus. UW Health and the Medical College of Wisconsin provide academic-affiliated treatment programs. Wisconsin has particular expertise in treating alcohol use disorders, reflecting the state's cultural relationship with alcohol.",
     sections: [

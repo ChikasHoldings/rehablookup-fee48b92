@@ -82,7 +82,7 @@ const faqCategories = [
     title: "Verification & Trust",
     description: "Badges, accreditations & credibility",
     faqs: [
-      { question: "What does the verified badge mean?", answer: "The verified badge indicates that we've confirmed your facility's licensing, accreditations, and credentials. Verified listings receive higher visibility and increased trust from families searching for treatment." },
+      { question: "What does the verified badge mean?", answer: "The verified badge means the person managing the listing proved they represent the facility — by a work email on the facility's domain, a code sent to the facility's phone number, or a document our team reviewed. It confirms who manages the listing; it is not a review of the facility's licensing, accreditation or quality of care." },
       { question: "How do I get my facility verified?", answer: "Verification is included with all listings. During registration, you'll provide your licensing information and any accreditations. Our team verifies this information with the relevant authorities." },
       { question: "What accreditations do you recognize?", answer: "We recognize major accrediting bodies including JCAHO, CARF, LegitScript, and state-specific licensing authorities. All recognized accreditations are displayed on your facility profile." },
     ],

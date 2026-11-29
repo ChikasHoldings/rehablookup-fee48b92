@@ -179,7 +179,7 @@ export const BADGE_TYPES: BadgeType[] = [
   {
     id: "trusted-choice",
     name: "Trusted Choice",
-    description: "Long-standing verified facility with proven track record",
+    description: "Listing verified for at least a year, with consistent ratings",
     category: "status",
     icon: "heart-handshake",
     availableStyles: ["seal", "metallic", "flat"],

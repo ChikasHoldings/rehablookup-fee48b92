@@ -114,7 +114,7 @@ function generateHowToFind(stateName: string, abbr: string, p: StateProfile): St
     type: "how-to-find",
     title: `How to Find the Best Rehab Centers in ${stateName}`,
     metaTitle: `How to Find the Best Rehab Centers in ${stateName} (${new Date().getFullYear()} Guide)`,
-    metaDescription: `Expert guide to finding top-rated addiction treatment in ${stateName}. Learn what to look for, questions to ask, and how to compare rehab facilities in ${p.topCities.slice(0, 3).join(", ")}.`,
+    metaDescription: `Guide to finding addiction treatment in ${stateName}. Learn what to look for, questions to ask, and how to compare rehab facilities in ${p.topCities.slice(0, 3).join(", ")}.`,
     heroSubtitle: `A comprehensive guide to evaluating and choosing the right addiction treatment facility in ${stateName}`,
     imageAlt: `Rehab centers and treatment facilities in ${stateName}`,
     publishedDate: "2025-01-15",

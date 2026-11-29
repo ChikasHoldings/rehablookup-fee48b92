@@ -35,7 +35,7 @@ export const expandedSubstancePages: SubstanceConfig[] = [
       "FDA-approved medications reducing cravings",
       "Treatment of co-occurring depression and anxiety",
       "Structured environment supporting early sobriety",
-      "Evidence-based therapies with proven outcomes",
+      "Evidence-based therapies",
       "Long-term aftercare and alumni support",
     ],
     faqs: [

@@ -23,9 +23,9 @@ const coreBestInStateConfigs: BestInStateConfig[] = [
     slug: "california",
     state: "California",
     stateAbbr: "CA",
-    metaTitle: "Best Rehab Centers in California 2026 — Top-Rated Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in California for 2026. Compare top-rated facilities in LA, San Diego, Malibu, SF. Compare listings and contact facilities directly.",
-    heroSubtitle: "Compare California's top-rated addiction treatment programs — from luxury Malibu facilities to evidence-based programs across the state.",
+    metaTitle: "Best Rehab Centers in California 2026 — Compare Listed Programs | RehabLookup",
+    metaDescription: "Find the best rehab centers in California for 2026. Compare listed facilities in LA, San Diego, Malibu, SF. Compare listings and contact facilities directly.",
+    heroSubtitle: "Compare California's listed addiction treatment programs — from luxury Malibu facilities to evidence-based programs across the state.",
     introContent: "California is home to the largest concentration of addiction treatment facilities in the United States, offering unparalleled options ranging from world-renowned luxury programs in Malibu to comprehensive evidence-based centers across Los Angeles, San Diego, San Francisco, and Orange County. The state's progressive healthcare policies, year-round mild climate, and diverse therapeutic landscapes make it a premier destination for addiction recovery. With Medi-Cal providing expanded coverage for substance abuse treatment, California offers accessible options for all income levels. RehabLookup has verified and reviewed the state's top programs to help you find the perfect match for your recovery needs.",
     sections: [
       { heading: "California's Treatment Landscape", content: "California leads the nation in treatment capacity, with over 2,000 licensed addiction treatment facilities. Major treatment corridors include Los Angeles/Hollywood (diverse programs for all demographics), Malibu (luxury residential with ocean views), San Diego (holistic and dual-diagnosis specialists), Orange County (high concentration of quality IOPs), San Francisco Bay Area (progressive and innovative approaches), and Palm Springs/Desert regions (tranquil retreat settings). The state's Department of Health Care Services licenses and monitors all facilities, ensuring quality standards across the spectrum." },
@@ -61,7 +61,7 @@ const coreBestInStateConfigs: BestInStateConfig[] = [
     state: "Florida",
     stateAbbr: "FL",
     metaTitle: "Best Rehab Centers in Florida 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Florida for 2026. Compare top-rated facilities in South Florida, Tampa, Orlando. Insurance accepted. Verified listings.",
+    metaDescription: "Find the best rehab centers in Florida for 2026. Compare listed facilities in South Florida, Tampa, Orlando. Insurance accepted. Directory listings.",
     heroSubtitle: "Explore Florida's premier addiction treatment programs — from intensive South Florida facilities to comprehensive statewide programs.",
     introContent: "Florida has emerged as one of America's leading destinations for addiction treatment, with South Florida — particularly Delray Beach, Boca Raton, Fort Lauderdale, and Palm Beach — recognized as the 'Recovery Capital of America.' The state's treatment ecosystem includes hundreds of accredited facilities offering every level of care, from medical detox through extended sober living. Florida's warm climate, beach-oriented therapeutic activities, and massive recovery community create an environment conducive to healing. The state's Marchman Act also provides a legal mechanism for involuntary assessment and treatment, offering families an important tool when loved ones resist help.",
     sections: [
@@ -97,7 +97,7 @@ const coreBestInStateConfigs: BestInStateConfig[] = [
     state: "Texas",
     stateAbbr: "TX",
     metaTitle: "Best Rehab Centers in Texas 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Texas for 2026. Compare top-rated facilities in Houston, Dallas, Austin, San Antonio. Insurance accepted. Get help today.",
+    metaDescription: "Find the best rehab centers in Texas for 2026. Compare listed facilities in Houston, Dallas, Austin, San Antonio. Insurance accepted. Get help today.",
     heroSubtitle: "Discover Texas's leading addiction treatment programs across Houston, Dallas, Austin, and San Antonio.",
     introContent: "Texas, the second-largest state in the nation, offers a diverse range of addiction treatment options across its major metropolitan areas. Houston, Dallas-Fort Worth, Austin, and San Antonio each host accredited facilities providing comprehensive care from medical detox through long-term recovery support. While Texas has not expanded Medicaid, the state funds treatment programs through its Health and Human Services Commission and maintains robust networks of community behavioral health providers. Texas rehab centers are known for their blend of evidence-based clinical approaches with culturally responsive care, including faith-based options and programs tailored to the state's diverse population.",
     sections: [
@@ -132,8 +132,8 @@ const coreBestInStateConfigs: BestInStateConfig[] = [
     slug: "new-york",
     state: "New York",
     stateAbbr: "NY",
-    metaTitle: "Best Rehab Centers in New York 2026 — Top-Rated Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in New York for 2026. Compare top-rated facilities in NYC, Long Island, Westchester, and upstate. Insurance accepted.",
+    metaTitle: "Best Rehab Centers in New York 2026 — Compare Listed Programs | RehabLookup",
+    metaDescription: "Find the best rehab centers in New York for 2026. Compare listed facilities in NYC, Long Island, Westchester, and upstate. Insurance accepted.",
     heroSubtitle: "Explore New York's premier addiction treatment programs from NYC facilities to tranquil upstate retreat settings.",
     introContent: "New York offers one of the most comprehensive addiction treatment networks in the country, overseen by the Office of Addiction Services and Supports (OASAS). From world-class clinical programs in Manhattan to peaceful retreat-style facilities in upstate New York, the state provides options for every preference and budget. New York's expanded Medicaid program provides extensive coverage for substance abuse treatment, and the state has been a leader in implementing evidence-based practices including medication-assisted treatment. The diversity of New York's treatment landscape — urban clinical centers, suburban outpatient programs, and rural residential facilities — ensures patients can find environments best suited to their recovery needs.",
     sections: [
@@ -169,7 +169,7 @@ const coreBestInStateConfigs: BestInStateConfig[] = [
     state: "Arizona",
     stateAbbr: "AZ",
     metaTitle: "Best Rehab Centers in Arizona 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Arizona for 2026. Compare top-rated facilities in Scottsdale, Phoenix, Tucson, Sedona. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Arizona for 2026. Compare listed facilities in Scottsdale, Phoenix, Tucson, Sedona. Insurance accepted.",
     heroSubtitle: "Discover Arizona's premier treatment programs in Scottsdale, Phoenix, Tucson, and Sedona — luxury, holistic, and evidence-based options.",
     introContent: "Arizona has become one of America's premier addiction treatment destinations, renowned for its luxury residential programs in Scottsdale, holistic wellness retreats in Sedona, and comprehensive evidence-based centers in Phoenix and Tucson. The state's desert landscape, year-round sunshine, and therapeutic outdoor environments create a unique healing atmosphere. Arizona was an early Medicaid expansion state, providing comprehensive addiction treatment coverage through AHCCCS (Arizona Health Care Cost Containment System). The combination of world-class clinical programs, alternative therapy options, and supportive recovery climate has established Arizona as a top choice for individuals seeking treatment both locally and from across the country.",
     sections: [
@@ -205,7 +205,7 @@ const coreBestInStateConfigs: BestInStateConfig[] = [
     state: "Colorado",
     stateAbbr: "CO",
     metaTitle: "Best Rehab Centers in Colorado 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Colorado for 2026. Compare top-rated facilities in Denver, Boulder, Colorado Springs. Insurance accepted. Get help today.",
+    metaDescription: "Find the best rehab centers in Colorado for 2026. Compare listed facilities in Denver, Boulder, Colorado Springs. Insurance accepted. Get help today.",
     heroSubtitle: "Explore Colorado's leading addiction treatment programs featuring mountain settings, adventure therapy, and evidence-based clinical care.",
     introContent: "Colorado offers a distinctive approach to addiction treatment, combining evidence-based clinical care with the state's stunning natural landscapes for adventure therapy, wilderness programs, and mountain-based healing experiences. Denver and Boulder host comprehensive urban treatment centers, while mountain communities offer retreat-style residential programs. Colorado expanded Medicaid early, providing broad treatment access, and the state has been a leader in innovative approaches including wilderness therapy certification and outdoor behavioral healthcare. The therapeutic benefits of Colorado's environment — clean mountain air, abundant outdoor recreation, and active lifestyle culture — create a uniquely supportive recovery backdrop.",
     sections: [
@@ -241,7 +241,7 @@ const coreBestInStateConfigs: BestInStateConfig[] = [
     state: "Pennsylvania",
     stateAbbr: "PA",
     metaTitle: "Best Rehab Centers in Pennsylvania 2026 — Top Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Pennsylvania for 2026. Compare top-rated facilities in Philadelphia, Pittsburgh, and statewide. Insurance accepted.",
+    metaDescription: "Find the best rehab centers in Pennsylvania for 2026. Compare listed facilities in Philadelphia, Pittsburgh, and statewide. Insurance accepted.",
     heroSubtitle: "Discover Pennsylvania's premier addiction treatment programs from Philadelphia to Pittsburgh and communities statewide.",
     introContent: "Pennsylvania has made significant investments in addiction treatment infrastructure, particularly in response to the opioid crisis that has heavily impacted the state. Philadelphia and Pittsburgh anchor the state's treatment network, with strong community-based programs throughout rural and suburban areas. The state expanded Medicaid, providing comprehensive coverage, and the Department of Drug and Alcohol Programs (DDAP) coordinates services across all 67 counties through Single County Authorities (SCAs). Pennsylvania's treatment system emphasizes evidence-based practices, MAT access, and warm handoff protocols that connect individuals from emergency departments directly to treatment.",
     sections: [
@@ -277,7 +277,7 @@ const coreBestInStateConfigs: BestInStateConfig[] = [
     state: "Ohio",
     stateAbbr: "OH",
     metaTitle: "Best Rehab Centers in Ohio 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Ohio for 2026. Compare top-rated facilities in Columbus, Cleveland, Cincinnati. Insurance accepted. Get help today.",
+    metaDescription: "Find the best rehab centers in Ohio for 2026. Compare listed facilities in Columbus, Cleveland, Cincinnati. Insurance accepted. Get help today.",
     heroSubtitle: "Explore Ohio's leading addiction treatment programs across Columbus, Cleveland, Cincinnati, and communities statewide.",
     introContent: "Ohio has been one of the states most heavily impacted by the opioid and fentanyl crisis, which has driven significant investment in treatment infrastructure and innovation. The state expanded Medicaid, dramatically increasing treatment access, and has implemented comprehensive addiction treatment strategies through the Ohio Department of Mental Health and Addiction Services (OhioMHAS). Columbus, Cleveland, and Cincinnati each host major treatment centers affiliated with academic medical institutions, providing cutting-edge care informed by the latest research. Ohio's treatment system emphasizes MAT access, peer recovery support, and community-based care coordination.",
     sections: [
@@ -313,7 +313,7 @@ const coreBestInStateConfigs: BestInStateConfig[] = [
     state: "Illinois",
     stateAbbr: "IL",
     metaTitle: "Best Rehab Centers in Illinois 2026 — Top Treatment Facilities | RehabLookup",
-    metaDescription: "Find the best rehab centers in Illinois for 2026. Compare top-rated facilities in Chicago and statewide. Insurance accepted. Verified listings.",
+    metaDescription: "Find the best rehab centers in Illinois for 2026. Compare listed facilities in Chicago and statewide. Insurance accepted. Directory listings.",
     heroSubtitle: "Explore Illinois's premier addiction treatment programs in Chicago and communities across the state.",
     introContent: "Illinois provides comprehensive addiction treatment access anchored by Chicago's world-class healthcare system and supported by community-based programs throughout the state. The state expanded Medicaid, providing broad coverage for substance abuse treatment, and the Illinois Department of Human Services Division of Substance Use Prevention and Recovery (SUPR) coordinates services statewide. Chicago's treatment landscape includes academic medical center-affiliated programs, specialty centers for diverse populations, and strong community-based organizations. Suburban and downstate communities are served through a network of licensed providers ensuring geographic accessibility.",
     sections: [
@@ -348,7 +348,7 @@ const coreBestInStateConfigs: BestInStateConfig[] = [
     state: "Georgia",
     stateAbbr: "GA",
     metaTitle: "Best Rehab Centers in Georgia 2026 — Top Treatment Programs | RehabLookup",
-    metaDescription: "Find the best rehab centers in Georgia for 2026. Compare top-rated facilities in Atlanta and statewide. Insurance accepted. Get help today.",
+    metaDescription: "Find the best rehab centers in Georgia for 2026. Compare listed facilities in Atlanta and statewide. Insurance accepted. Get help today.",
     heroSubtitle: "Discover Georgia's leading addiction treatment programs in Atlanta and communities across the Peach State.",
     introContent: "Georgia's addiction treatment landscape is centered around Atlanta, which hosts a diverse array of accredited treatment facilities providing all levels of care. The state offers a growing number of evidence-based programs combining clinical excellence with the warmth and hospitality characteristic of the Southeast. While Georgia has not expanded Medicaid, the state funds treatment through the Department of Behavioral Health and Developmental Disabilities (DBHDD) and maintains a network of community service boards providing local treatment access. Atlanta's treatment community is particularly strong in dual diagnosis, young adult programs, and culturally responsive care for the state's diverse population.",
     sections: [

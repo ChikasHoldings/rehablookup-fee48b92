@@ -87,7 +87,7 @@ export const statesData: StateData[] = [
     slug: "arizona",
     abbreviation: "AZ",
     description: "Arizona is a leading destination for addiction treatment with world-class facilities and favorable recovery climates.",
-    metaDescription: "Find top-rated rehab centers in Arizona. Browse luxury and evidence-based addiction treatment facilities across the state.",
+    metaDescription: "Find rehab centers in Arizona. Browse luxury and evidence-based addiction treatment facilities across the state.",
     cities: [
       { name: "Phoenix", slug: "phoenix", population: 1608139, description: "Phoenix offers addiction treatment programs including detox, inpatient, and outpatient services.", metaDescription: "Find drug and alcohol rehab centers in Phoenix, AZ. Compare treatment facility listings near you." },
       { name: "Tucson", slug: "tucson", population: 542629, description: "Tucson offers addiction treatment programs including detox, inpatient, and outpatient services.", metaDescription: "Find drug and alcohol rehab centers in Tucson, AZ. Compare treatment facility listings near you." },
