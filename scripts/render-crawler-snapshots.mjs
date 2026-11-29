@@ -48,6 +48,7 @@ import path from "node:path";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { selectSnapshotRoutes, sitemapPaths } from "./_crawler-snapshot-routes.mjs";
+import { dedupeJsonLd } from "./lib/dedupe-jsonld.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
@@ -314,6 +315,9 @@ async function capture(page, quiet, port, route, mode) {
     const generatorWords = generator ? textWords(generator) : 0;
     if (words < 150 || words < generatorWords * 0.8) return { ok: false, reason: `thin (${words} vs generator ${generatorWords})` };
 
+    // One FAQPage / BreadcrumbList / page node per page (the SEO component and
+    // page components each emit their own; duplicates are Search Console errors).
+    html = dedupeJsonLd(html);
     html = html.replace(
       /<head([^>]*)>/i,
       `<head$1>\n<!-- Crawler snapshot of the live page (scripts/render-crawler-snapshots.mjs) -->`,
