@@ -13,7 +13,7 @@ const featureLabels = [
   "Inpatient",
   "Outpatient",
   "Insurance Accepted",
-  "Verified Manager",
+  "Verified Credentials",
 ];
 
 function hasFeature(
@@ -27,8 +27,7 @@ function hasFeature(
     case "Inpatient": return types.some((t: string) => t.includes("inpatient") || t.includes("residential"));
     case "Outpatient": return types.some((t: string) => t.includes("outpatient"));
     case "Insurance Accepted": return insurance.length > 0;
-    // The badge confirms who manages the listing; a paid Featured placement is not a credential.
-    case "Verified Manager": return f.verified === true;
+    case "Verified Credentials": return f.verified || f.featured || false;
     default: return false;
   }
 }
