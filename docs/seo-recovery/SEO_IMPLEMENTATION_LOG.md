@@ -4,6 +4,28 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-29 · Full technical audit and fixes (PR #114)
+
+PR: [ChikasHoldings/rehablookup-fee48b92#114](https://github.com/ChikasHoldings/rehablookup-fee48b92/pull/114). Full report: `SEO_TECHNICAL_AUDIT_2026-11-29.md`.
+
+### Changed
+* All advertised families snapshotted for crawlers (best-in-state, near-me, insurer × state, /us-rehab, /providers/resources); near-me state links use `consolidatedHref`.
+* New `/best-rehab-centers-in-usa` national page (`BestRehabCentersUSA.tsx`).
+* County short slugs 301 to the canonical slug (`countySlugAliases.mjs`, middleware), dropped from the sitemap; 133 stale alias files removed.
+* JSON-LD deduplicated in snapshots (`scripts/lib/dedupe-jsonld.mjs`).
+* `/site-index` HTML sitemap (`scripts/generate-site-index.mjs`), footer links; state hubs link best-in-state.
+* `fitDescription`; og tags on provider pages.
+* Copy: count corrections (listing totals not labelled verified; invented figures removed), pricing corrections (Featured/Pro are paid), concierge/lead/seeker promises removed. Verification and trust wording kept (owner).
+
+### Tested
+* vitest 1,277/1,277; build checks green on the final head; production crawl of 6,869 URLs: 0 orphans, 0 duplicate FAQPage/BreadcrumbList, 4 pages under 250 words (788 before).
+* IndexNow: 7,002 URLs accepted (200) by api.indexnow.org, Bing, Yandex.
+
+### Known issues
+* See the report's open items (insurer × state near-duplicates, 3 county pairs, image dimensions).
+
+---
+
 ## 2026-11-29 · Provider guides: 157 deleted (410), unsourced figures stripped from the 97 kept; facility titles; provider FAQ
 
 PR: [ChikasHoldings/rehablookup-fee48b92#112](https://github.com/ChikasHoldings/rehablookup-fee48b92/pull/112). Follows the owner decision "Delete the weakest pages" on the finding recorded in the entry below.
