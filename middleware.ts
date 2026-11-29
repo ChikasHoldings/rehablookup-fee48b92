@@ -65,7 +65,7 @@ import { rewrite, next } from "@vercel/edge";
 // extensions in ESM imports. TypeScript resolves the .js back to
 // prerender-manifest.ts at build time.
 import { PRERENDERED_PATHS } from "./prerender-manifest.js";
-import { SPA_CATCHALL_PREFIXES, SPA_ROUTE_PATTERNS } from "./spa-routes.js";
+import { PROVIDER_ARTICLE_SLUGS, SPA_CATCHALL_PREFIXES, SPA_ROUTE_PATTERNS } from "./spa-routes.js";
 import { CRAWLER_REDIRECTS } from "./crawler-redirects.js";
 import { createRetiredMatcher } from "./src/lib/seo/retired.mjs";
 import { topCities } from "./src/data/seoPageConfig.js";
@@ -78,6 +78,32 @@ export const config = {
 };
 
 const PRERENDERED = new Set(PRERENDERED_PATHS);
+const KNOWN_PROVIDER_ARTICLES = new Set(PROVIDER_ARTICLE_SLUGS);
+
+/**
+ * Is there a published /resources article with this slug? Asks the database
+ * (blog_articles; row-level security exposes published rows only) with the
+ * public key the browser app uses. true / false, or null when it cannot tell
+ * (no config, timeout, error): the caller then serves the SPA shell as before,
+ * so an outage never turns a real article into a 404.
+ */
+async function publishedArticleExists(slug: string): Promise<boolean | null> {
+  const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+  const base = env.VITE_SUPABASE_URL || env.SUPABASE_URL;
+  const key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY;
+  if (!base || !key || !/^[a-z0-9-]+$/.test(slug)) return null;
+  try {
+    const res = await fetch(
+      `${base}/rest/v1/blog_articles?select=slug&status=eq.published&slug=eq.${encodeURIComponent(slug)}&limit=1`,
+      { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(2000) },
+    );
+    if (!res.ok) return null;
+    const rows = (await res.json()) as unknown[];
+    return Array.isArray(rows) ? rows.length > 0 : null;
+  } catch {
+    return null;
+  }
+}
 
 // What the React app can render (generated from src/App.tsx and SmartCatchAll
 // by scripts/generate-spa-routes.mjs). A crawler request that is neither
@@ -287,7 +313,7 @@ function prerenderRewrite(pathname: string, url: URL): Response {
   return rewrite(new URL(htmlPath, url));
 }
 
-export default function middleware(request: Request) {
+export default function middleware(request: Request): Response | Promise<Response> {
   const ua = request.headers.get("user-agent") || "";
   const url = new URL(request.url);
   const pathname = url.pathname;
@@ -350,7 +376,17 @@ export default function middleware(request: Request) {
         const normalized = pathname.replace(/\/+$/, "") || "/";
         return rewrite(`${OG_SHARE_URL}?path=${encodeURIComponent(normalized)}`);
       }
-      return rewrite(new URL("/index.html", url));
+      // Not prerendered. A slug with no article is a 404, not the SPA shell
+      // (HTTP 200 + homepage title = soft 404). Provider guides are static
+      // data (known at build); /resources articles live in the database and
+      // one published since the last deploy has no prerender yet, so ask it.
+      const slug = pathname.replace(/\/+$/, "").split("/").pop() ?? "";
+      if (pathname.startsWith("/providers/resources/")) {
+        return KNOWN_PROVIDER_ARTICLES.has(slug) ? rewrite(new URL("/index.html", url)) : notFoundResponse(pathname);
+      }
+      return publishedArticleExists(slug).then((exists) =>
+        exists === false ? notFoundResponse(pathname) : rewrite(new URL("/index.html", url)),
+      );
     }
     // Any non-crawler (every human browser, on first load or refresh, in any
     // circumstance) falls through to the SPA handler below — humans only ever

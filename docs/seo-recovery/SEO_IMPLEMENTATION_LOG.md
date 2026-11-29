@@ -4,6 +4,34 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-29 · Article addresses with no article are a 404 for crawlers
+
+**Problem.** For a crawler, an article address that was not prerendered still got the SPA shell: HTTP 200, the homepage `<title>` and `index, follow`.
+* For `/resources/{slug}`, this was the known issue in GUIDE_DRAFTS_FOR_REVIEW.md: an unknown slug was a soft 404.
+* For `/providers/resources/{slug}`, any made-up slug did the same.
+
+**Fix (`middleware.ts`).** For crawlers, on a not-prerendered article address:
+* `/resources/{slug}` asks the database whether a published article has that slug. It uses the same public key the browser app uses, row-level security returns published rows only, and the timeout is 2 seconds.
+  * Published (since the last deploy): the shell, as before, so a new article is never a 404.
+  * Not published: 404 noindex.
+  * No answer (timeout, error, missing configuration): the shell, so an outage never turns a real article into a 404.
+* `/providers/resources/{slug}`: the 23 provider guides are static data, so `generate-spa-routes.mjs` writes their slugs to `spa-routes.ts`. Any other slug is a 404.
+* Unchanged:
+  * prerendered articles, which are all 108 published articles, are served without a lookup;
+  * old article slugs still 301 via `vercel.json`, before the middleware runs;
+  * humans always get the SPA;
+  * social crawlers still get the share card.
+
+**Open, owner decision needed: the 23 provider guides (`/providers/resources/{slug}`).**
+* They have no prerendered page and are not in the sitemap. Crawlers get the SPA shell, with the homepage `<title>` until JavaScript runs.
+* They are short (130 to 450 words, B2B marketing) and overlap the 254 `/provider-guides/` pages that are in the sitemap.
+* Some titles promise numbers no source backs ("Reduce AMA Discharge Rates by 50%").
+* Under the build-or-delete rule they need a decision:
+  * either rewrite them as full original guides, and then prerender them and list them in the sitemap;
+  * or delete them (410) and link the matching `/provider-guides/` pages instead.
+
+---
+
 ## 2026-11-29 · MAT pages: 50 state pages and 66 city pages
 
 Owner decision 2026-11-29 ("YES"): build medication-assisted treatment pages for the states and for cities where they are distinct.
