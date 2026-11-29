@@ -261,3 +261,11 @@ describe("searchFilters — canonical option lists", () => {
     );
   });
 });
+
+describe("MAT filter", () => {
+  it("matches the recorded MAT service and not Trauma Therapy (spaces are removed before matching)", () => {
+    expect(matchesTreatmentFilter(make({ treatmentTypes: ["Medication-Assisted Treatment (MAT)"] }), "mat")).toBe(true);
+    expect(matchesTreatmentFilter(make({ treatmentTypes: ["Trauma Therapy"] }), "mat")).toBe(false);
+    expect(matchesTreatmentFilter(make({ treatmentTypes: ["Suboxone"] }), "mat")).toBe(true);
+  });
+});

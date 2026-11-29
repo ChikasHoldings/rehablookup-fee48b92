@@ -5,7 +5,16 @@ import type { FactRow, LocationFacts as Facts } from "@/lib/seo/locationFacts";
  * (src/lib/seo/locationFacts.ts). Renders nothing when there are too few
  * listings to summarise.
  */
-export function LocationFacts({ facts, place }: { facts: Facts | null; place: string }) {
+export function LocationFacts({
+  facts,
+  place,
+  programLabel = "programs",
+}: {
+  facts: Facts | null;
+  place: string;
+  /** "programs" or e.g. "MAT programs" when the listings are one kind of care. */
+  programLabel?: string;
+}) {
   if (!facts) return null;
   const n = facts.withRecords;
   // Verb agrees with the count: "1 of 9 accepts", "4 of 9 accept".
@@ -26,10 +35,10 @@ export function LocationFacts({ facts, place }: { facts: Facts | null; place: st
     <section className="border-t bg-background py-8 md:py-10" aria-labelledby="location-facts-heading">
       <div className="container max-w-5xl">
         <h2 id="location-facts-heading" className="font-display text-xl font-bold text-foreground md:text-2xl">
-          What the {facts.total} listed programs in {place} offer
+          What the {facts.total} listed {programLabel} in {place} offer
         </h2>
         <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-          Counts across the {n} listed programs in {place} that have service and payment records on file
+          Counts across the {n} listed {programLabel} in {place} that have service and payment records on file
           {facts.total > n ? ` (${facts.total - n} ${facts.total - n === 1 ? "has" : "have"} none)` : ""}. Records come
           from the SAMHSA treatment locator; confirm services, coverage and availability with the program before you go.
         </p>

@@ -37,7 +37,22 @@ export const CITY_CARE = [
     serviceRe: /dual diagnosis|co-occurring/i,
     typeRe: /dual diagnosis/i,
   },
+  {
+    key: "mat",
+    typeSlug: "medication-assisted-treatment",
+    title: "Medication-Assisted Treatment (MAT)",
+    careLabel: "medication-assisted treatment (MAT)",
+    // The national page lives at /mat-programs (/treatment-types/medication-assisted-treatment redirects there).
+    nationalUrl: "/mat-programs",
+    serviceRe: /medication[- ]assisted|\(MAT\)|suboxone|methadone|vivitrol|buprenorphine|naltrexone/i,
+    typeRe: /opioid treatment program/i,
+  },
 ];
+
+/** The national page for a care: /treatment-types/{typeSlug} unless it lives elsewhere. */
+export function careNationalUrl(care) {
+  return care.nationalUrl ?? `/treatment-types/${care.typeSlug}`;
+}
 
 export function careByTypeSlug(typeSlug) {
   return CITY_CARE.find((c) => c.typeSlug === typeSlug) ?? null;

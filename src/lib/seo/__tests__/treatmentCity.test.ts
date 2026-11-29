@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createRetiredMatcher } from "@/lib/seo/retired.mjs";
-import { CITY_CARE, isDistinct, offersCityCare } from "@/lib/seo/treatmentCity.mjs";
+import { CITY_CARE, careNationalUrl, isDistinct, offersCityCare } from "@/lib/seo/treatmentCity.mjs";
 import { TREATMENT_CITY_PAGES } from "@/data/treatmentCityPages.mjs";
 // @ts-expect-error - plain .mjs build script without types
 import { distinctPages } from "../../../../scripts/generate-treatment-city-pages.mjs";
@@ -55,5 +55,27 @@ describe("treatment x city pages: built only where distinct", () => {
       try { readFileSync(path.join(ROOT, "public", `${p}.html`)); return false; } catch { return true; }
     });
     expect(missing).toEqual([]);
+  });
+});
+
+describe("MAT (medication-assisted treatment) pages", () => {
+  const mat = CITY_CARE.find((c) => c.key === "mat")!;
+
+  it("is a treatment x city care with its national page at /mat-programs", () => {
+    expect(mat.typeSlug).toBe("medication-assisted-treatment");
+    expect(careNationalUrl(mat)).toBe("/mat-programs");
+    expect(careNationalUrl(detox)).toBe("/treatment-types/detox-programs");
+  });
+
+  it("matches the recorded MAT service, not services that merely contain the letters", () => {
+    expect(offersCityCare(mat, ["Medication-Assisted Treatment (MAT)"], "Outpatient Program")).toBe(true);
+    expect(offersCityCare(mat, ["Trauma Therapy", "Cognitive Behavioral Therapy (CBT)"], "Outpatient Program")).toBe(false);
+  });
+
+  it("keeps the state MAT page and the built MAT city pages, deletes the other MAT city combos", () => {
+    const retired = createRetiredMatcher();
+    expect(retired("/treatment-types/medication-assisted-treatment/texas")).toBe(false);
+    for (const p of TREATMENT_CITY_PAGES.filter((p) => p.includes("/medication-assisted-treatment/"))) expect(retired(p)).toBe(false);
+    expect(retired("/treatment-types/medication-assisted-treatment/texas/not-a-built-city")).toBe(true);
   });
 });

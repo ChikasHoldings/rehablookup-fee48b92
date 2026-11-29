@@ -351,6 +351,7 @@ const StatePage = () => {
                 { label: "Dual Diagnosis", href: `/treatment-types/dual-diagnosis-treatment/${stateData.slug}` },
                 { label: "Alcohol Rehab", href: `/treatment-types/alcohol-rehabilitation/${stateData.slug}` },
                 { label: "Drug Rehab", href: `/treatment-types/drug-addiction/${stateData.slug}` },
+                { label: "MAT", href: `/treatment-types/medication-assisted-treatment/${stateData.slug}` },
               ].map((chip) => (
                 <Link
                   key={chip.label}
@@ -885,6 +886,7 @@ const StatePage = () => {
           { title: `Inpatient Rehab in ${stateData.name}`, href: `/treatment-types/residential-inpatient/${stateData.slug}` },
           { title: `Outpatient Programs in ${stateData.name}`, href: `/treatment-types/outpatient-programs/${stateData.slug}` },
           { title: `Dual Diagnosis in ${stateData.name}`, href: `/treatment-types/dual-diagnosis-treatment/${stateData.slug}` },
+          { title: `Medication-Assisted Treatment in ${stateData.name}`, href: `/treatment-types/medication-assisted-treatment/${stateData.slug}` },
         ]}
         locationLinks={[
           ...counties.slice(0, 4).map(county => ({

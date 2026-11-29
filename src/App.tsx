@@ -52,6 +52,7 @@ const DetoxPrograms = lazy(() => import("./pages/treatment-types/DetoxPrograms")
 const LuxuryRehab = lazy(() => import("./pages/treatment-types/LuxuryRehab"));
 const StateDetoxPrograms = lazy(() => import("./pages/treatment-types/StateDetoxPrograms"));
 const TreatmentCityPage = lazy(() => import("./pages/seo/TreatmentCityPage"));
+const StateMATPrograms = lazy(() => import("./pages/treatment-types/StateMATPrograms"));
 const StateInpatientRehab = lazy(() => import("./pages/treatment-types/StateInpatientRehab"));
 const StateOutpatientPrograms = lazy(() => import("./pages/treatment-types/StateOutpatientPrograms"));
 const StateDualDiagnosis = lazy(() => import("./pages/treatment-types/StateDualDiagnosis"));
@@ -718,6 +719,8 @@ const AppInner = () => {
             {/* Treatment x city: only the distinct pages exist (src/data/treatmentCityPages.mjs); the page renders not-found otherwise. */}
             <Route path="/treatment-types/detox-programs/:stateSlug/:citySlug" element={<PublicRouteGuard><TreatmentCityPage /></PublicRouteGuard>} />
             <Route path="/treatment-types/dual-diagnosis-treatment/:stateSlug/:citySlug" element={<PublicRouteGuard><TreatmentCityPage /></PublicRouteGuard>} />
+            <Route path="/treatment-types/medication-assisted-treatment/:stateSlug" element={<PublicRouteGuard><StateMATPrograms /></PublicRouteGuard>} />
+            <Route path="/treatment-types/medication-assisted-treatment/:stateSlug/:citySlug" element={<PublicRouteGuard><TreatmentCityPage /></PublicRouteGuard>} />
             
             {/* SEO Treatment Hub Pages */}
             <Route path="/alcohol-rehab-centers" element={<PublicRouteGuard><TreatmentHubPage /></PublicRouteGuard>} />

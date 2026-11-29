@@ -6,7 +6,7 @@ import NotFound from "@/pages/NotFound";
 import { getStateBySlug } from "@/data/locationSeoData";
 import { useStaticFacilities } from "@/hooks/useStaticFacilities";
 import { citiesMatch, statesMatch } from "@/lib/location/core.mjs";
-import { careByTypeSlug, offersCityCare, treatmentCityPath } from "@/lib/seo/treatmentCity.mjs";
+import { careByTypeSlug, careNationalUrl, offersCityCare, treatmentCityPath } from "@/lib/seo/treatmentCity.mjs";
 import { TREATMENT_CITY_PAGES } from "@/data/treatmentCityPages.mjs";
 import { SearchResultCard } from "@/components/cards/SearchResultCard";
 import { SearchResultCardSkeleton } from "@/components/skeletons/SearchResultSkeleton";
@@ -53,7 +53,7 @@ export default function TreatmentCityPage() {
         canonical={canonical}
         breadcrumbs={[
           { name: "Home", url: "/" },
-          { name: care.title, url: `/treatment-types/${care.typeSlug}` },
+          { name: care.title, url: careNationalUrl(care) },
           { name: stateData.name, url: `/treatment-types/${care.typeSlug}/${stateData.slug}` },
           { name: city.name, url: canonical },
         ]}

@@ -24,7 +24,7 @@ export const SNAPSHOT_FAMILIES = [
   ["insurance_gov_state", /^\/insurance\/(medicaid|medicare|tricare)-rehab\/[a-z-]+$/],
   ["insurance_hub", /^\/insurance(\/[a-z0-9-]+)?$/],
   ["provider_guide", /^\/provider-guides(\/[a-z0-9-]+)?$/],
-  ["resource", /^\/resources(\/[a-z0-9-]+)?$/],
+  ["resource", /^\/resources(\/category)?(\/[a-z0-9-]+)?$/],
   ["facility_profile", /^\/center\/[a-z0-9-]+$/],
   // Single-segment content and static pages. Programmatic families are
   // excluded below (near-me, city combos, provider-city landings).
