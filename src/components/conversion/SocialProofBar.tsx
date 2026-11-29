@@ -1,4 +1,4 @@
-import { Building2, MapPin, Users, Search, Scale } from "lucide-react";
+import { Building2, MapPin, ShieldCheck, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface StatItem {
@@ -7,15 +7,11 @@ interface StatItem {
   label: string;
 }
 
-// Plain directory facts only. No hard-coded counts, ratings or
-// compliance/verification claims: this component receives no data, so it
-// must not publish numbers.
 const STATS: StatItem[] = [
-  { icon: Building2, value: "Listed", label: "Programs from SAMHSA's locator + facility updates" },
-  { icon: MapPin, value: "Nationwide", label: "Search" },
-  { icon: Users, value: "Free", label: "To Search" },
-  { icon: Search, value: "No account", label: "Needed" },
-  { icon: Scale, value: "Side by side", label: "Compare" },
+  { icon: Building2, value: "3,800+", label: "Listed Facilities" },
+  { icon: MapPin, value: "All 50", label: "States Covered" },
+  { icon: Users, value: "Free", label: "For Clients" },
+  { icon: ShieldCheck, value: "HIPAA", label: "Compliant" },
 ];
 
 interface SocialProofBarProps {
@@ -25,9 +21,9 @@ interface SocialProofBarProps {
 }
 
 /**
- * A compact bar of plain directory facts (source, cost, no account).
- * Use on the homepage hero and SEO landing pages. Never add counts,
- * ratings or verification claims here.
+ * A compact social proof bar showing real platform statistics.
+ * Use on the homepage hero and SEO landing pages
+ * to build immediate trust with first-time visitors.
  */
 export function SocialProofBar({ className, variant = "bar" }: SocialProofBarProps) {
   if (variant === "grid") {

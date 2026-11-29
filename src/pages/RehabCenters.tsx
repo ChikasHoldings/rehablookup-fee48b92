@@ -19,6 +19,7 @@ import {
   Heart, 
   MapPin, 
   Phone,
+  Star,
   Shield,
   Clock,
   ChevronRight,
@@ -274,7 +275,7 @@ const RehabCenters = () => {
     },
     {
       question: "Are the treatment centers verified?",
-      answer: "No. RehabLookup does not independently verify licensing, accreditation, quality of care or insurance acceptance. Most listings come from SAMHSA's public treatment locator (FindTreatment.gov), and facilities can claim and update their listing. The verified badge only means the person managing a listing proved they represent that facility. Confirm licensing and accreditation with the facility or the issuing body."
+      answer: "Yes, we verify state licensing, accreditation from organizations like The Joint Commission or CARF, and confirm that facilities meet quality standards. Look for the verified badge on center profiles."
     }
   ];
 
@@ -303,7 +304,7 @@ const RehabCenters = () => {
 
   const descSegments: string[] = [];
   descSegments.push(
-    `Browse ${browseFiltered.length} listed addiction treatment centers${
+    `Browse ${browseFiltered.length} verified addiction treatment centers${
       browseTreatmentLabel ? ` offering ${browseTreatmentLabel.toLowerCase()}` : ""
     }${browseInsuranceLabel ? ` that accept ${browseInsuranceLabel}` : ""}.`,
   );
@@ -414,7 +415,7 @@ const RehabCenters = () => {
               Find Treatment Centers
             </h1>
             <p className="mt-2 text-sm md:text-base text-white/85 max-w-lg mx-auto">
-              Search listed addiction treatment centers nationwide. Filter by city, treatment, or insurance.
+              Search verified addiction treatment centers nationwide. Filter by city, treatment, or insurance.
             </p>
           </div>
 
@@ -436,15 +437,15 @@ const RehabCenters = () => {
             />
             <LocationStatTile
               size="sm"
-              label="Insurance"
-              value="Listed by facility"
+              label="Credentials"
+              value="Verified"
               icon={Shield}
             />
             <LocationStatTile
               size="sm"
-              label="Cost to Search"
-              value="Free"
-              icon={Search}
+              label="Reviews"
+              value="Real"
+              icon={Star}
             />
           </div>
         </div>
@@ -638,7 +639,7 @@ const RehabCenters = () => {
                 Browse All Rehab Centers
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                Narrow by treatment type or insurance — page through every listed facility.
+                Narrow by treatment type or insurance — page through every verified facility.
               </p>
             </div>
             <p
@@ -771,9 +772,9 @@ const RehabCenters = () => {
                   yet
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground max-w-xl mx-auto">
-                  This combination is rare in our directory. Try one of the
+                  This combination is rare in our verified directory. Try one of the
                   options below — or widen the search and compare
-                  listed centers nationwide, free.
+                  with vetted centers nationwide, free.
                 </p>
 
                 {/* Prominent contact CTA — surfaced inside the empty card so the

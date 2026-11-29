@@ -169,7 +169,7 @@ export function ProviderConversionPage({
             <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">How It Works</h2>
             <div className="grid md:grid-cols-4 gap-6">
               {[
-                { step: "1", title: "List Your Facility", desc: "Claim or create your free profile. Add your services, insurance, photos, and specialties." },
+                { step: "1", title: "List Your Facility", desc: "Create your free profile in under 5 minutes. Add your services, insurance, photos, and specialties." },
                 { step: "2", title: "Appear in the Directory", desc: "Your listing appears in directory results families filter by location, level of care and insurance." },
                 { step: "3", title: "Receive Direct Inquiries", desc: "Families who choose your facility contact it directly through the details on your listing." },
                 { step: "4", title: "Respond to Families", desc: "Handle each inquiry with your own admissions process. RehabLookup does not coordinate admissions." },
@@ -195,7 +195,7 @@ export function ProviderConversionPage({
                 "Nationwide visibility for your treatment programs",
                 "No contracts, no setup fees, no monthly minimums",
                 "Families contact your facility directly — inquiries are not sold or resold",
-                "The verified badge confirms who manages the listing, not quality of care",
+                "Verification is earned independently of payment",
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3 p-4 bg-background rounded-lg border">
                   <CheckCircle className="h-5 w-5 text-accent shrink-0" />

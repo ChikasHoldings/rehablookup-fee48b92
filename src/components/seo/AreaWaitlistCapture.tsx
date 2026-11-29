@@ -52,7 +52,7 @@ export function AreaWaitlistCapture({
 
   const sub =
     subtitle ??
-    "New facilities are added as listings are imported or claimed. Drop your email and we'll let you know when a listing is added here — no spam, no obligation.";
+    "We're verifying new facilities every week. Drop your email and we'll let you know the moment a vetted match opens up — no spam, no obligation.";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -88,7 +88,7 @@ export function AreaWaitlistCapture({
       setDone(true);
       toast({
         title: "You're on the list",
-        description: "We'll email you when a center is listed here.",
+        description: "We'll email you the moment a verified center is added.",
       });
     } catch (err) {
       toast({

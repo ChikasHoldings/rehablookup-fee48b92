@@ -128,7 +128,7 @@ export default function NearMeCountyPage() {
 
   const countyName = `${countyData.name} County`;
   const title = `${nearMeType.label} Near Me in ${countyName}, ${stateInfo.abbreviation}`;
-  const description = `Find ${nearMeType.label.toLowerCase()} centers in ${countyName}, ${stateInfo.abbreviation}. Compare listed ${nearMeType.treatmentType.toLowerCase()} programs serving ${countyData.majorCities.slice(0, 3).join(", ")}.`;
+  const description = `Find ${nearMeType.label.toLowerCase()} centers in ${countyName}, ${stateInfo.abbreviation}. Compare verified ${nearMeType.treatmentType.toLowerCase()} programs serving ${countyData.majorCities.slice(0, 3).join(", ")}.`;
 
   // Unique FAQs per category
   const faqs = generateCountyFAQs(

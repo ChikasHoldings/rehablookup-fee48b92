@@ -1775,11 +1775,10 @@ const SearchResults = () => {
                           What does &ldquo;verified&rdquo; mean?
                         </dt>
                         <dd className="text-sm text-muted-foreground leading-relaxed pl-6">
-                          The verified badge means the person managing the listing proved
-                          they represent the facility (a work email on its domain, a code
-                          sent to its phone, or a document our team reviewed). It is not a
-                          review of licensing, accreditation or quality of care. Unclaimed
-                          SAMHSA-sourced records are listed but not marked as verified.
+                          A verified facility is one that has either been claimed and
+                          ownership-verified by its operator, or admin-approved after a
+                          provider sign-up. Unclaimed SAMHSA-sourced records are listed
+                          but not marked as verified.
                         </dd>
                       </div>
                       <div>

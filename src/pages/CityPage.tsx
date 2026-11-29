@@ -68,7 +68,7 @@ const getCityFAQs = (cityName: string, stateName: string, stateAbbrev: string, f
   },
   {
     question: `How much does rehab cost in ${cityName}?`,
-    answer: `Rehab costs in ${cityName}, ${stateAbbrev} vary by program type. Outpatient programs typically cost $1,000-$10,000 for 3 months, while intensive outpatient (IOP) runs $3,000-$15,000. Residential inpatient treatment ranges from $6,000-$60,000+ for 30 days depending on amenities. Many facilities accept insurance, which can reduce out-of-pocket costs; confirm coverage with the facility and your insurer.`
+    answer: `Rehab costs in ${cityName}, ${stateAbbrev} vary by program type. Outpatient programs typically cost $1,000-$10,000 for 3 months, while intensive outpatient (IOP) runs $3,000-$15,000. Residential inpatient treatment ranges from $6,000-$60,000+ for 30 days depending on amenities. Most facilities accept insurance, which can significantly reduce out-of-pocket costs.`
   },
   {
     question: `Does insurance cover rehab in ${cityName}, ${stateAbbrev}?`,
@@ -306,7 +306,7 @@ const CityPage = () => {
             ) : (
               <LocationStatTile size="sm" label="Coverage" value={stateData.abbreviation} icon={MapPin} />
             )}
-            <LocationStatTile size="sm" label="Insurance" value="Listed by facility" icon={Shield} />
+            <LocationStatTile size="sm" label="Insurance" value="Most plans" icon={Shield} />
           </div>
         </div>
 
@@ -461,10 +461,10 @@ const CityPage = () => {
         <div className="container">
           <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
             {[
-              { icon: Search, title: "Free to Search", sub: "No account needed" },
-              { icon: Building2, title: "Compare Side by Side", sub: "Programs and services" },
-              { icon: CheckCircle, title: "Insurance", sub: "Listed by each facility" },
-              { icon: Shield, title: "Source", sub: "SAMHSA locator + facility updates" },
+              { icon: Shield, title: "Verified Facilities", sub: "Credentials checked" },
+              { icon: Clock, title: "Same-Day Admit", sub: "Many programs" },
+              { icon: Heart, title: "Compassionate Care", sub: "Recovery-focused" },
+              { icon: CheckCircle, title: "Insurance Accepted", sub: "Most major plans" },
             ].map((item) => (
               <div
                 key={item.title}

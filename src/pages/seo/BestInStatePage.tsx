@@ -150,7 +150,7 @@ export default function BestInStatePage() {
       showTreatmentLinks
       showInsuranceLinks
       showNearMeLinks
-      ctaTitle={`Compare Treatment in ${stateConfig.state}`}
+      ctaTitle={`Find the Best Treatment in ${stateConfig.state}`}
       ctaSubtitle={`Compare listed programs in ${stateConfig.state} side by side, then contact them directly. Free to search, no obligation.`}
     />
   );

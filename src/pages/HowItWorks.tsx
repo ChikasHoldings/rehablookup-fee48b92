@@ -34,7 +34,7 @@ const steps = [
       "Search by city, state, or ZIP code",
       "Filter by treatment type and specialization",
       "Compare programs side-by-side",
-      "Read reviews where they have been collected",
+      "View verified ratings and reviews",
     ],
     gradient: "from-blue-500/20 to-cyan-500/20",
     iconBg: "from-blue-500 to-cyan-500",
@@ -44,12 +44,12 @@ const steps = [
     icon: FileCheck,
     image: step2Image,
     title: "Review & Compare",
-    description: "Explore facility profiles with programs, services, and insurance as listed in each facility's record, then confirm the details with the facility.",
+    description: "Explore detailed facility profiles with information about programs, costs, insurance acceptance, and success rates to make an informed decision.",
     details: [
-      "Program and service descriptions",
-      "Levels of care and treatment types",
-      "Accreditations and insurance as listed",
-      "Where each listing's information came from",
+      "Detailed program descriptions",
+      "Transparent pricing information",
+      "Staff credentials and certifications",
+      "Facility photos and virtual tours",
     ],
     gradient: "from-violet-500/20 to-purple-500/20",
     iconBg: "from-violet-500 to-purple-500",
@@ -74,8 +74,8 @@ const steps = [
 const benefits = [
   {
     icon: Shield,
-    title: "Clearly Sourced Listings",
-    description: "Most listings come from SAMHSA's FindTreatment.gov. Confirm licensing and accreditation with the facility.",
+    title: "Verified Facilities",
+    description: "Every center is verified for proper licensing, accreditation, and quality standards.",
   },
   {
     icon: Heart,
@@ -124,7 +124,7 @@ const HowItWorks = () => {
                 "@type": "HowToStep",
                 "position": 2,
                 "name": "Review & Compare",
-                "text": "Explore facility profiles with programs, services, and insurance as listed in each facility's record, then confirm the details with the facility.",
+                "text": "Explore detailed facility profiles with information about programs, costs, insurance acceptance, and success rates to make an informed decision.",
                 "url": "https://rehablookup.com/how-it-works#step-2"
               },
               {

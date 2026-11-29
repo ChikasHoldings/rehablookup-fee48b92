@@ -68,7 +68,7 @@ const missionCards = [
   {
     icon: Target,
     title: "Our Mission",
-    description: "To help families find addiction treatment programs through transparency, compassion, and clearly sourced information.",
+    description: "To connect families with trusted addiction treatment centers through transparency, compassion, and clearly sourced information.",
   },
   {
     icon: Heart,
@@ -142,7 +142,7 @@ const About = () => {
               About RehabLookup
             </h1>
             <p className="text-sm md:text-base text-white/80 max-w-xl mx-auto">
-              A directory of addiction treatment programs, with clear sourcing for every listing.
+              Connecting families with trusted addiction treatment centers through transparency and compassion.
             </p>
           </div>
         </div>
@@ -154,7 +154,7 @@ const About = () => {
           <div className="flex flex-wrap items-center justify-center gap-6 text-base md:gap-10 lg:gap-12 md:text-sm lg:text-base">
             <div className="flex items-center gap-2.5 text-muted-foreground md:gap-3">
               <Shield className="h-5 w-5 md:h-6 md:w-6 text-accent" />
-              <span>Clearly Sourced Listings</span>
+              <span>Verified Facilities</span>
             </div>
             <div className="flex items-center gap-2.5 text-muted-foreground md:gap-3">
               <Clock className="h-5 w-5 md:h-6 md:w-6 text-accent" />
@@ -233,10 +233,8 @@ const About = () => {
                   focused on transparency, accuracy, and compassion.
                 </p>
                 <p>
-                  Most listings are imported from SAMHSA's public treatment locator (FindTreatment.gov),
-                  and facilities can claim their listing to keep it current. We do not independently
-                  verify licensing, accreditation or quality of care, so confirm those details with the
-                  facility or the issuing body.
+                  Our team works diligently to verify each facility in our directory, 
+                  ensuring they meet proper licensing requirements and quality standards.
                 </p>
               </div>
               

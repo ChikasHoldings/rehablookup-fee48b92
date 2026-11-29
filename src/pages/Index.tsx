@@ -276,7 +276,7 @@ const Index = () => {
           and dropped the duplicate. Same vertical padding as before —
           height is unchanged, only the content is denser. */}
       {/* DIRECTORY-TRUTH (post-rollout hotfix #1): the first badge below used
-          to read "<count>+ Verified" plus "Facilities", where <count> is the whole
+          to read "<count>+ Verified Facilities", where <count> is the whole
           directory from get_directory_stats() — 3,794 on production. Only 5
           raw `facilities` rows carry verified=true, and `public_facilities.
           verified` is Pro-gated (active Pro = 0), so labelling the full

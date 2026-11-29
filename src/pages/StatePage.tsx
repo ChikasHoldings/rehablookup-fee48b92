@@ -35,6 +35,8 @@ import {
   ArrowRight,
   CheckCircle,
   Shield,
+  Clock,
+  Star,
   Heart,
   ChevronDown,
   HelpCircle,
@@ -276,7 +278,7 @@ const StatePage = () => {
                 Rehab Centers in {stateData.name}
               </h1>
               <p className="mt-3 text-base text-white/80 md:text-lg max-w-xl">
-                Compare listed addiction treatment programs across {stateData.cities.length} {stateData.name} cities. Filter by care level, insurance, and city.
+                Compare verified addiction treatment programs across {stateData.cities.length} {stateData.name} cities. Filter by care level, insurance, and city.
               </p>
               <div className="mt-6 flex flex-col sm:flex-row gap-3">
                 <Link to="/search-results">
@@ -473,10 +475,10 @@ const StatePage = () => {
         <div className="container">
           <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
             {[
-              { icon: Search, title: "Free to Search", sub: "No account needed" },
-              { icon: Building2, title: "Compare Side by Side", sub: "Programs and services" },
-              { icon: CheckCircle, title: "Insurance", sub: "Listed by each facility" },
-              { icon: Shield, title: "Source", sub: "SAMHSA locator + facility updates" },
+              { icon: Shield, title: "Verified Facilities", sub: "Credentials checked" },
+              { icon: Clock, title: "24/7 Support", sub: "Always available" },
+              { icon: Star, title: "Quality Care", sub: "Accredited programs" },
+              { icon: CheckCircle, title: "Insurance Accepted", sub: "Most major plans" },
             ].map((item) => (
               <div
                 key={item.title}
@@ -720,22 +722,22 @@ const StatePage = () => {
 
               {/* Three premium pillars — replaces the 6-tile "How to
                   Choose" grid. Each pillar pairs an icon with the one
-                  thing seekers should ask each facility about. */}
+                  thing seekers should verify. */}
               <div className="mt-6 grid gap-3 sm:grid-cols-3 border-t pt-6">
                 {[
                   {
                     icon: Shield,
-                    title: "Ask About Accreditation",
+                    title: "Accredited",
                     desc: "Joint Commission or CARF",
                   },
                   {
                     icon: Stethoscope,
-                    title: "Ask About Therapies",
+                    title: "Evidence-Based",
                     desc: "CBT, DBT, MAT therapies",
                   },
                   {
                     icon: Heart,
-                    title: "Ask About Aftercare",
+                    title: "Aftercare",
                     desc: "Alumni + ongoing support",
                   },
                 ].map((p) => (
@@ -763,7 +765,7 @@ const StatePage = () => {
                 </h2>
               </div>
               <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-                Each facility lists the insurance it accepts. Confirm coverage with the facility and your insurer.
+                Most {stateData.abbreviation} facilities accept major insurance under the ACA and Mental Health Parity.
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {[

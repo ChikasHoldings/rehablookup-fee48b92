@@ -60,7 +60,7 @@ export const InternationalHero = ({
             </div>
             <div className="flex items-center gap-2 text-sm">
               <Shield className="h-4 w-4 text-accent" />
-              <span className="text-white/85">Free to search</span>
+              <span className="text-white/85">100% Confidential</span>
             </div>
           </div>
 

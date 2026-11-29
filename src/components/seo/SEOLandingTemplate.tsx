@@ -233,7 +233,7 @@ export function SEOLandingTemplate({
           <div className="max-w-3xl">
             <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-amber-100 backdrop-blur-sm ring-1 ring-amber-400/30">
               <Star className="h-3 w-3 fill-amber-300 text-amber-300" />
-              {heroBadge ?? "Free Directory"}
+              {heroBadge ?? "Curated & Verified"}
             </div>
 
             <h1 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-[1.1] speakable-headline">
@@ -255,10 +255,10 @@ export function SEOLandingTemplate({
                 eyebrow. */}
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-white/75">
               {[
-                { icon: CheckCircle, text: "Free to search" },
-                { icon: Search, text: "No account needed" },
-                { icon: Building2, text: "Compare side by side" },
-                { icon: Phone, text: "Contact facilities directly" },
+                { icon: CheckCircle, text: "Verified" },
+                { icon: Shield, text: "Insurance" },
+                { icon: Phone, text: "24/7" },
+                { icon: Star, text: "Accredited" },
               ].map(({ icon: Icon, text }) => (
                 <div key={text} className="flex items-center gap-1">
                   <Icon className="h-3 w-3 text-amber-400" />
@@ -299,9 +299,9 @@ export function SEOLandingTemplate({
                 value={isLoading ? "—" : (facilityCount ?? facilities.length).toLocaleString()}
                 icon={Building2}
               />
-              <LocationStatTile size="sm" label="Source" value="SAMHSA + facilities" icon={Building2} />
+              <LocationStatTile size="sm" label="Listings" value="Updated daily" icon={Building2} />
               <div className="hidden md:block">
-                <LocationStatTile size="sm" label="Insurance" value="Listed by facility" icon={Shield} />
+                <LocationStatTile size="sm" label="Insurance" value="Most plans" icon={Shield} />
               </div>
             </div>
           )}

@@ -134,8 +134,8 @@ export default function MedicaidRehabNearMe() {
             <Card>
               <CardContent className="p-6">
                 <CheckCircle className="h-8 w-8 text-primary mb-3" />
-                <h3 className="font-semibold mb-2">Check Credentials</h3>
-                <p className="text-sm text-muted-foreground">Ask each program for its state license and any accreditation</p>
+                <h3 className="font-semibold mb-2">Quality Care</h3>
+                <p className="text-sm text-muted-foreground">Access to accredited, high-quality treatment facilities</p>
               </CardContent>
             </Card>
             <Card>

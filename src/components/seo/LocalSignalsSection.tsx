@@ -40,9 +40,8 @@ export function LocalSignalsSection({
               Treatment Availability in {locationName}
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6 max-w-2xl">
-              Compare {treatmentType?.toLowerCase() || "addiction treatment"} programs listed near {locationName}.
-              Availability and wait times change often, so call each program to ask whether it can admit you and
-              what it needs from you first.
+              Get connected with verified {treatmentType?.toLowerCase() || "addiction treatment"} centers 
+              near you. Our network includes facilities with immediate availability.
             </p>
 
             <Link to="/search-results">

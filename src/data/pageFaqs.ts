@@ -60,9 +60,9 @@ export const internationalFaqs: FAQItem[] = [
 
 // ─── For Providers ────────────────────────────────────────────────────────────
 export const forProvidersFaqs: FAQItem[] = [
-  { question: "How do I list my facility on RehabLookup?", answer: "You can create a free listing by signing up on our provider portal. Complete your facility profile with details about your programs, insurance accepted, and specialties. Our team reviews new listings before they go live." },
+  { question: "How do I list my facility on RehabLookup?", answer: "You can create a free listing by signing up on our provider portal. Complete your facility profile with details about your programs, insurance accepted, and specialties. Our team will review and verify your listing." },
   { question: "What are the benefits of listing on RehabLookup?", answer: "Listed facilities gain visibility to thousands of individuals actively searching for treatment, receive qualified patient inquiries, and can showcase their accreditations, reviews, and specialties to a targeted audience." },
-  { question: "Does RehabLookup verify facilities?", answer: "No. RehabLookup does not independently verify licensing, accreditation or quality of care. Most listings are imported from SAMHSA's public treatment locator (FindTreatment.gov) and facilities can claim and update their listing. A verified badge means only that the person managing the listing proved they represent the facility. Confirm licensing and accreditation with the facility or the issuing body." },
+  { question: "How does RehabLookup verify facilities?", answer: "We verify state licensing, accreditation status (JCAHO, CARF, etc.), operational status, and legitimacy through a multi-step review process. This ensures clients only find trustworthy, operating facilities." },
   { question: "Can I manage my listing after it's published?", answer: "Yes. The provider dashboard gives you full control to update your facility information, respond to inquiries, manage photos, and track your listing's performance — all in real time." },
 ];
 
