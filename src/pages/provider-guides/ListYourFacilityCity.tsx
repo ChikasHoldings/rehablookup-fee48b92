@@ -31,7 +31,7 @@ export default function ListYourFacilityCity() {
   return (
     <ProviderConversionPage
       metaTitle={`List Your Rehab Facility in ${city.city}, ${stateName} | RehabLookup`}
-      metaDescription={`Get your treatment center listed in ${city.city}'s top rehab directory. Reach ${city.monthlySearches.toLocaleString()}+ monthly searchers. Verified listings, qualified leads, zero upfront cost.`}
+      metaDescription={`Get your treatment center listed in ${city.city}. Claim your free listing, keep your services and contact details accurate, and let families reach you directly.`}
       canonical={`/list-your-facility-in-${city.citySlug}-${city.stateSlug}`}
       keywords={[`list rehab ${city.city}`, `rehab directory ${city.city}`, `treatment center listing ${city.city}`, `add facility ${city.city} ${stateName}`]}
       breadcrumbs={[

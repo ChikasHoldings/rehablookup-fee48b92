@@ -38,9 +38,9 @@ const TopDetoxCentersUSA = () => {
         flag="🏆"
         badge="Highest-Rated Facilities"
         title="Top Detox Centers in the USA"
-        subtitle="America's Most Trusted Medical Detox Facilities"
+        subtitle="Medical detox programs listed across the U.S."
         description="Access the nation's best medical detoxification programs. Accredited, physician-led, and equipped with the latest FDA-approved protocols for safe withdrawal management."
-        trustPoints={["Accredited Programs", "Board-Certified MDs", "24/7 Nursing Care", "Proven Outcomes"]}
+        trustPoints={["Check accreditation", "Ask about physician oversight", "Ask about 24/7 nursing", "Ask how outcomes are tracked"]}
         breadcrumbItems={[
           { label: "US Rehab", href: "/us-rehab" },
           { label: "Top Detox Centers" },
