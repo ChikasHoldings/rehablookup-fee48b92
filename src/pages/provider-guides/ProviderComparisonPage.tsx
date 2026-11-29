@@ -32,7 +32,7 @@ export default function ProviderComparisonPage() {
       problemPoints={[
         "Marketing budgets are stretched thin across too many channels with unclear ROI",
         "Industry-specific advertising restrictions make it harder to reach patients",
-        "Shared leads from aggregators go to 5+ facilities, killing conversion rates",
+        "Leads sold by aggregators are often shared with several facilities, so families hear from many centers at once",
         "Inconsistent lead flow makes census management unpredictable",
       ]}
       insightHeadline={config.sections[0].heading}

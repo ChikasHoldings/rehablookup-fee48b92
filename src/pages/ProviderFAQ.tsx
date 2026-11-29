@@ -21,70 +21,65 @@ const faqCategories = [
     id: "getting-started",
     icon: Building2,
     title: "Getting Started",
-    description: "Registration, verification & onboarding",
+    description: "Claiming, listing & onboarding",
     faqs: [
-      { question: "How do I list my treatment center on RehabLookup?", answer: "Click 'List Your Facility' and complete our registration form with your facility details. Our team will review your submission and verify your credentials within 2-3 business days. Once approved, your listing goes live immediately." },
-      { question: "What information do I need to create a listing?", answer: "You'll need your facility name, address, contact information, licensing details, treatment programs offered, accepted insurance providers, and high-quality photos of your facility. The more complete your profile, the better your visibility in search results." },
-      { question: "How long does the verification process take?", answer: "Verification typically takes 2-3 business days. We verify your state licensing, accreditations, and facility credentials. You'll receive an email notification once your listing is approved and live on the platform." },
-      { question: "Is it free to list my facility?", answer: "Yes, listing your facility is completely free. You only pay when you choose to unlock an inquiry to connect with a family. There are no monthly fees or hidden costs. An optional Pro upgrade is available for enhanced visibility and discounts on unlocks." },
+      { question: "How do I list my treatment center on RehabLookup?", answer: "Most facilities are already in the directory from SAMHSA's public treatment locator. Search for your facility and claim it, or click 'List Your Facility' to add one that is missing. Our team reviews new listings before they go live." },
+      { question: "What information do I need to create a listing?", answer: "Your facility name, address, phone number, the treatment programs you offer, the insurance and payment types you accept, and photos. Families compare listings on these details, so keep them complete and current." },
+      { question: "How do I prove I represent the facility?", answer: "When you claim a listing you confirm you represent the facility with a work email on the facility's domain, a code sent to the facility's phone number, or a document our team reviews." },
+      { question: "Is it free to list my facility?", answer: "Yes. Claiming and managing a listing is free, and inquiries from families are delivered to you on the free plan. Pro is an optional monthly or annual subscription with more listing features and priority placement. There are no per-lead, per-call or per-admission fees." },
     ],
   },
   {
     id: "managing-listing",
     icon: Settings,
     title: "Managing Your Listing",
-    description: "Profile updates, photos & status",
+    description: "Profile updates, photos & locations",
     faqs: [
-      { question: "How do I update my facility information?", answer: "Log into your provider dashboard and navigate to 'Listing' to update your facility details, photos, treatment programs, and contact information. Changes are typically reviewed within 24 hours." },
-      { question: "Can I add multiple facility locations?", answer: "Yes, if you operate multiple treatment centers, you can add each location separately from your provider dashboard. Each facility will have its own profile, analytics, and lead management." },
-      { question: "How do I add or change photos?", answer: "Go to your provider dashboard, select your facility, and click 'Manage Photos'. You can upload up to 20 high-quality images. We recommend including exterior shots, common areas, treatment rooms, and amenity photos." },
-      { question: "Can I pause my listing temporarily?", answer: "Yes, you can temporarily pause your listing from the dashboard settings. This is useful during renovations or capacity limitations. Your listing data and analytics will be preserved for when you're ready to reactivate." },
+      { question: "How do I update my facility information?", answer: "Log into your provider dashboard and open your listing to update its details, treatment programs, insurance, photos and contact information." },
+      { question: "Can I add multiple facility locations?", answer: "Yes. The free plan covers one listing; Pro covers up to five. Each location has its own profile." },
+      { question: "How many photos can I add?", answer: "Up to 5 photos on the free plan and 10 on Pro, which also adds one video. Show the spaces families will see: the exterior, common areas and rooms." },
+      { question: "Where does my listing information come from?", answer: "Unclaimed listings show the details published in SAMHSA's treatment locator. Once you claim your listing you can correct and add to them; RehabLookup does not independently verify listing details, so families are told to confirm them with you." },
     ],
   },
   {
     id: "inquiries-management",
     icon: Users,
     title: "Inquiries & Contacts",
-    description: "Receiving and managing patient leads",
+    description: "How families reach you",
     faqs: [
-      { question: "How do I receive and respond to inquiries?", answer: "When a family expresses interest in your facility, you'll receive a notification with basic details. To view their full contact information and respond, you unlock the inquiry. Unlocked inquiries appear in your dashboard with complete details." },
-      { question: "What information is included in an inquiry?", answer: "Before unlocking, you see treatment needs, insurance type, location preference, and urgency level. After unlocking, you get full contact details including name, phone, email, and any additional message from the family." },
-      { question: "How does the unlock system work?", answer: "When you see an inquiry that matches your facility, you can choose to unlock it to view full contact details. You only pay for inquiries you decide to pursue. Pro members receive 20% off all unlocks." },
-      { question: "Can I set up inquiry notifications?", answer: "Yes, you can customize your notification preferences in the dashboard settings. Options include instant email alerts, SMS notifications, and daily digest emails so you never miss a potential admission." },
+      { question: "How do families contact my facility?", answer: "Families call the phone number on your listing, visit your website, or send an inquiry from your listing. There is no call routing or call center in between." },
+      { question: "How do I receive inquiries?", answer: "Inquiries sent from your listing are delivered to you once you have claimed it, on the free plan as well as Pro, and appear in your provider dashboard. Inquiries sent to a listing nobody has claimed yet are held until the facility claims it." },
+      { question: "Do I pay for inquiries?", answer: "No. RehabLookup does not charge per inquiry, per call or per admission, and does not refer or place patients." },
     ],
   },
   {
     id: "billing-credits",
     icon: CreditCard,
-    title: "Billing & Credits",
-    description: "Payments, pricing & Pro upgrade",
+    title: "Billing & Pro",
+    description: "Pricing & the Pro plan",
     faqs: [
-      { question: "How does billing work?", answer: "Listing is free. You purchase credits to unlock inquiries, or pay per unlock. Pro Visibility is an optional monthly upgrade for enhanced placement and 20% off all unlocks. All payments are processed securely through Stripe." },
-      { question: "What payment methods do you accept?", answer: "We accept all major credit cards (Visa, Mastercard, American Express, Discover). Credits can be purchased in packages and never expire. All payments are processed securely through Stripe." },
-      { question: "What is Pro Visibility?", answer: "Pro Visibility is an optional upgrade that gives you featured placement on homepage, state, and city pages plus 20% off every inquiry unlock. It's designed for facilities that want maximum exposure and savings." },
-      { question: "Can I get a refund for unused credits?", answer: "Credits are non-refundable but never expire. If you have concerns about a specific inquiry quality, contact our support team and we'll review it. We stand behind the quality of our inquiries." },
+      { question: "How does billing work?", answer: "Listing is free. Pro is a flat monthly or annual subscription for listing features and placement; the annual plan costs less over the year. Payments are processed by Stripe. See current prices on the For Providers page." },
+      { question: "What does Pro include?", answer: "Up to five listings, more photos and a video, your direct phone line on the listing, responses to reviews, a lead analytics dashboard, priority placement on city and state pages, and dedicated support." },
+      { question: "Can I cancel?", answer: "Yes, you can cancel Pro at any time. Your listing stays in the directory on the free plan." },
     ],
   },
   {
     id: "analytics",
     icon: BarChart3,
     title: "Analytics & Performance",
-    description: "Tracking results & ROI",
+    description: "Tracking results",
     faqs: [
-      { question: "What analytics are available?", answer: "Your dashboard includes profile views, unique visitors, lead rates, conversion metrics, and engagement trends. Premium plans include advanced analytics with demographic insights, referral sources, and competitive benchmarking." },
-      { question: "How often is analytics data updated?", answer: "Analytics data is updated in real-time for views and leads. Aggregated reports and trend analysis are refreshed daily. You can export data for custom reporting at any time." },
-      { question: "Can I see where my traffic comes from?", answer: "Yes, the analytics dashboard shows traffic sources including organic search, direct visits, and referral links. Premium plans include detailed source attribution and campaign tracking capabilities." },
+      { question: "What analytics are available?", answer: "The Pro dashboard shows profile views, phone-button clicks, inquiry submissions and response times, so you can see which placements are worth their cost." },
     ],
   },
   {
     id: "verification-trust",
     icon: Shield,
     title: "Verification & Trust",
-    description: "Badges, accreditations & credibility",
+    description: "Badges & accreditations",
     faqs: [
       { question: "What does the verified badge mean?", answer: "The verified badge means the person managing the listing proved they represent the facility — by a work email on the facility's domain, a code sent to the facility's phone number, or a document our team reviewed. It confirms who manages the listing; it is not a review of the facility's licensing, accreditation or quality of care." },
-      { question: "How do I get my facility verified?", answer: "Verification is included with all listings. During registration, you'll provide your licensing information and any accreditations. Our team verifies this information with the relevant authorities." },
-      { question: "What accreditations do you recognize?", answer: "We recognize major accrediting bodies including JCAHO, CARF, LegitScript, and state-specific licensing authorities. All recognized accreditations are displayed on your facility profile." },
+      { question: "How are accreditations shown?", answer: "Accreditations such as The Joint Commission, CARF and LegitScript appear on your profile as listed in your record or added by you. Families are told to confirm licensing and accreditation with the facility or the issuing body." },
     ],
   },
   {
@@ -93,9 +88,8 @@ const faqCategories = [
     title: "Support & Help",
     description: "Getting assistance from our team",
     faqs: [
-      { question: "How can I contact support?", answer: "You can reach our provider support team via email at providers@rehablookup.com, through live chat in your dashboard, or by visiting our support page. Business hours are Monday-Friday, 9am-6pm EST." },
-      { question: "Do you offer onboarding assistance?", answer: "Yes, all new providers receive onboarding support including profile optimization tips, best practices guidance, and a welcome call to answer any questions. Premium plans include dedicated account management." },
-      { question: "Where can I find training resources?", answer: "Visit our Provider Resources page for guides, best practices, and optimization tips. We also offer webinars and documentation to help you get the most out of your listing." },
+      { question: "How can I contact support?", answer: "Email our provider team at providers@rehablookup.com or use the provider support page. Pro subscribers get dedicated support." },
+      { question: "Where can I find training resources?", answer: "The Provider Resources page has guides on running and listing a treatment program." },
     ],
   },
 ];
@@ -214,11 +208,11 @@ export default function ProviderFAQ() {
               </div>
               <div className="flex items-center gap-2">
                 <TrendingUp className="h-4 w-4 text-accent" />
-                <span className="text-sm font-medium text-foreground">Grow Admissions</span>
+                <span className="text-sm font-medium text-foreground">Inquiries Go to You</span>
               </div>
               <div className="hidden sm:flex items-center gap-2">
                 <Zap className="h-4 w-4 text-accent" />
-                <span className="text-sm font-medium text-foreground">Real-Time Analytics</span>
+                <span className="text-sm font-medium text-foreground">No Per-Lead Fees</span>
               </div>
               <div className="hidden md:flex items-center gap-2">
                 <Shield className="h-4 w-4 text-accent" />
