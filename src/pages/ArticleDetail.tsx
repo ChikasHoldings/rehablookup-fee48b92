@@ -901,7 +901,7 @@ const ArticleDetail = () => {
                 Find treatment centers near you and take the first step toward a healthier future.
               </p>
               <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Link to="/rehab-centers">
+                <Link to="/locations">
                   <Button size="lg" variant="secondary" className="gap-2 bg-white text-primary hover:bg-white/90 shadow-lg">
                     Find Treatment Centers
                     <ArrowRight className="h-4 w-4" />

@@ -47,12 +47,16 @@ const categories = [
   {
     title: "Holistic Programs",
     slug: "holistic-rehab-america",
+    // No /us-rehab page for this topic; the treatment-type page covers it.
+    href: "/treatment-types/holistic-therapy",
     icon: Sparkles,
     description: "Mind-body-spirit approach including yoga, meditation, acupuncture, and alternative therapies."
   },
   {
     title: "Medical Detox",
     slug: "detox-usa",
+    // /us-rehab/detox-usa is a redirect to this page.
+    href: "/treatment-types/detox-programs",
     icon: Shield,
     description: "Medically supervised detoxification with 24/7 nursing care and withdrawal management."
   }
@@ -77,7 +81,7 @@ export const TreatmentCategories = () => {
           {categories.map((category) => (
             <Link
               key={category.slug}
-              to={`/us-rehab/${category.slug}`}
+              to={category.href ?? `/us-rehab/${category.slug}`}
               className="group flex items-start gap-4 p-5 bg-muted/20 rounded-xl border border-border/50 hover:border-primary/20 hover:shadow-sm transition-all"
             >
               <div className="w-10 h-10 shrink-0 rounded-lg flex items-center justify-center bg-primary/10">

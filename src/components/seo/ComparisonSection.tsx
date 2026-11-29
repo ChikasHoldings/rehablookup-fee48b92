@@ -81,7 +81,7 @@ export function ComparisonSection({ facilities, location }: ComparisonSectionPro
                 {topFacilities.map((f) => (
                   <td key={f.id} className="text-center p-4">
                     <Button asChild size="sm" variant="outline" className="gap-1">
-                      <Link to={f.slug ? `/center/${f.slug}` : `/rehab-centers`}>
+                      <Link to={f.slug ? `/center/${f.slug}` : `/locations`}>
                         View Details <ArrowRight className="h-3 w-3" />
                       </Link>
                     </Button>

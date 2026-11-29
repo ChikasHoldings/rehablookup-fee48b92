@@ -128,7 +128,7 @@ export default function ProviderForgotPassword() {
       <div className="flex min-h-screen flex-col bg-muted/30">
         <Header
           navLinks={providerNavLinks}
-          ctaLink="/provider-signup"
+          ctaLink="/provider/onboarding"
           ctaLabel="Get Started"
           variant="provider"
         />

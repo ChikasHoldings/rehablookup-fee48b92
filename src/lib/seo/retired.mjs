@@ -18,6 +18,7 @@
  *   - resource URLs with no article of their own (doorway stubs, and old
  *     slugs that pointed at a different article);
  *   - provider guides deleted as weak or duplicate (src/data/deletedProviderGuides.mjs);
+ *   - city and county hubs with no listing (src/data/deletedLocationHubs.mjs);
  *   - insurer x state pages for states where the insurer sells no plan
  *     (src/data/insurerFootprints.mjs);
  *   - single retired pages.
@@ -31,11 +32,14 @@ import { createConsolidator } from "./consolidation.mjs";
 import { TREATMENT_CITY_PAGES } from "../../data/treatmentCityPages.mjs";
 import { DELETED_PROVIDER_GUIDES } from "../../data/deletedProviderGuides.mjs";
 import { insurerSoldIn } from "../../data/insurerFootprints.mjs";
+import { DELETED_LOCATION_HUBS } from "../../data/deletedLocationHubs.mjs";
 
 /** Treatment x city pages built because they are distinct (src/lib/seo/treatmentCity.mjs). */
 const BUILT_TREATMENT_CITY = new Set(TREATMENT_CITY_PAGES);
 /** Provider guides deleted as weak or duplicate (src/data/deletedProviderGuides.mjs). */
 const DELETED_GUIDES = new Set(DELETED_PROVIDER_GUIDES);
+/** City and county hubs with no listing, deleted as thin (src/data/deletedLocationHubs.mjs). */
+const DELETED_HUBS = new Set(DELETED_LOCATION_HUBS);
 
 export function createRetiredMatcher(opts = {}) {
   const consolidator = createConsolidator({ comboCities: opts.comboCities });
@@ -48,6 +52,7 @@ export function createRetiredMatcher(opts = {}) {
     if (BUILT_TREATMENT_CITY.has(p)) return false;
     if (consolidator.matches(p)) return true;
     if (RETIRED_LITERALS.has(p)) return true;
+    if (p.startsWith("/rehab-centers/") && DELETED_HUBS.has(p)) return true;
     if (p.startsWith("/provider-guides/") && DELETED_GUIDES.has(p.slice(17))) return true;
     if (p.startsWith("/resources/") && RETIRED_RESOURCES.has(p.slice(11))) return true;
     let m;
@@ -69,7 +74,7 @@ export function createRetiredMatcher(opts = {}) {
   };
 }
 
-const STATES = new Set([
+export const STATES = new Set([
   "alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut", "delaware",
   "florida", "georgia", "hawaii", "idaho", "illinois", "indiana", "iowa", "kansas", "kentucky",
   "louisiana", "maine", "maryland", "massachusetts", "michigan", "minnesota", "mississippi",

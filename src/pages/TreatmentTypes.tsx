@@ -329,7 +329,7 @@ const TreatmentTypes = () => {
             <h2 className="font-display text-lg font-bold text-foreground md:text-xl">
               Core Treatment Programs
             </h2>
-            <Link to="/rehab-centers" className="text-sm font-medium text-primary hover:underline flex items-center gap-1">
+            <Link to="/locations" className="text-sm font-medium text-primary hover:underline flex items-center gap-1">
               View all centers <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -660,7 +660,7 @@ const TreatmentTypes = () => {
                     Search Treatment Centers
                   </Button>
                 </Link>
-                <Link to="/rehab-centers">
+                <Link to="/locations">
                   <Button size="lg" variant="outline" className="gap-2">
                     Browse Centers
                     <ArrowRight className="h-4 w-4" />

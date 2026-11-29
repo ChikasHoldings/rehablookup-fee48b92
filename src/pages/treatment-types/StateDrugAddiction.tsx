@@ -78,7 +78,7 @@ const StateDrugAddiction = () => {
         breadcrumbs={[
           { name: "Home", url: "/" },
           { name: "Treatment Types", url: "/treatment-types" },
-          { name: "Drug Addiction", url: "/treatment-types/drug-addiction" },
+          { name: "Drug Addiction", url: "/treatment-types/drug-addiction-treatment" },
           { name: stateName, url: `/treatment-types/drug-addiction/${stateSlug}` },
         ]}
       />
@@ -90,7 +90,7 @@ const StateDrugAddiction = () => {
         stateName={stateName}
         abbreviation={abbreviation}
         stateSlug={stateSlug!}
-        treatmentHubHref="/treatment-types/drug-addiction"
+        treatmentHubHref="/treatment-types/drug-addiction-treatment"
         treatmentHubLabel="Drug Addiction"
         cities={linkedCities}
       />
@@ -191,7 +191,7 @@ const StateDrugAddiction = () => {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button asChild size="lg" variant="secondary">
-              <Link to="/rehab-centers"><Search className="mr-2 h-4 w-4" />Find Treatment</Link>
+              <Link to="/locations"><Search className="mr-2 h-4 w-4" />Find Treatment</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
               <Link to="/search-results"><Search className="mr-2 h-4 w-4" />Browse Treatment Centers</Link>

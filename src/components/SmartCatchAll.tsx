@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { LEGACY_STATE_SUFFIX_REDIRECTS } from "@/lib/seo/legacyTreatmentState.mjs";
 import { Navigate, useLocation } from "react-router-dom";
 import { PublicRouteGuard } from "@/components/PublicRouteGuard";
 import { RouteLoadingFallback } from "@/components/RouteLoadingFallback";
@@ -13,24 +14,8 @@ import { usStates } from "@/data/usStates";
 // the main bundle so the eager import adds only NotFound's own code.
 import NotFound from "@/pages/NotFound";
 
-/**
- * Map of legacy hyphenated slug prefixes to canonical /treatment-types/* paths.
- * Used to 301-redirect legacy SEO URLs (e.g. /alcohol-rehabilitation-maryland)
- * to their canonical equivalents (/treatment-types/alcohol-rehabilitation/maryland)
- * to eliminate "Duplicate without user-selected canonical" GSC errors.
- */
-// `stateBase` is used when the state-level pages live under a different path
-// than the national hub. Drug addiction: the hub is
-// /treatment-types/drug-addiction-treatment but the state pages are
-// /treatment-types/drug-addiction/{state}; /…-treatment/{state} has no page.
-const LEGACY_STATE_SUFFIX_REDIRECTS: Array<{ prefix: string; canonical: string; stateBase?: string }> = [
-  { prefix: "/alcohol-rehabilitation-", canonical: "/treatment-types/alcohol-rehabilitation" },
-  { prefix: "/inpatient-rehabilitation-", canonical: "/treatment-types/residential-inpatient" },
-  { prefix: "/outpatient-rehabilitation-", canonical: "/treatment-types/outpatient-programs" },
-  { prefix: "/drug-rehabilitation-", canonical: "/treatment-types/drug-addiction-treatment", stateBase: "/treatment-types/drug-addiction" },
-  { prefix: "/detox-programs-", canonical: "/treatment-types/detox-programs" },
-  { prefix: "/dual-diagnosis-treatment-", canonical: "/treatment-types/dual-diagnosis-treatment" },
-];
+// Legacy /{type}-{state} prefixes → /treatment-types/* (shared with middleware.ts,
+// which answers direct requests with a 301).
 
 const STATE_SLUGS = new Set(usStates.map((s) => s.slug));
 

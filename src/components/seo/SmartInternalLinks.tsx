@@ -109,7 +109,7 @@ export function SmartInternalLinks({
     // Treatment types for this state
     const stTreatmentLinks = treatmentTypes.map((t) => ({
       label: `${t.label} in ${stateName}`,
-      href: `/${t.slug.replace("-rehab", "-rehabilitation").replace("-centers", "-programs")}-${stateSlug}` ,
+      href: `/treatment-types/${t.page}/${stateSlug}`,
     }));
     groups.push({ title: "Treatment Types", icon: <Heart className="h-4 w-4 text-primary" />, links: stTreatmentLinks.slice(0, 6) });
   }

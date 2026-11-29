@@ -195,7 +195,7 @@ const DrugAddictionTreatment = () => {
                   Listed facilities offering drug addiction treatment
                 </p>
               </div>
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Button variant="outline" size="sm" className="gap-2">
                   View All
                   <ArrowRight className="h-4 w-4" />
@@ -375,7 +375,7 @@ const DrugAddictionTreatment = () => {
               Our specialists can help you find the right drug addiction treatment program for your needs.
             </p>
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Button size="lg" className="gap-2">
                   <Heart className="h-4 w-4" />
                   Find Treatment

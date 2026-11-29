@@ -242,7 +242,7 @@ export default function RehabUSAFromAustralia() {
                 <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-3">Start Your American Recovery Journey</h2>
                 <p className="text-sm sm:text-base text-muted-foreground mb-8 max-w-xl mx-auto leading-relaxed">Compare US programs, then contact facilities directly about admission, travel letters and aftercare.</p>
                 <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-base px-8 py-6 shadow-lg shadow-accent/25">
-                  <Link to="/international/apply" className="flex items-center gap-2">Apply for Treatment <ArrowRight className="h-5 w-5" /></Link>
+                  <Link to="/search-results" className="flex items-center gap-2">Search Treatment Centers <ArrowRight className="h-5 w-5" /></Link>
                 </Button>
               </div>
             </div>
@@ -279,7 +279,7 @@ export default function RehabUSAFromAustralia() {
                   { href: "/us-rehab/best-rehab-usa", label: "Best Rehab in USA" },
                   { href: "/us-rehab/alcohol-rehab-usa", label: "Alcohol Rehab USA" },
                   { href: "/us-rehab/drug-rehab-usa", label: "Drug Rehab USA" },
-                  { href: "/rehab-centers", label: "Search All Facilities" },
+                  { href: "/locations", label: "Search All Facilities" },
                 ].map((link) => (
                   <Link key={link.href} to={link.href} className="group flex items-center justify-between rounded-lg px-3 py-2 hover:bg-muted/50 transition-colors">
                     <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">{link.label}</span>

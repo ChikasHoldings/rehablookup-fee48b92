@@ -266,7 +266,7 @@ const StateDetoxPrograms = () => {
             Connect with a licensed {stateName} detox center. Ask each facility about assessment wait times and how it checks your insurance benefits.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg" variant="secondary"><Link to="/rehab-centers"><Search className="mr-2 h-4 w-4" />Find Treatment</Link></Button>
+            <Button asChild size="lg" variant="secondary"><Link to="/locations"><Search className="mr-2 h-4 w-4" />Find Treatment</Link></Button>
             <Button asChild size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
               <Link to="/search-results"><Search className="mr-2 h-4 w-4" />Browse Treatment Centers</Link>
             </Button>

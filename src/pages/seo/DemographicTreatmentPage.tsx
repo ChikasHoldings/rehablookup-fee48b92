@@ -79,7 +79,7 @@ export default function DemographicTreatmentPage() {
       structuredData={structuredData}
       breadcrumbs={[
         { name: "Home", url: "/" },
-        { name: "Treatment Programs", url: "/rehab-centers" },
+        { name: "Treatment Programs", url: "/locations" },
         { name: config.title, url: `/${config.slug}` },
       ]}
       heroTitle={config.title}
@@ -93,7 +93,7 @@ export default function DemographicTreatmentPage() {
       facilities={facilities}
       isLoading={isLoading}
       facilityCount={facilities.length}
-      showMoreLink="/rehab-centers"
+      showMoreLink="/locations"
       faqs={config.faqs}
       faqTreatmentType={config.population}
       relatedCityLinks={relatedCityLinks}

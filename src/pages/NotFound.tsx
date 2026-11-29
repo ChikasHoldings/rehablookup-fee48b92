@@ -248,7 +248,7 @@ const NotFound = () => {
       : [];
 
   const popularLinks = [
-    { label: "Find Rehab Centers", href: "/rehab-centers", icon: Building2 },
+    { label: "Find Rehab Centers", href: "/locations", icon: Building2 },
     { label: "Compare Facilities", href: "/compare", icon: Scale },
     { label: "How It Works", href: "/how-it-works", icon: HelpCircle },
     { label: "Insurance Coverage", href: "/insurance", icon: Shield },
@@ -259,7 +259,7 @@ const NotFound = () => {
     { label: "Alcohol Rehab Near Me", href: "/alcohol-rehab-near-me" },
     { label: "Detox Centers", href: "/detox-near-me" },
     { label: "Inpatient Treatment", href: "/inpatient-rehab-near-me" },
-    { label: "Outpatient Programs", href: "/outpatient-near-me" },
+    { label: "Outpatient Programs", href: "/outpatient-rehab-near-me" },
     { label: "Dual Diagnosis", href: "/dual-diagnosis-near-me" },
   ];
 
@@ -493,7 +493,7 @@ const NotFound = () => {
                   Go Home
                 </Button>
               </Link>
-              <Link to="/rehab-centers" className="w-full sm:w-auto">
+              <Link to="/locations" className="w-full sm:w-auto">
                 <Button size="lg" className="gap-2 w-full sm:w-auto shadow-md">
                   <Building2 className="h-4 w-4" />
                   Browse the Directory

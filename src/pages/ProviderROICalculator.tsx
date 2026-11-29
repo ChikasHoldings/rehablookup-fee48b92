@@ -622,7 +622,7 @@ const ProviderROICalculator = () => {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button asChild size="lg" className="bg-white text-[#1B365D] hover:bg-white/90 font-semibold px-8">
-              <Link to="/provider-signup">
+              <Link to="/provider/onboarding">
                 List Your Facility Free <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>

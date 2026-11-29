@@ -46,7 +46,7 @@ export const nearMeLinks: LinkItem[] = [
   { title: "Detox Near Me", href: "/detox-near-me", icon: Sparkles },
   { title: "Dual Diagnosis Near Me", href: "/dual-diagnosis-near-me", icon: Brain },
   { title: "Inpatient Rehab Near Me", href: "/inpatient-rehab-near-me", icon: Building2 },
-  { title: "Outpatient Near Me", href: "/outpatient-near-me", icon: Users },
+  { title: "Outpatient Near Me", href: "/outpatient-rehab-near-me", icon: Users },
   { title: "Free Rehab Near Me", href: "/free-rehab-near-me", icon: Heart },
   { title: "Luxury Rehab Near Me", href: "/luxury-rehab-near-me", icon: Sparkles },
 ];

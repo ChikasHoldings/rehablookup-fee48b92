@@ -81,7 +81,7 @@ const CenterNotFound = ({ attemptedSlug, reason = "missing" }: CenterNotFoundPro
     { label: "Alcohol Rehab Near Me", href: "/alcohol-rehab-near-me" },
     { label: "Detox Centers", href: "/detox-near-me" },
     { label: "Inpatient Treatment", href: "/inpatient-rehab-near-me" },
-    { label: "Outpatient Programs", href: "/outpatient-near-me" },
+    { label: "Outpatient Programs", href: "/outpatient-rehab-near-me" },
     { label: "Dual Diagnosis", href: "/dual-diagnosis-near-me" },
   ];
 
@@ -147,7 +147,7 @@ const CenterNotFound = ({ attemptedSlug, reason = "missing" }: CenterNotFoundPro
 
             {/* Primary actions */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Button size="lg" className="gap-2 w-full sm:w-auto shadow-md">
                   <Compass className="h-4 w-4" />
                   Browse All Centers

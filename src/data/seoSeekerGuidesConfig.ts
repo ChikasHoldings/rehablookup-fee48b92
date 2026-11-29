@@ -41,7 +41,7 @@ export const seekerGuidePages: SeekerGuideConfig[] = [
       "Be prepared for immediate transport to treatment",
     ],
     resources: [
-      { label: "Find Treatment Centers", href: "/rehab-centers" },
+      { label: "Find Treatment Centers", href: "/locations" },
       { label: "Insurance Coverage Guide", href: "/does-insurance-cover-rehab" },
       { label: "Search Treatment Centers", href: "/search-results" },
       { label: "Inpatient vs Outpatient", href: "/inpatient-vs-outpatient-rehab" },
@@ -78,7 +78,7 @@ export const seekerGuidePages: SeekerGuideConfig[] = [
     ],
     resources: [
       { label: "How to Stage an Intervention", href: "/how-to-stage-an-intervention" },
-      { label: "Find Treatment Centers", href: "/rehab-centers" },
+      { label: "Find Treatment Centers", href: "/locations" },
       { label: "Insurance Coverage Guide", href: "/does-insurance-cover-rehab" },
       { label: "Search Treatment Centers", href: "/search-results" },
     ],
@@ -149,7 +149,7 @@ export const seekerGuidePages: SeekerGuideConfig[] = [
       "Continue your own therapy and support group participation",
     ],
     resources: [
-      { label: "Find Treatment Centers", href: "/rehab-centers" },
+      { label: "Find Treatment Centers", href: "/locations" },
       { label: "Inpatient Rehab Guide", href: "/inpatient-rehab" },
       { label: "How Much Does Rehab Cost?", href: "/rehab-cost" },
       { label: "Search Treatment Centers", href: "/search-results" },
@@ -185,7 +185,7 @@ export const seekerGuidePages: SeekerGuideConfig[] = [
       "Compare several programs before committing",
     ],
     resources: [
-      { label: "Search Treatment Centers", href: "/rehab-centers" },
+      { label: "Search Treatment Centers", href: "/locations" },
       { label: "Insurance Coverage Guide", href: "/does-insurance-cover-rehab" },
       { label: "How Much Does Rehab Cost?", href: "/rehab-cost" },
       { label: "Search Treatment Centers", href: "/search-results" },
@@ -260,8 +260,8 @@ export const seekerGuidePages: SeekerGuideConfig[] = [
     resources: [
       { label: "Sober Living Homes", href: "/sober-living-homes" },
       { label: "Aftercare Guide", href: "/aftercare-and-relapse-prevention" },
-      { label: "Outpatient Programs", href: "/outpatient-rehab" },
-      { label: "Find Treatment Centers", href: "/rehab-centers" },
+      { label: "Outpatient Programs", href: "/treatment-types/outpatient-programs" },
+      { label: "Find Treatment Centers", href: "/locations" },
     ],
     faqs: [
       { question: "How long does aftercare last?", answer: "Aftercare is ongoing — recovery is a lifelong process. However, the most intensive aftercare phase typically lasts 6-12 months post-treatment, with gradually decreasing frequency. Many people continue some form of aftercare (meetings, therapy) indefinitely as part of their recovery lifestyle." },
@@ -295,7 +295,7 @@ export const seekerGuidePages: SeekerGuideConfig[] = [
     ],
     resources: [
       { label: "Inpatient Rehab Programs", href: "/inpatient-rehab" },
-      { label: "Outpatient Rehab Programs", href: "/outpatient-rehab" },
+      { label: "Outpatient Rehab Programs", href: "/treatment-types/outpatient-programs" },
       { label: "Inpatient vs Outpatient", href: "/inpatient-vs-outpatient-rehab" },
       { label: "Insurance Coverage Guide", href: "/does-insurance-cover-rehab" },
     ],
@@ -332,7 +332,7 @@ export const seekerGuidePages: SeekerGuideConfig[] = [
     resources: [
       { label: "Aftercare Guide", href: "/aftercare-and-relapse-prevention" },
       { label: "Sober Living Homes", href: "/sober-living-homes" },
-      { label: "Find Treatment Centers", href: "/rehab-centers" },
+      { label: "Find Treatment Centers", href: "/locations" },
       { label: "What Happens After Rehab", href: "/what-happens-after-rehab" },
     ],
     faqs: [
@@ -366,7 +366,7 @@ export const seekerGuidePages: SeekerGuideConfig[] = [
       "Document all communications regarding your leave request",
     ],
     resources: [
-      { label: "Find Treatment Centers", href: "/rehab-centers" },
+      { label: "Find Treatment Centers", href: "/locations" },
       { label: "Insurance Coverage Guide", href: "/does-insurance-cover-rehab" },
       { label: "How to Find Rehab", href: "/how-to-find-rehab-for-family-member" },
       { label: "Search Treatment Centers", href: "/search-results" },
@@ -404,7 +404,7 @@ export const seekerGuidePages: SeekerGuideConfig[] = [
     resources: [
       { label: "Senior Treatment Programs", href: "/senior-addiction-treatment" },
       { label: "Medicare Rehab Coverage", href: "/insurance/medicare-rehab" },
-      { label: "Find Treatment Centers", href: "/rehab-centers" },
+      { label: "Find Treatment Centers", href: "/locations" },
       { label: "Search Treatment Centers", href: "/search-results" },
     ],
     faqs: [

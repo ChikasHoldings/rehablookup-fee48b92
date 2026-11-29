@@ -174,7 +174,7 @@ export default function LuxuryRehab() {
             </div>
             <div className="text-center mt-8">
               <Button asChild variant="outline" size="lg">
-                <Link to="/rehab-centers">View All Centers <ArrowRight className="h-4 w-4 ml-1" /></Link>
+                <Link to="/locations">View All Centers <ArrowRight className="h-4 w-4 ml-1" /></Link>
               </Button>
             </div>
           </div>

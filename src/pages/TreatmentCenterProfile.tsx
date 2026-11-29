@@ -76,7 +76,7 @@ const TreatmentCenterProfile = ({ paramOverride }: TreatmentCenterProfileProps =
   }
 
   if (notFound) {
-    return <Navigate to="/rehab-centers" replace />;
+    return <Navigate to="/locations" replace />;
   }
 
   return (

@@ -117,7 +117,7 @@ export function HomepageTopFacilitiesGrid() {
             </p>
           </div>
           <Link
-            to="/rehab-centers"
+            to="/locations"
             className="self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/5 hover:border-primary/30 transition-all"
           >
             View all centers
@@ -140,7 +140,7 @@ export function HomepageTopFacilitiesGrid() {
         </div>
 
         <div className="mt-4 sm:hidden">
-          <Link to="/rehab-centers">
+          <Link to="/locations">
             <Button variant="outline" size="sm" className="w-full gap-2 font-medium">
               View all centers
               <ArrowRight className="h-4 w-4" />

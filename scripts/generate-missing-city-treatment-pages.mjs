@@ -462,7 +462,7 @@ function renderPage({ prefix, city, facilities = [] }) {
       `Verified ${city.city}, ${city.stateAbbr} ${label.toLowerCase()} options — compare programs, insurance accepted, and levels of care.`,
     )}
 
-    <p class="small"><a href="/rehab-centers">Browse All Treatment Centers</a> &middot; <a href="/resources">Recovery Resources</a> &middot; <a href="/">Home</a></p>
+    <p class="small"><a href="/locations">Browse All Treatment Centers</a> &middot; <a href="/resources">Recovery Resources</a> &middot; <a href="/">Home</a></p>
   </main>
   ${SHARED_FOOTER_HTML}
 </body>

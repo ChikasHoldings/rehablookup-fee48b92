@@ -87,7 +87,7 @@ export default function SubstanceTreatmentPage() {
       facilities={facilities}
       isLoading={isLoading}
       facilityCount={facilities.length}
-      showMoreLink="/rehab-centers"
+      showMoreLink="/locations"
       faqs={substance.faqs}
       faqTreatmentType={substance.title}
       relatedCityLinks={relatedCityLinks}

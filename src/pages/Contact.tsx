@@ -297,7 +297,7 @@ const Contact = () => {
                       <p className="text-muted-foreground mb-8 max-w-sm mx-auto">
                         Thank you for contacting us. We'll respond within 1-2 business days.
                       </p>
-                      <Link to="/rehab-centers">
+                      <Link to="/locations">
                         <Button variant="outline" className="gap-2 h-12 px-6">
                           Find Treatment Centers
                           <ArrowRight className="h-4 w-4" />
@@ -446,7 +446,7 @@ const Contact = () => {
                           Search Centers
                         </Button>
                       </Link>
-                      <Link to="/rehab-centers">
+                      <Link to="/locations">
                         <Button variant="outline" size="sm" className="gap-2 h-10">
                           Search Centers
                           <ArrowRight className="h-4 w-4" />

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { statesData } from "@/data/locationSeoData";
 import { ArrowRight } from "lucide-react";
 import { treatmentStateHref } from "@/lib/seo/consolidatedTreatments";
@@ -18,7 +19,8 @@ export function CityLinkGrid({
 }: CityLinkGridProps) {
   const state = statesData.find((s) => s.slug === stateSlug);
   
-  if (!state || !state.cities.length) return null;
+  const hubCities = state ? state.cities.filter((c) => !isRetiredPath(`/rehab-centers/${stateSlug}/${c.slug}`)) : [];
+  if (!state || !hubCities.length) return null;
 
   // Treatment × city pages were consolidated into the city hubs (2026-11-28),
   // so every variant links the hub; treatmentType only changes the labels.
@@ -45,7 +47,7 @@ export function CityLinkGrid({
         {title || `${getTreatmentLabel()} in ${state.name} Cities`}
       </h3>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-        {state.cities.map((city) => (
+        {hubCities.map((city) => (
           <Link
             key={city.slug}
             to={getHref(city.slug)}

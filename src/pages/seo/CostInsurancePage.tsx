@@ -99,7 +99,7 @@ export default function CostInsurancePage() {
       facilities={facilities}
       isLoading={isLoading}
       facilityCount={facilities.length}
-      showMoreLink="/rehab-centers"
+      showMoreLink="/locations"
       faqs={config.faqs}
       faqTreatmentType={config.title}
       showTreatmentLinks

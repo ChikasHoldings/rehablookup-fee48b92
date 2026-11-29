@@ -106,7 +106,7 @@ export default function ComparisonPage() {
               </Link>
             </Button>
             <Button asChild size="default" variant="outline" className="gap-2 border-white/25 bg-white/5 text-white hover:bg-white/15 backdrop-blur-sm">
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Search className="h-4 w-4" />
                 Browse Centers
               </Link>

@@ -49,6 +49,11 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { fileURLToPath } from "node:url";
 import { selectSnapshotRoutes, sitemapPaths } from "./_crawler-snapshot-routes.mjs";
 import { dedupeJsonLd } from "./lib/dedupe-jsonld.mjs";
+import { unlinkRetired } from "./lib/unlink-retired.mjs";
+import { createRetiredMatcher } from "../src/lib/seo/retired.mjs";
+import { topCities } from "../src/data/seoPageConfig.ts";
+
+const isRetired = createRetiredMatcher({ comboCities: new Map(topCities.map((c) => [c.slug, { stateSlug: c.stateSlug }])) });
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
@@ -318,6 +323,9 @@ async function capture(page, quiet, port, route, mode) {
     // One FAQPage / BreadcrumbList / page node per page (the SEO component and
     // page components each emit their own; duplicates are Search Console errors).
     html = dedupeJsonLd(html);
+    // No links to deleted pages (410): a component that lists hubs or guides
+    // without consulting src/lib/seo/retired.mjs must not leak them to crawlers.
+    html = unlinkRetired(html, isRetired).html;
     html = html.replace(
       /<head([^>]*)>/i,
       `<head$1>\n<!-- Crawler snapshot of the live page (scripts/render-crawler-snapshots.mjs) -->`,

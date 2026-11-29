@@ -4,6 +4,57 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-29 · Fixes from the second production audit: legacy redirects, draft guides, bad links, 549 thin hubs deleted
+
+Owner decision 2026-11-29: "go ahead with the fixes and delete thin pages". Findings from `SEO_TECHNICAL_AUDIT_2026-11-29_post-117.md`.
+
+### Changed
+* **Legacy treatment × state URLs (finding 1).**
+  * `/{alcohol-rehabilitation, drug-rehabilitation, detox-programs, dual-diagnosis-treatment, inpatient-rehabilitation, outpatient-rehabilitation}-{state}` (300 URLs) now 301 in `middleware.ts` to `/treatment-types/{type}/{state}`, for every client. This is a true move.
+  * Until now only the 14 with a prerendered copy did; the rest served the empty app shell to crawlers.
+  * The prefix table moved to `src/lib/seo/legacyTreatmentState.mjs`, shared by `SmartCatchAll`, the middleware, `generate-spa-routes` and `check-sitemap-coverage`.
+  * The state hubs' "Treatment Types" links (`SmartInternalLinks`) point at the canonical URLs.
+* **Provider resource guides (finding 2).**
+  * The 23 `/providers/resources/{slug}` guides are unpublished until their rewrites (`provider-guide-drafts/`) are approved, and answer 404: crawlers get it from the middleware via `spa-routes.ts`, visitors from the in-app not-found page.
+  * The hub shows them as unlinked "Being updated" cards without descriptions. Related-guide links skip unpublished guides.
+  * To publish a guide, add its slug to `src/data/publishedProviderResources.mjs`.
+* **Links to redirects and 404s (finding 9).**
+  * `/rehab-centers` → `/locations`: 84 source files, plus the prerendered nav in `sync-prerendered-shell.mjs`.
+  * Simple retargets: `/outpatient-near-me` → `/outpatient-rehab-near-me`; `/provider-signup` → `/provider/onboarding`; `/outpatient-rehab` → `/treatment-types/outpatient-programs`; `/treatment-types/drug-addiction` and `/treatment-types/dual-diagnosis` → their `-treatment` hubs.
+  * US-rehab category grid: "Holistic Programs" (no page) → `/treatment-types/holistic-therapy`; "Medical Detox" → `/treatment-types/detox-programs`.
+  * The six "Apply for Treatment" / "Get Admitted Now" buttons on international pages linked the retired application flow. They now read "Search Treatment Centers" → `/search-results`.
+  * Article `treatment-center-staff-training` linked the missing `/resources/trauma-informed-care-guide`; it now links `/resources/trauma-informed-care`.
+    * Migration `20261129000400_staff_training_trauma_link.sql`.
+    * Backup in `seo_recovery_backup.blog_articles_staff_training_link_20261129`.
+    * `updated_at` kept.
+* **Thin location hubs deleted (finding 3).**
+  * 549 city (510) and county (39) hubs with no listing and outside the sitemap now answer 410 (`src/data/deletedLocationHubs.mjs`, `retired.mjs`). They had about 165–180 words and no listings. In the 2026-11-22 Search Console export they had 0 clicks and 223 impressions.
+  * `/rehab-centers/new-york/new-york` is excluded: it is a `vercel.json` 301 to New York City.
+  * Their HTML files are removed: 549 committed files, plus by `remove:retired-pages` at build.
+* **Removing links to deleted pages.**
+  * `remove:retired-pages` now also removes links to deleted pages from every generated page (`scripts/lib/unlink-retired.mjs`): a list item that only links a deleted page is dropped, other links are unwrapped. That removed 798 links in 185 committed pages.
+  * Crawler snapshots get the same pass before they are written.
+  * Visitor lists filter deleted hubs: state, county and city hubs, `/locations`, `CityLinkGrid`. City counts on state pages count kept hubs.
+  * The facility-profile hub resolver (`cityHubs.mjs`) never returns a deleted hub.
+* Committed build files filtered, not regenerated from a partial local build: `prerender-manifest.ts` and `public/prerender-manifest.json` (549 hubs removed). Neither sitemap listed any of them.
+
+### Not changed (still open)
+* `/authors/*`, `/how-we-make-money`, `/compare` and `/search-results` still serve the shell to crawlers (finding 10).
+* County and insurer fallback near-duplicates (finding 4), lastmod (5), visitor performance (6), image dimensions (7), host redirect chains (8), duplicate JSON-LD types (11), robots.txt (12).
+* County fallback "verified facilities" wording (13).
+* A deleted hub does not come back by itself when a listing appears there: remove it from `deletedLocationHubs.mjs` (review with each listings import).
+
+### Tested
+* vitest 1,313/1,313, including `auditFixes20261129.test.ts`:
+  * every legacy prefix × state maps to a state page;
+  * unpublished guides are not routable;
+  * all 549 hubs are 410, have no HTML and are not in the sitemap;
+  * `unlinkRetired` behaviour.
+* Updated: middleware tests (legacy URLs 301; unpublished guides 404), hub resolver test, prerender count floor.
+* `check:retired-pages --links` on `public/`, `check:trust-claims`, `check:redirect-targets`, `check:no-fake-inventory`, `check:public-navigation`, `check:sitemap-coverage` and `check:internal-links` all pass.
+
+---
+
 ## 2026-11-29 · Duplicate pages: insurer × state pages deleted where the insurer sells no plan (225, 410); exact duplicates 301 (PRs #116, #117)
 
 Owner decisions 2026-11-29: "fix the duplicate pages"; for insurer × state near-duplicates, "Delete where not offered".

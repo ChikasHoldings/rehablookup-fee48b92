@@ -73,8 +73,8 @@ export const InternationalPageHero = ({
               size="lg"
               className="bg-accent hover:bg-accent/90 text-accent-foreground text-base px-7 py-6 shadow-lg shadow-accent/25"
             >
-              <Link to="/international/apply" className="flex items-center gap-2">
-                Apply for Treatment
+              <Link to="/search-results" className="flex items-center gap-2">
+                Search Treatment Centers
                 <ArrowRight className="h-5 w-5" />
               </Link>
             </Button>

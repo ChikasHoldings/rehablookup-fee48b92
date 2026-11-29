@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { useParams, Link } from "react-router-dom";
 import NotFound from "@/pages/NotFound";
 import { buildCountyOverview } from "@/lib/locationDescriptions";
@@ -45,7 +46,7 @@ export default function CountyPage() {
   const stateData = resolved?.state ?? (stateSlug ? getStateBySlug(stateSlug) : undefined);
   const stateCounty = stateSlug ? getStateCountyData(stateSlug) : undefined;
   const countyData = resolved?.county;
-  const otherCounties = stateSlug ? getCountiesForState(stateSlug).filter(c => c.slug !== countySlug) : [];
+  const otherCounties = stateSlug ? getCountiesForState(stateSlug).filter(c => c.slug !== countySlug && !isRetiredPath(`/rehab-centers/${stateSlug}/county/${c.slug}`)) : [];
 
   const { data: approvedFacilities = [], isLoading } = useStaticFacilities();
 
@@ -155,7 +156,7 @@ export default function CountyPage() {
     },
   ];
 
-  const cityLinks = stateData.cities.slice(0, 8).map(city => ({
+  const cityLinks = stateData.cities.filter((c) => !isRetiredPath(`/rehab-centers/${stateSlug}/${c.slug}`)).slice(0, 8).map(city => ({
     title: `${city.name}, ${stateData.abbreviation}`,
     href: `/rehab-centers/${stateSlug}/${city.slug}`,
   }));
@@ -364,7 +365,7 @@ export default function CountyPage() {
           <div className="flex flex-wrap gap-2">
             {countyData.majorCities.map(city => {
               const citySlug = city.toLowerCase().replace(/\s+/g, "-");
-              const cityExists = stateData.cities.some(c => c.slug === citySlug);
+              const cityExists = stateData.cities.some(c => c.slug === citySlug) && !isRetiredPath(`/rehab-centers/${stateSlug}/${citySlug}`);
               return cityExists ? (
                 <Link
                   key={city}

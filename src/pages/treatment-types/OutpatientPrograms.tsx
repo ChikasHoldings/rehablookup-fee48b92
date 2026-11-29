@@ -228,7 +228,7 @@ const OutpatientPrograms = () => {
                   Listed facilities offering outpatient programs
                 </p>
               </div>
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Button variant="outline" size="sm" className="gap-2">
                   View All
                   <ArrowRight className="h-4 w-4" />
@@ -463,7 +463,7 @@ const OutpatientPrograms = () => {
               Our specialists can help you find the right outpatient program while balancing your responsibilities.
             </p>
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Button size="lg" className="gap-2">
                   <Heart className="h-4 w-4" />
                   Find Treatment

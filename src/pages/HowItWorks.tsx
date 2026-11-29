@@ -369,7 +369,7 @@ const HowItWorks = () => {
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-center gap-3">
-                <Link to="/rehab-centers">
+                <Link to="/locations">
                   <Button size="default" className="gap-2 font-semibold hover:scale-105 transition-all duration-200">
                     Find Treatment
                     <ArrowRight className="h-4 w-4" />

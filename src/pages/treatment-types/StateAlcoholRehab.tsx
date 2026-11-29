@@ -237,7 +237,7 @@ const StateAlcoholRehab = () => {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button asChild size="lg" variant="secondary">
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Search className="mr-2 h-4 w-4" />
                 Find Treatment
               </Link>

@@ -342,7 +342,7 @@ export default function Comparison() {
             </div>
             <div className="flex items-center gap-2">
               <Button asChild size="sm" variant="outline" className="border-white/25 bg-white/5 text-white hover:bg-white/15 backdrop-blur-sm">
-                <Link to="/rehab-centers" className="gap-1.5">
+                <Link to="/locations" className="gap-1.5">
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Browse facilities
                 </Link>
@@ -579,7 +579,7 @@ export default function Comparison() {
                 You can add {MAX_COMPARE - effectiveIds.length} more to compare.
               </div>
               <Button asChild size="sm" variant="outline">
-                <Link to="/rehab-centers">Browse facilities</Link>
+                <Link to="/locations">Browse facilities</Link>
               </Button>
             </CardContent>
           </Card>
@@ -603,7 +603,7 @@ function EmptyState() {
         </p>
         <div className="flex items-center justify-center gap-2 flex-wrap">
           <Button asChild>
-            <Link to="/rehab-centers" className="gap-2">
+            <Link to="/locations" className="gap-2">
               <Building2 className="h-4 w-4" />
               Browse all centers
             </Link>

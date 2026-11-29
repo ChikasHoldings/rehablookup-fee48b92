@@ -35,7 +35,7 @@ describe("deleted page families", () => {
   });
 
   it("keeps every page the build prerenders", () => {
-    expect(PRERENDERED.length).toBeGreaterThan(3000);
+    expect(PRERENDERED.length).toBeGreaterThan(2500);
     expect(PRERENDERED.filter((p) => isRetired(p))).toEqual([]);
   });
 

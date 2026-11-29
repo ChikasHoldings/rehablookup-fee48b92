@@ -331,7 +331,7 @@ export default function MedicareRehab() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Button asChild size="lg">
-                <Link to="/rehab-centers">
+                <Link to="/locations">
                   Search Treatment Centers
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>

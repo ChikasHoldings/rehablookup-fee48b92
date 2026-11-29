@@ -158,7 +158,7 @@ export default function PHPNearMe() {
               ))}
             </div>
             <div className="mt-6 text-center">
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Button variant="outline" className="gap-2">
                   View All 50 States
                   <ArrowRight className="h-4 w-4" />
