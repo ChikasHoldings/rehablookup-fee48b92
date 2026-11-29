@@ -4,6 +4,48 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-29 · Launch: search engine submission and AI crawler access
+
+**AI crawler access, verified on production:**
+* **robots.txt** allows every major search and AI crawler and lists the sitemap index:
+  * OpenAI: GPTBot, OAI-SearchBot, ChatGPT-User;
+  * Anthropic: ClaudeBot, Claude-SearchBot, Claude-User;
+  * Perplexity: PerplexityBot, Perplexity-User;
+  * Applebot and Applebot-Extended, Google-Extended, Meta-ExternalAgent, Amazonbot, DuckAssistBot, MistralAI-User, YouBot and others.
+* **Fetching as each crawler:** 16 user agents fetched the home page, a city hub, a facility, an article and a MAT state page. All got 200 and the full prerendered page (1,200 to 4,000 words, with an `<h1>`).
+* **Real traffic, Vercel logs for the 24 hours to 03:30 UTC:**
+  * Amazonbot 3,586 pages, GPTBot 1,851, PerplexityBot 1,425, Bingbot 1,266, OAI-SearchBot 286, Googlebot 233.
+  * No 403 or 429 responses for any crawler.
+  * The 404s and 410s crawlers got were deleted template URLs.
+* **`/llms-full.txt` (PR #109):**
+  * It used to return the SPA shell as HTML. It is now generated at build time: 550 links (states, treatment pages by state including MAT, insurance, 108 articles), all checked against the sitemap.
+  * Live as `text/plain`, and all 544 distinct URLs return 200.
+  * `llms.txt` now links the MAT pages, `llms-full.txt` and the sitemap index.
+
+**IndexNow submissions** (key file `/b5d6ae91829b4bfc8d8035d42e67c804.txt`):
+* All 7,158 live sitemap URLs:
+  * to `api.indexnow.org` (200), which shares with Bing, Yandex, Naver, Seznam and Yep;
+  * directly to Bing (200) and Yandex (202).
+* The 29,144 deleted URLs (410), so engines drop them sooner:
+  * taken from `SEO_URL_INVENTORY.csv` through the deleted-page matcher;
+  * before sending, a sample of 300 all returned 410 and a sample of 200 live URLs all returned 200;
+  * sent to `api.indexnow.org`, Bing and Yandex in 3 batches each, all 200.
+* Do not resubmit unchanged lists. Engines throttle repeats, and new articles already ping IndexNow on publish.
+
+**Sitemaps.** `sitemap-index.xml` lists:
+
+| Sitemap | URLs |
+|---|---|
+| `sitemap.xml` | 3,349 |
+| `sitemap-facilities.xml` | 3,796 |
+| `sitemap-extras.xml` | 13 |
+| **Total** | **7,158** |
+
+* The owner resubmitted the index in Bing Webmaster Tools. Bing first showed 3, the count of child sitemaps, before processing them. The old 34K count included the deleted template pages.
+* Google Search Console resubmission is the owner's step (no API access here). Submit `sitemap-index.xml`.
+
+---
+
 ## 2026-11-29 · Article addresses with no article are a 404 for crawlers
 
 **Problem.** For a crawler, an article address that was not prerendered still got the SPA shell: HTTP 200, the homepage `<title>` and `index, follow`.
