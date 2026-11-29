@@ -102,7 +102,7 @@ let htmlFiles = 0;
 let facilityNodes = 0;
 const publicDir = path.join(ROOT, "public");
 const publicTargets = [...walk(publicDir)].filter((f) => f.endsWith(".html"));
-for (const extra of [path.join(publicDir, "llms.txt"), path.join(ROOT, "index.html")]) {
+for (const extra of [path.join(publicDir, "llms.txt"), path.join(publicDir, "llms-full.txt"), path.join(ROOT, "index.html")]) {
   if (existsSync(extra)) publicTargets.push(extra);
 }
 // Crawler snapshots of the live SPA (scripts/render-crawler-snapshots.mjs) only

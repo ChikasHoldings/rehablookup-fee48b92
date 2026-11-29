@@ -1,0 +1,690 @@
+# RehabLookup
+
+> RehabLookup is a free directory of addiction treatment facility listings across
+> the United States (all 50 states and Washington, D.C.). Most listings come from
+> SAMHSA's FindTreatment.gov directory and reflect information facilities report
+> to SAMHSA; RehabLookup has not independently verified them. Facilities can claim
+> and update their listings. RehabLookup is not a treatment provider, does not
+> place people in treatment, and does not verify insurance. In an emergency call
+> 911; for a mental health or substance use crisis call or text 988; for free,
+> confidential treatment referral information call SAMHSA's National Helpline at
+> 1-800-662-4357.
+
+## Find treatment
+- [Directory home](https://rehablookup.com/): Search facility listings by location, level of care, and payment type
+- [Browse by state](https://rehablookup.com/locations): State and city directory pages
+- [Example state directory](https://rehablookup.com/rehab-centers/california): Listings in one state
+
+## Levels of care
+- [Treatment types](https://rehablookup.com/treatment-types)
+- [Medical detox](https://rehablookup.com/treatment-types/detox-programs)
+- [Inpatient / residential](https://rehablookup.com/treatment-types/residential-inpatient)
+- [Outpatient (IOP / PHP)](https://rehablookup.com/treatment-types/outpatient-programs)
+- [Dual diagnosis](https://rehablookup.com/treatment-types/dual-diagnosis-treatment)
+- [Alcohol rehabilitation](https://rehablookup.com/treatment-types/alcohol-rehabilitation)
+- [Medication-assisted treatment (MAT)](https://rehablookup.com/mat-programs): MAT programs by state, with counts of listed programs
+
+## Paying for treatment
+- [Insurance guides](https://rehablookup.com/insurance)
+- [Medicaid](https://rehablookup.com/insurance/medicaid-rehab)
+- [Medicare](https://rehablookup.com/insurance/medicare-rehab)
+- [TRICARE](https://rehablookup.com/insurance/tricare-rehab)
+- [Free and low-cost options](https://rehablookup.com/free-rehab-options)
+
+## Recovery education
+- [Resources](https://rehablookup.com/resources)
+- [Signs of addiction in young people](https://rehablookup.com/resources/youth-addiction-warning-signs)
+- [FAQ](https://rehablookup.com/faq)
+
+## For treatment providers
+- [List or claim a facility](https://rehablookup.com/for-providers)
+- [Provider FAQ](https://rehablookup.com/provider-faq)
+
+## About
+- [About RehabLookup](https://rehablookup.com/about)
+- [Editorial policy](https://rehablookup.com/editorial-policy)
+- [Privacy policy](https://rehablookup.com/privacy-policy)
+- [Contact](mailto:help@rehablookup.com)
+
+## More
+- [Full page index](https://rehablookup.com/llms-full.txt): every state, treatment-by-state page and guide
+- [Sitemap](https://rehablookup.com/sitemap-index.xml)
+
+# Full page index
+
+Every link below is a live page listed in the sitemap.
+
+## State directories
+
+- [Treatment programs in Alabama](https://rehablookup.com/rehab-centers/alabama)
+- [Treatment programs in Alaska](https://rehablookup.com/rehab-centers/alaska)
+- [Treatment programs in Arizona](https://rehablookup.com/rehab-centers/arizona)
+- [Treatment programs in Arkansas](https://rehablookup.com/rehab-centers/arkansas)
+- [Treatment programs in California](https://rehablookup.com/rehab-centers/california)
+- [Treatment programs in Colorado](https://rehablookup.com/rehab-centers/colorado)
+- [Treatment programs in Connecticut](https://rehablookup.com/rehab-centers/connecticut)
+- [Treatment programs in Delaware](https://rehablookup.com/rehab-centers/delaware)
+- [Treatment programs in Florida](https://rehablookup.com/rehab-centers/florida)
+- [Treatment programs in Georgia](https://rehablookup.com/rehab-centers/georgia)
+- [Treatment programs in Hawaii](https://rehablookup.com/rehab-centers/hawaii)
+- [Treatment programs in Idaho](https://rehablookup.com/rehab-centers/idaho)
+- [Treatment programs in Illinois](https://rehablookup.com/rehab-centers/illinois)
+- [Treatment programs in Indiana](https://rehablookup.com/rehab-centers/indiana)
+- [Treatment programs in Iowa](https://rehablookup.com/rehab-centers/iowa)
+- [Treatment programs in Kansas](https://rehablookup.com/rehab-centers/kansas)
+- [Treatment programs in Kentucky](https://rehablookup.com/rehab-centers/kentucky)
+- [Treatment programs in Louisiana](https://rehablookup.com/rehab-centers/louisiana)
+- [Treatment programs in Maine](https://rehablookup.com/rehab-centers/maine)
+- [Treatment programs in Maryland](https://rehablookup.com/rehab-centers/maryland)
+- [Treatment programs in Massachusetts](https://rehablookup.com/rehab-centers/massachusetts)
+- [Treatment programs in Michigan](https://rehablookup.com/rehab-centers/michigan)
+- [Treatment programs in Minnesota](https://rehablookup.com/rehab-centers/minnesota)
+- [Treatment programs in Mississippi](https://rehablookup.com/rehab-centers/mississippi)
+- [Treatment programs in Missouri](https://rehablookup.com/rehab-centers/missouri)
+- [Treatment programs in Montana](https://rehablookup.com/rehab-centers/montana)
+- [Treatment programs in Nebraska](https://rehablookup.com/rehab-centers/nebraska)
+- [Treatment programs in Nevada](https://rehablookup.com/rehab-centers/nevada)
+- [Treatment programs in New Hampshire](https://rehablookup.com/rehab-centers/new-hampshire)
+- [Treatment programs in New Mexico](https://rehablookup.com/rehab-centers/new-mexico)
+- [Treatment programs in New York](https://rehablookup.com/rehab-centers/new-york)
+- [Treatment programs in North Carolina](https://rehablookup.com/rehab-centers/north-carolina)
+- [Treatment programs in North Dakota](https://rehablookup.com/rehab-centers/north-dakota)
+- [Treatment programs in Ohio](https://rehablookup.com/rehab-centers/ohio)
+- [Treatment programs in Oklahoma](https://rehablookup.com/rehab-centers/oklahoma)
+- [Treatment programs in Oregon](https://rehablookup.com/rehab-centers/oregon)
+- [Treatment programs in Pennsylvania](https://rehablookup.com/rehab-centers/pennsylvania)
+- [Treatment programs in Rhode Island](https://rehablookup.com/rehab-centers/rhode-island)
+- [Treatment programs in South Carolina](https://rehablookup.com/rehab-centers/south-carolina)
+- [Treatment programs in South Dakota](https://rehablookup.com/rehab-centers/south-dakota)
+- [Treatment programs in Tennessee](https://rehablookup.com/rehab-centers/tennessee)
+- [Treatment programs in Texas](https://rehablookup.com/rehab-centers/texas)
+- [Treatment programs in Utah](https://rehablookup.com/rehab-centers/utah)
+- [Treatment programs in Vermont](https://rehablookup.com/rehab-centers/vermont)
+- [Treatment programs in Virginia](https://rehablookup.com/rehab-centers/virginia)
+- [Treatment programs in Washington](https://rehablookup.com/rehab-centers/washington)
+- [Treatment programs in West Virginia](https://rehablookup.com/rehab-centers/west-virginia)
+- [Treatment programs in Wisconsin](https://rehablookup.com/rehab-centers/wisconsin)
+- [Treatment programs in Wyoming](https://rehablookup.com/rehab-centers/wyoming)
+- [Treatment programs in New Jersey](https://rehablookup.com/rehab-centers/new-jersey)
+
+## Treatment types by state
+
+### Alabama
+- [Detox in Alabama](https://rehablookup.com/treatment-types/detox-programs/alabama)
+- [Inpatient / residential in Alabama](https://rehablookup.com/treatment-types/residential-inpatient/alabama)
+- [Outpatient in Alabama](https://rehablookup.com/treatment-types/outpatient-programs/alabama)
+- [Dual diagnosis in Alabama](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/alabama)
+- [Medication-assisted treatment (MAT) in Alabama](https://rehablookup.com/treatment-types/medication-assisted-treatment/alabama)
+- [Alcohol rehabilitation in Alabama](https://rehablookup.com/treatment-types/alcohol-rehabilitation/alabama)
+- [Drug addiction treatment in Alabama](https://rehablookup.com/treatment-types/drug-addiction/alabama)
+
+### Alaska
+- [Detox in Alaska](https://rehablookup.com/treatment-types/detox-programs/alaska)
+- [Inpatient / residential in Alaska](https://rehablookup.com/treatment-types/residential-inpatient/alaska)
+- [Outpatient in Alaska](https://rehablookup.com/treatment-types/outpatient-programs/alaska)
+- [Dual diagnosis in Alaska](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/alaska)
+- [Medication-assisted treatment (MAT) in Alaska](https://rehablookup.com/treatment-types/medication-assisted-treatment/alaska)
+- [Alcohol rehabilitation in Alaska](https://rehablookup.com/treatment-types/alcohol-rehabilitation/alaska)
+- [Drug addiction treatment in Alaska](https://rehablookup.com/treatment-types/drug-addiction/alaska)
+
+### Arizona
+- [Detox in Arizona](https://rehablookup.com/treatment-types/detox-programs/arizona)
+- [Inpatient / residential in Arizona](https://rehablookup.com/treatment-types/residential-inpatient/arizona)
+- [Outpatient in Arizona](https://rehablookup.com/treatment-types/outpatient-programs/arizona)
+- [Dual diagnosis in Arizona](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/arizona)
+- [Medication-assisted treatment (MAT) in Arizona](https://rehablookup.com/treatment-types/medication-assisted-treatment/arizona)
+- [Alcohol rehabilitation in Arizona](https://rehablookup.com/treatment-types/alcohol-rehabilitation/arizona)
+- [Drug addiction treatment in Arizona](https://rehablookup.com/treatment-types/drug-addiction/arizona)
+
+### Arkansas
+- [Detox in Arkansas](https://rehablookup.com/treatment-types/detox-programs/arkansas)
+- [Inpatient / residential in Arkansas](https://rehablookup.com/treatment-types/residential-inpatient/arkansas)
+- [Outpatient in Arkansas](https://rehablookup.com/treatment-types/outpatient-programs/arkansas)
+- [Dual diagnosis in Arkansas](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/arkansas)
+- [Medication-assisted treatment (MAT) in Arkansas](https://rehablookup.com/treatment-types/medication-assisted-treatment/arkansas)
+- [Alcohol rehabilitation in Arkansas](https://rehablookup.com/treatment-types/alcohol-rehabilitation/arkansas)
+- [Drug addiction treatment in Arkansas](https://rehablookup.com/treatment-types/drug-addiction/arkansas)
+
+### California
+- [Detox in California](https://rehablookup.com/treatment-types/detox-programs/california)
+- [Inpatient / residential in California](https://rehablookup.com/treatment-types/residential-inpatient/california)
+- [Outpatient in California](https://rehablookup.com/treatment-types/outpatient-programs/california)
+- [Dual diagnosis in California](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/california)
+- [Medication-assisted treatment (MAT) in California](https://rehablookup.com/treatment-types/medication-assisted-treatment/california)
+- [Alcohol rehabilitation in California](https://rehablookup.com/treatment-types/alcohol-rehabilitation/california)
+- [Drug addiction treatment in California](https://rehablookup.com/treatment-types/drug-addiction/california)
+
+### Colorado
+- [Detox in Colorado](https://rehablookup.com/treatment-types/detox-programs/colorado)
+- [Inpatient / residential in Colorado](https://rehablookup.com/treatment-types/residential-inpatient/colorado)
+- [Outpatient in Colorado](https://rehablookup.com/treatment-types/outpatient-programs/colorado)
+- [Dual diagnosis in Colorado](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/colorado)
+- [Medication-assisted treatment (MAT) in Colorado](https://rehablookup.com/treatment-types/medication-assisted-treatment/colorado)
+- [Alcohol rehabilitation in Colorado](https://rehablookup.com/treatment-types/alcohol-rehabilitation/colorado)
+- [Drug addiction treatment in Colorado](https://rehablookup.com/treatment-types/drug-addiction/colorado)
+
+### Connecticut
+- [Detox in Connecticut](https://rehablookup.com/treatment-types/detox-programs/connecticut)
+- [Inpatient / residential in Connecticut](https://rehablookup.com/treatment-types/residential-inpatient/connecticut)
+- [Outpatient in Connecticut](https://rehablookup.com/treatment-types/outpatient-programs/connecticut)
+- [Dual diagnosis in Connecticut](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/connecticut)
+- [Medication-assisted treatment (MAT) in Connecticut](https://rehablookup.com/treatment-types/medication-assisted-treatment/connecticut)
+- [Alcohol rehabilitation in Connecticut](https://rehablookup.com/treatment-types/alcohol-rehabilitation/connecticut)
+- [Drug addiction treatment in Connecticut](https://rehablookup.com/treatment-types/drug-addiction/connecticut)
+
+### Delaware
+- [Detox in Delaware](https://rehablookup.com/treatment-types/detox-programs/delaware)
+- [Inpatient / residential in Delaware](https://rehablookup.com/treatment-types/residential-inpatient/delaware)
+- [Outpatient in Delaware](https://rehablookup.com/treatment-types/outpatient-programs/delaware)
+- [Dual diagnosis in Delaware](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/delaware)
+- [Medication-assisted treatment (MAT) in Delaware](https://rehablookup.com/treatment-types/medication-assisted-treatment/delaware)
+- [Alcohol rehabilitation in Delaware](https://rehablookup.com/treatment-types/alcohol-rehabilitation/delaware)
+- [Drug addiction treatment in Delaware](https://rehablookup.com/treatment-types/drug-addiction/delaware)
+
+### Florida
+- [Detox in Florida](https://rehablookup.com/treatment-types/detox-programs/florida)
+- [Inpatient / residential in Florida](https://rehablookup.com/treatment-types/residential-inpatient/florida)
+- [Outpatient in Florida](https://rehablookup.com/treatment-types/outpatient-programs/florida)
+- [Dual diagnosis in Florida](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/florida)
+- [Medication-assisted treatment (MAT) in Florida](https://rehablookup.com/treatment-types/medication-assisted-treatment/florida)
+- [Alcohol rehabilitation in Florida](https://rehablookup.com/treatment-types/alcohol-rehabilitation/florida)
+- [Drug addiction treatment in Florida](https://rehablookup.com/treatment-types/drug-addiction/florida)
+
+### Georgia
+- [Detox in Georgia](https://rehablookup.com/treatment-types/detox-programs/georgia)
+- [Inpatient / residential in Georgia](https://rehablookup.com/treatment-types/residential-inpatient/georgia)
+- [Outpatient in Georgia](https://rehablookup.com/treatment-types/outpatient-programs/georgia)
+- [Dual diagnosis in Georgia](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/georgia)
+- [Medication-assisted treatment (MAT) in Georgia](https://rehablookup.com/treatment-types/medication-assisted-treatment/georgia)
+- [Alcohol rehabilitation in Georgia](https://rehablookup.com/treatment-types/alcohol-rehabilitation/georgia)
+- [Drug addiction treatment in Georgia](https://rehablookup.com/treatment-types/drug-addiction/georgia)
+
+### Hawaii
+- [Detox in Hawaii](https://rehablookup.com/treatment-types/detox-programs/hawaii)
+- [Inpatient / residential in Hawaii](https://rehablookup.com/treatment-types/residential-inpatient/hawaii)
+- [Outpatient in Hawaii](https://rehablookup.com/treatment-types/outpatient-programs/hawaii)
+- [Dual diagnosis in Hawaii](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/hawaii)
+- [Medication-assisted treatment (MAT) in Hawaii](https://rehablookup.com/treatment-types/medication-assisted-treatment/hawaii)
+- [Alcohol rehabilitation in Hawaii](https://rehablookup.com/treatment-types/alcohol-rehabilitation/hawaii)
+- [Drug addiction treatment in Hawaii](https://rehablookup.com/treatment-types/drug-addiction/hawaii)
+
+### Idaho
+- [Detox in Idaho](https://rehablookup.com/treatment-types/detox-programs/idaho)
+- [Inpatient / residential in Idaho](https://rehablookup.com/treatment-types/residential-inpatient/idaho)
+- [Outpatient in Idaho](https://rehablookup.com/treatment-types/outpatient-programs/idaho)
+- [Dual diagnosis in Idaho](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/idaho)
+- [Medication-assisted treatment (MAT) in Idaho](https://rehablookup.com/treatment-types/medication-assisted-treatment/idaho)
+- [Alcohol rehabilitation in Idaho](https://rehablookup.com/treatment-types/alcohol-rehabilitation/idaho)
+- [Drug addiction treatment in Idaho](https://rehablookup.com/treatment-types/drug-addiction/idaho)
+
+### Illinois
+- [Detox in Illinois](https://rehablookup.com/treatment-types/detox-programs/illinois)
+- [Inpatient / residential in Illinois](https://rehablookup.com/treatment-types/residential-inpatient/illinois)
+- [Outpatient in Illinois](https://rehablookup.com/treatment-types/outpatient-programs/illinois)
+- [Dual diagnosis in Illinois](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/illinois)
+- [Medication-assisted treatment (MAT) in Illinois](https://rehablookup.com/treatment-types/medication-assisted-treatment/illinois)
+- [Alcohol rehabilitation in Illinois](https://rehablookup.com/treatment-types/alcohol-rehabilitation/illinois)
+- [Drug addiction treatment in Illinois](https://rehablookup.com/treatment-types/drug-addiction/illinois)
+
+### Indiana
+- [Detox in Indiana](https://rehablookup.com/treatment-types/detox-programs/indiana)
+- [Inpatient / residential in Indiana](https://rehablookup.com/treatment-types/residential-inpatient/indiana)
+- [Outpatient in Indiana](https://rehablookup.com/treatment-types/outpatient-programs/indiana)
+- [Dual diagnosis in Indiana](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/indiana)
+- [Medication-assisted treatment (MAT) in Indiana](https://rehablookup.com/treatment-types/medication-assisted-treatment/indiana)
+- [Alcohol rehabilitation in Indiana](https://rehablookup.com/treatment-types/alcohol-rehabilitation/indiana)
+- [Drug addiction treatment in Indiana](https://rehablookup.com/treatment-types/drug-addiction/indiana)
+
+### Iowa
+- [Detox in Iowa](https://rehablookup.com/treatment-types/detox-programs/iowa)
+- [Inpatient / residential in Iowa](https://rehablookup.com/treatment-types/residential-inpatient/iowa)
+- [Outpatient in Iowa](https://rehablookup.com/treatment-types/outpatient-programs/iowa)
+- [Dual diagnosis in Iowa](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/iowa)
+- [Medication-assisted treatment (MAT) in Iowa](https://rehablookup.com/treatment-types/medication-assisted-treatment/iowa)
+- [Alcohol rehabilitation in Iowa](https://rehablookup.com/treatment-types/alcohol-rehabilitation/iowa)
+- [Drug addiction treatment in Iowa](https://rehablookup.com/treatment-types/drug-addiction/iowa)
+
+### Kansas
+- [Detox in Kansas](https://rehablookup.com/treatment-types/detox-programs/kansas)
+- [Inpatient / residential in Kansas](https://rehablookup.com/treatment-types/residential-inpatient/kansas)
+- [Outpatient in Kansas](https://rehablookup.com/treatment-types/outpatient-programs/kansas)
+- [Dual diagnosis in Kansas](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/kansas)
+- [Medication-assisted treatment (MAT) in Kansas](https://rehablookup.com/treatment-types/medication-assisted-treatment/kansas)
+- [Alcohol rehabilitation in Kansas](https://rehablookup.com/treatment-types/alcohol-rehabilitation/kansas)
+- [Drug addiction treatment in Kansas](https://rehablookup.com/treatment-types/drug-addiction/kansas)
+
+### Kentucky
+- [Detox in Kentucky](https://rehablookup.com/treatment-types/detox-programs/kentucky)
+- [Inpatient / residential in Kentucky](https://rehablookup.com/treatment-types/residential-inpatient/kentucky)
+- [Outpatient in Kentucky](https://rehablookup.com/treatment-types/outpatient-programs/kentucky)
+- [Dual diagnosis in Kentucky](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/kentucky)
+- [Medication-assisted treatment (MAT) in Kentucky](https://rehablookup.com/treatment-types/medication-assisted-treatment/kentucky)
+- [Alcohol rehabilitation in Kentucky](https://rehablookup.com/treatment-types/alcohol-rehabilitation/kentucky)
+- [Drug addiction treatment in Kentucky](https://rehablookup.com/treatment-types/drug-addiction/kentucky)
+
+### Louisiana
+- [Detox in Louisiana](https://rehablookup.com/treatment-types/detox-programs/louisiana)
+- [Inpatient / residential in Louisiana](https://rehablookup.com/treatment-types/residential-inpatient/louisiana)
+- [Outpatient in Louisiana](https://rehablookup.com/treatment-types/outpatient-programs/louisiana)
+- [Dual diagnosis in Louisiana](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/louisiana)
+- [Medication-assisted treatment (MAT) in Louisiana](https://rehablookup.com/treatment-types/medication-assisted-treatment/louisiana)
+- [Alcohol rehabilitation in Louisiana](https://rehablookup.com/treatment-types/alcohol-rehabilitation/louisiana)
+- [Drug addiction treatment in Louisiana](https://rehablookup.com/treatment-types/drug-addiction/louisiana)
+
+### Maine
+- [Detox in Maine](https://rehablookup.com/treatment-types/detox-programs/maine)
+- [Inpatient / residential in Maine](https://rehablookup.com/treatment-types/residential-inpatient/maine)
+- [Outpatient in Maine](https://rehablookup.com/treatment-types/outpatient-programs/maine)
+- [Dual diagnosis in Maine](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/maine)
+- [Medication-assisted treatment (MAT) in Maine](https://rehablookup.com/treatment-types/medication-assisted-treatment/maine)
+- [Alcohol rehabilitation in Maine](https://rehablookup.com/treatment-types/alcohol-rehabilitation/maine)
+- [Drug addiction treatment in Maine](https://rehablookup.com/treatment-types/drug-addiction/maine)
+
+### Maryland
+- [Detox in Maryland](https://rehablookup.com/treatment-types/detox-programs/maryland)
+- [Inpatient / residential in Maryland](https://rehablookup.com/treatment-types/residential-inpatient/maryland)
+- [Outpatient in Maryland](https://rehablookup.com/treatment-types/outpatient-programs/maryland)
+- [Dual diagnosis in Maryland](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/maryland)
+- [Medication-assisted treatment (MAT) in Maryland](https://rehablookup.com/treatment-types/medication-assisted-treatment/maryland)
+- [Alcohol rehabilitation in Maryland](https://rehablookup.com/treatment-types/alcohol-rehabilitation/maryland)
+- [Drug addiction treatment in Maryland](https://rehablookup.com/treatment-types/drug-addiction/maryland)
+
+### Massachusetts
+- [Detox in Massachusetts](https://rehablookup.com/treatment-types/detox-programs/massachusetts)
+- [Inpatient / residential in Massachusetts](https://rehablookup.com/treatment-types/residential-inpatient/massachusetts)
+- [Outpatient in Massachusetts](https://rehablookup.com/treatment-types/outpatient-programs/massachusetts)
+- [Dual diagnosis in Massachusetts](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/massachusetts)
+- [Medication-assisted treatment (MAT) in Massachusetts](https://rehablookup.com/treatment-types/medication-assisted-treatment/massachusetts)
+- [Alcohol rehabilitation in Massachusetts](https://rehablookup.com/treatment-types/alcohol-rehabilitation/massachusetts)
+- [Drug addiction treatment in Massachusetts](https://rehablookup.com/treatment-types/drug-addiction/massachusetts)
+
+### Michigan
+- [Detox in Michigan](https://rehablookup.com/treatment-types/detox-programs/michigan)
+- [Inpatient / residential in Michigan](https://rehablookup.com/treatment-types/residential-inpatient/michigan)
+- [Outpatient in Michigan](https://rehablookup.com/treatment-types/outpatient-programs/michigan)
+- [Dual diagnosis in Michigan](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/michigan)
+- [Medication-assisted treatment (MAT) in Michigan](https://rehablookup.com/treatment-types/medication-assisted-treatment/michigan)
+- [Alcohol rehabilitation in Michigan](https://rehablookup.com/treatment-types/alcohol-rehabilitation/michigan)
+- [Drug addiction treatment in Michigan](https://rehablookup.com/treatment-types/drug-addiction/michigan)
+
+### Minnesota
+- [Detox in Minnesota](https://rehablookup.com/treatment-types/detox-programs/minnesota)
+- [Inpatient / residential in Minnesota](https://rehablookup.com/treatment-types/residential-inpatient/minnesota)
+- [Outpatient in Minnesota](https://rehablookup.com/treatment-types/outpatient-programs/minnesota)
+- [Dual diagnosis in Minnesota](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/minnesota)
+- [Medication-assisted treatment (MAT) in Minnesota](https://rehablookup.com/treatment-types/medication-assisted-treatment/minnesota)
+- [Alcohol rehabilitation in Minnesota](https://rehablookup.com/treatment-types/alcohol-rehabilitation/minnesota)
+- [Drug addiction treatment in Minnesota](https://rehablookup.com/treatment-types/drug-addiction/minnesota)
+
+### Mississippi
+- [Detox in Mississippi](https://rehablookup.com/treatment-types/detox-programs/mississippi)
+- [Inpatient / residential in Mississippi](https://rehablookup.com/treatment-types/residential-inpatient/mississippi)
+- [Outpatient in Mississippi](https://rehablookup.com/treatment-types/outpatient-programs/mississippi)
+- [Dual diagnosis in Mississippi](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/mississippi)
+- [Medication-assisted treatment (MAT) in Mississippi](https://rehablookup.com/treatment-types/medication-assisted-treatment/mississippi)
+- [Alcohol rehabilitation in Mississippi](https://rehablookup.com/treatment-types/alcohol-rehabilitation/mississippi)
+- [Drug addiction treatment in Mississippi](https://rehablookup.com/treatment-types/drug-addiction/mississippi)
+
+### Missouri
+- [Detox in Missouri](https://rehablookup.com/treatment-types/detox-programs/missouri)
+- [Inpatient / residential in Missouri](https://rehablookup.com/treatment-types/residential-inpatient/missouri)
+- [Outpatient in Missouri](https://rehablookup.com/treatment-types/outpatient-programs/missouri)
+- [Dual diagnosis in Missouri](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/missouri)
+- [Medication-assisted treatment (MAT) in Missouri](https://rehablookup.com/treatment-types/medication-assisted-treatment/missouri)
+- [Alcohol rehabilitation in Missouri](https://rehablookup.com/treatment-types/alcohol-rehabilitation/missouri)
+- [Drug addiction treatment in Missouri](https://rehablookup.com/treatment-types/drug-addiction/missouri)
+
+### Montana
+- [Detox in Montana](https://rehablookup.com/treatment-types/detox-programs/montana)
+- [Inpatient / residential in Montana](https://rehablookup.com/treatment-types/residential-inpatient/montana)
+- [Outpatient in Montana](https://rehablookup.com/treatment-types/outpatient-programs/montana)
+- [Dual diagnosis in Montana](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/montana)
+- [Medication-assisted treatment (MAT) in Montana](https://rehablookup.com/treatment-types/medication-assisted-treatment/montana)
+- [Alcohol rehabilitation in Montana](https://rehablookup.com/treatment-types/alcohol-rehabilitation/montana)
+- [Drug addiction treatment in Montana](https://rehablookup.com/treatment-types/drug-addiction/montana)
+
+### Nebraska
+- [Detox in Nebraska](https://rehablookup.com/treatment-types/detox-programs/nebraska)
+- [Inpatient / residential in Nebraska](https://rehablookup.com/treatment-types/residential-inpatient/nebraska)
+- [Outpatient in Nebraska](https://rehablookup.com/treatment-types/outpatient-programs/nebraska)
+- [Dual diagnosis in Nebraska](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/nebraska)
+- [Medication-assisted treatment (MAT) in Nebraska](https://rehablookup.com/treatment-types/medication-assisted-treatment/nebraska)
+- [Alcohol rehabilitation in Nebraska](https://rehablookup.com/treatment-types/alcohol-rehabilitation/nebraska)
+- [Drug addiction treatment in Nebraska](https://rehablookup.com/treatment-types/drug-addiction/nebraska)
+
+### Nevada
+- [Detox in Nevada](https://rehablookup.com/treatment-types/detox-programs/nevada)
+- [Inpatient / residential in Nevada](https://rehablookup.com/treatment-types/residential-inpatient/nevada)
+- [Outpatient in Nevada](https://rehablookup.com/treatment-types/outpatient-programs/nevada)
+- [Dual diagnosis in Nevada](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/nevada)
+- [Medication-assisted treatment (MAT) in Nevada](https://rehablookup.com/treatment-types/medication-assisted-treatment/nevada)
+- [Alcohol rehabilitation in Nevada](https://rehablookup.com/treatment-types/alcohol-rehabilitation/nevada)
+- [Drug addiction treatment in Nevada](https://rehablookup.com/treatment-types/drug-addiction/nevada)
+
+### New Hampshire
+- [Detox in New Hampshire](https://rehablookup.com/treatment-types/detox-programs/new-hampshire)
+- [Inpatient / residential in New Hampshire](https://rehablookup.com/treatment-types/residential-inpatient/new-hampshire)
+- [Outpatient in New Hampshire](https://rehablookup.com/treatment-types/outpatient-programs/new-hampshire)
+- [Dual diagnosis in New Hampshire](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/new-hampshire)
+- [Medication-assisted treatment (MAT) in New Hampshire](https://rehablookup.com/treatment-types/medication-assisted-treatment/new-hampshire)
+- [Alcohol rehabilitation in New Hampshire](https://rehablookup.com/treatment-types/alcohol-rehabilitation/new-hampshire)
+- [Drug addiction treatment in New Hampshire](https://rehablookup.com/treatment-types/drug-addiction/new-hampshire)
+
+### New Mexico
+- [Detox in New Mexico](https://rehablookup.com/treatment-types/detox-programs/new-mexico)
+- [Inpatient / residential in New Mexico](https://rehablookup.com/treatment-types/residential-inpatient/new-mexico)
+- [Outpatient in New Mexico](https://rehablookup.com/treatment-types/outpatient-programs/new-mexico)
+- [Dual diagnosis in New Mexico](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/new-mexico)
+- [Medication-assisted treatment (MAT) in New Mexico](https://rehablookup.com/treatment-types/medication-assisted-treatment/new-mexico)
+- [Alcohol rehabilitation in New Mexico](https://rehablookup.com/treatment-types/alcohol-rehabilitation/new-mexico)
+- [Drug addiction treatment in New Mexico](https://rehablookup.com/treatment-types/drug-addiction/new-mexico)
+
+### New York
+- [Detox in New York](https://rehablookup.com/treatment-types/detox-programs/new-york)
+- [Inpatient / residential in New York](https://rehablookup.com/treatment-types/residential-inpatient/new-york)
+- [Outpatient in New York](https://rehablookup.com/treatment-types/outpatient-programs/new-york)
+- [Dual diagnosis in New York](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/new-york)
+- [Medication-assisted treatment (MAT) in New York](https://rehablookup.com/treatment-types/medication-assisted-treatment/new-york)
+- [Alcohol rehabilitation in New York](https://rehablookup.com/treatment-types/alcohol-rehabilitation/new-york)
+- [Drug addiction treatment in New York](https://rehablookup.com/treatment-types/drug-addiction/new-york)
+
+### North Carolina
+- [Detox in North Carolina](https://rehablookup.com/treatment-types/detox-programs/north-carolina)
+- [Inpatient / residential in North Carolina](https://rehablookup.com/treatment-types/residential-inpatient/north-carolina)
+- [Outpatient in North Carolina](https://rehablookup.com/treatment-types/outpatient-programs/north-carolina)
+- [Dual diagnosis in North Carolina](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/north-carolina)
+- [Medication-assisted treatment (MAT) in North Carolina](https://rehablookup.com/treatment-types/medication-assisted-treatment/north-carolina)
+- [Alcohol rehabilitation in North Carolina](https://rehablookup.com/treatment-types/alcohol-rehabilitation/north-carolina)
+- [Drug addiction treatment in North Carolina](https://rehablookup.com/treatment-types/drug-addiction/north-carolina)
+
+### North Dakota
+- [Detox in North Dakota](https://rehablookup.com/treatment-types/detox-programs/north-dakota)
+- [Inpatient / residential in North Dakota](https://rehablookup.com/treatment-types/residential-inpatient/north-dakota)
+- [Outpatient in North Dakota](https://rehablookup.com/treatment-types/outpatient-programs/north-dakota)
+- [Dual diagnosis in North Dakota](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/north-dakota)
+- [Medication-assisted treatment (MAT) in North Dakota](https://rehablookup.com/treatment-types/medication-assisted-treatment/north-dakota)
+- [Alcohol rehabilitation in North Dakota](https://rehablookup.com/treatment-types/alcohol-rehabilitation/north-dakota)
+- [Drug addiction treatment in North Dakota](https://rehablookup.com/treatment-types/drug-addiction/north-dakota)
+
+### Ohio
+- [Detox in Ohio](https://rehablookup.com/treatment-types/detox-programs/ohio)
+- [Inpatient / residential in Ohio](https://rehablookup.com/treatment-types/residential-inpatient/ohio)
+- [Outpatient in Ohio](https://rehablookup.com/treatment-types/outpatient-programs/ohio)
+- [Dual diagnosis in Ohio](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/ohio)
+- [Medication-assisted treatment (MAT) in Ohio](https://rehablookup.com/treatment-types/medication-assisted-treatment/ohio)
+- [Alcohol rehabilitation in Ohio](https://rehablookup.com/treatment-types/alcohol-rehabilitation/ohio)
+- [Drug addiction treatment in Ohio](https://rehablookup.com/treatment-types/drug-addiction/ohio)
+
+### Oklahoma
+- [Detox in Oklahoma](https://rehablookup.com/treatment-types/detox-programs/oklahoma)
+- [Inpatient / residential in Oklahoma](https://rehablookup.com/treatment-types/residential-inpatient/oklahoma)
+- [Outpatient in Oklahoma](https://rehablookup.com/treatment-types/outpatient-programs/oklahoma)
+- [Dual diagnosis in Oklahoma](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/oklahoma)
+- [Medication-assisted treatment (MAT) in Oklahoma](https://rehablookup.com/treatment-types/medication-assisted-treatment/oklahoma)
+- [Alcohol rehabilitation in Oklahoma](https://rehablookup.com/treatment-types/alcohol-rehabilitation/oklahoma)
+- [Drug addiction treatment in Oklahoma](https://rehablookup.com/treatment-types/drug-addiction/oklahoma)
+
+### Oregon
+- [Detox in Oregon](https://rehablookup.com/treatment-types/detox-programs/oregon)
+- [Inpatient / residential in Oregon](https://rehablookup.com/treatment-types/residential-inpatient/oregon)
+- [Outpatient in Oregon](https://rehablookup.com/treatment-types/outpatient-programs/oregon)
+- [Dual diagnosis in Oregon](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/oregon)
+- [Medication-assisted treatment (MAT) in Oregon](https://rehablookup.com/treatment-types/medication-assisted-treatment/oregon)
+- [Alcohol rehabilitation in Oregon](https://rehablookup.com/treatment-types/alcohol-rehabilitation/oregon)
+- [Drug addiction treatment in Oregon](https://rehablookup.com/treatment-types/drug-addiction/oregon)
+
+### Pennsylvania
+- [Detox in Pennsylvania](https://rehablookup.com/treatment-types/detox-programs/pennsylvania)
+- [Inpatient / residential in Pennsylvania](https://rehablookup.com/treatment-types/residential-inpatient/pennsylvania)
+- [Outpatient in Pennsylvania](https://rehablookup.com/treatment-types/outpatient-programs/pennsylvania)
+- [Dual diagnosis in Pennsylvania](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/pennsylvania)
+- [Medication-assisted treatment (MAT) in Pennsylvania](https://rehablookup.com/treatment-types/medication-assisted-treatment/pennsylvania)
+- [Alcohol rehabilitation in Pennsylvania](https://rehablookup.com/treatment-types/alcohol-rehabilitation/pennsylvania)
+- [Drug addiction treatment in Pennsylvania](https://rehablookup.com/treatment-types/drug-addiction/pennsylvania)
+
+### Rhode Island
+- [Detox in Rhode Island](https://rehablookup.com/treatment-types/detox-programs/rhode-island)
+- [Inpatient / residential in Rhode Island](https://rehablookup.com/treatment-types/residential-inpatient/rhode-island)
+- [Outpatient in Rhode Island](https://rehablookup.com/treatment-types/outpatient-programs/rhode-island)
+- [Dual diagnosis in Rhode Island](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/rhode-island)
+- [Medication-assisted treatment (MAT) in Rhode Island](https://rehablookup.com/treatment-types/medication-assisted-treatment/rhode-island)
+- [Alcohol rehabilitation in Rhode Island](https://rehablookup.com/treatment-types/alcohol-rehabilitation/rhode-island)
+- [Drug addiction treatment in Rhode Island](https://rehablookup.com/treatment-types/drug-addiction/rhode-island)
+
+### South Carolina
+- [Detox in South Carolina](https://rehablookup.com/treatment-types/detox-programs/south-carolina)
+- [Inpatient / residential in South Carolina](https://rehablookup.com/treatment-types/residential-inpatient/south-carolina)
+- [Outpatient in South Carolina](https://rehablookup.com/treatment-types/outpatient-programs/south-carolina)
+- [Dual diagnosis in South Carolina](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/south-carolina)
+- [Medication-assisted treatment (MAT) in South Carolina](https://rehablookup.com/treatment-types/medication-assisted-treatment/south-carolina)
+- [Alcohol rehabilitation in South Carolina](https://rehablookup.com/treatment-types/alcohol-rehabilitation/south-carolina)
+- [Drug addiction treatment in South Carolina](https://rehablookup.com/treatment-types/drug-addiction/south-carolina)
+
+### South Dakota
+- [Detox in South Dakota](https://rehablookup.com/treatment-types/detox-programs/south-dakota)
+- [Inpatient / residential in South Dakota](https://rehablookup.com/treatment-types/residential-inpatient/south-dakota)
+- [Outpatient in South Dakota](https://rehablookup.com/treatment-types/outpatient-programs/south-dakota)
+- [Dual diagnosis in South Dakota](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/south-dakota)
+- [Medication-assisted treatment (MAT) in South Dakota](https://rehablookup.com/treatment-types/medication-assisted-treatment/south-dakota)
+- [Alcohol rehabilitation in South Dakota](https://rehablookup.com/treatment-types/alcohol-rehabilitation/south-dakota)
+- [Drug addiction treatment in South Dakota](https://rehablookup.com/treatment-types/drug-addiction/south-dakota)
+
+### Tennessee
+- [Detox in Tennessee](https://rehablookup.com/treatment-types/detox-programs/tennessee)
+- [Inpatient / residential in Tennessee](https://rehablookup.com/treatment-types/residential-inpatient/tennessee)
+- [Outpatient in Tennessee](https://rehablookup.com/treatment-types/outpatient-programs/tennessee)
+- [Dual diagnosis in Tennessee](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/tennessee)
+- [Medication-assisted treatment (MAT) in Tennessee](https://rehablookup.com/treatment-types/medication-assisted-treatment/tennessee)
+- [Alcohol rehabilitation in Tennessee](https://rehablookup.com/treatment-types/alcohol-rehabilitation/tennessee)
+- [Drug addiction treatment in Tennessee](https://rehablookup.com/treatment-types/drug-addiction/tennessee)
+
+### Texas
+- [Detox in Texas](https://rehablookup.com/treatment-types/detox-programs/texas)
+- [Inpatient / residential in Texas](https://rehablookup.com/treatment-types/residential-inpatient/texas)
+- [Outpatient in Texas](https://rehablookup.com/treatment-types/outpatient-programs/texas)
+- [Dual diagnosis in Texas](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/texas)
+- [Medication-assisted treatment (MAT) in Texas](https://rehablookup.com/treatment-types/medication-assisted-treatment/texas)
+- [Alcohol rehabilitation in Texas](https://rehablookup.com/treatment-types/alcohol-rehabilitation/texas)
+- [Drug addiction treatment in Texas](https://rehablookup.com/treatment-types/drug-addiction/texas)
+
+### Utah
+- [Detox in Utah](https://rehablookup.com/treatment-types/detox-programs/utah)
+- [Inpatient / residential in Utah](https://rehablookup.com/treatment-types/residential-inpatient/utah)
+- [Outpatient in Utah](https://rehablookup.com/treatment-types/outpatient-programs/utah)
+- [Dual diagnosis in Utah](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/utah)
+- [Medication-assisted treatment (MAT) in Utah](https://rehablookup.com/treatment-types/medication-assisted-treatment/utah)
+- [Alcohol rehabilitation in Utah](https://rehablookup.com/treatment-types/alcohol-rehabilitation/utah)
+- [Drug addiction treatment in Utah](https://rehablookup.com/treatment-types/drug-addiction/utah)
+
+### Vermont
+- [Detox in Vermont](https://rehablookup.com/treatment-types/detox-programs/vermont)
+- [Inpatient / residential in Vermont](https://rehablookup.com/treatment-types/residential-inpatient/vermont)
+- [Outpatient in Vermont](https://rehablookup.com/treatment-types/outpatient-programs/vermont)
+- [Dual diagnosis in Vermont](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/vermont)
+- [Medication-assisted treatment (MAT) in Vermont](https://rehablookup.com/treatment-types/medication-assisted-treatment/vermont)
+- [Alcohol rehabilitation in Vermont](https://rehablookup.com/treatment-types/alcohol-rehabilitation/vermont)
+- [Drug addiction treatment in Vermont](https://rehablookup.com/treatment-types/drug-addiction/vermont)
+
+### Virginia
+- [Detox in Virginia](https://rehablookup.com/treatment-types/detox-programs/virginia)
+- [Inpatient / residential in Virginia](https://rehablookup.com/treatment-types/residential-inpatient/virginia)
+- [Outpatient in Virginia](https://rehablookup.com/treatment-types/outpatient-programs/virginia)
+- [Dual diagnosis in Virginia](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/virginia)
+- [Medication-assisted treatment (MAT) in Virginia](https://rehablookup.com/treatment-types/medication-assisted-treatment/virginia)
+- [Alcohol rehabilitation in Virginia](https://rehablookup.com/treatment-types/alcohol-rehabilitation/virginia)
+- [Drug addiction treatment in Virginia](https://rehablookup.com/treatment-types/drug-addiction/virginia)
+
+### Washington
+- [Detox in Washington](https://rehablookup.com/treatment-types/detox-programs/washington)
+- [Inpatient / residential in Washington](https://rehablookup.com/treatment-types/residential-inpatient/washington)
+- [Outpatient in Washington](https://rehablookup.com/treatment-types/outpatient-programs/washington)
+- [Dual diagnosis in Washington](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/washington)
+- [Medication-assisted treatment (MAT) in Washington](https://rehablookup.com/treatment-types/medication-assisted-treatment/washington)
+- [Alcohol rehabilitation in Washington](https://rehablookup.com/treatment-types/alcohol-rehabilitation/washington)
+- [Drug addiction treatment in Washington](https://rehablookup.com/treatment-types/drug-addiction/washington)
+
+### West Virginia
+- [Detox in West Virginia](https://rehablookup.com/treatment-types/detox-programs/west-virginia)
+- [Inpatient / residential in West Virginia](https://rehablookup.com/treatment-types/residential-inpatient/west-virginia)
+- [Outpatient in West Virginia](https://rehablookup.com/treatment-types/outpatient-programs/west-virginia)
+- [Dual diagnosis in West Virginia](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/west-virginia)
+- [Medication-assisted treatment (MAT) in West Virginia](https://rehablookup.com/treatment-types/medication-assisted-treatment/west-virginia)
+- [Alcohol rehabilitation in West Virginia](https://rehablookup.com/treatment-types/alcohol-rehabilitation/west-virginia)
+- [Drug addiction treatment in West Virginia](https://rehablookup.com/treatment-types/drug-addiction/west-virginia)
+
+### Wisconsin
+- [Detox in Wisconsin](https://rehablookup.com/treatment-types/detox-programs/wisconsin)
+- [Inpatient / residential in Wisconsin](https://rehablookup.com/treatment-types/residential-inpatient/wisconsin)
+- [Outpatient in Wisconsin](https://rehablookup.com/treatment-types/outpatient-programs/wisconsin)
+- [Dual diagnosis in Wisconsin](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/wisconsin)
+- [Medication-assisted treatment (MAT) in Wisconsin](https://rehablookup.com/treatment-types/medication-assisted-treatment/wisconsin)
+- [Alcohol rehabilitation in Wisconsin](https://rehablookup.com/treatment-types/alcohol-rehabilitation/wisconsin)
+- [Drug addiction treatment in Wisconsin](https://rehablookup.com/treatment-types/drug-addiction/wisconsin)
+
+### Wyoming
+- [Detox in Wyoming](https://rehablookup.com/treatment-types/detox-programs/wyoming)
+- [Inpatient / residential in Wyoming](https://rehablookup.com/treatment-types/residential-inpatient/wyoming)
+- [Outpatient in Wyoming](https://rehablookup.com/treatment-types/outpatient-programs/wyoming)
+- [Dual diagnosis in Wyoming](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/wyoming)
+- [Medication-assisted treatment (MAT) in Wyoming](https://rehablookup.com/treatment-types/medication-assisted-treatment/wyoming)
+- [Alcohol rehabilitation in Wyoming](https://rehablookup.com/treatment-types/alcohol-rehabilitation/wyoming)
+- [Drug addiction treatment in Wyoming](https://rehablookup.com/treatment-types/drug-addiction/wyoming)
+
+### New Jersey
+- [Detox in New Jersey](https://rehablookup.com/treatment-types/detox-programs/new-jersey)
+- [Inpatient / residential in New Jersey](https://rehablookup.com/treatment-types/residential-inpatient/new-jersey)
+- [Outpatient in New Jersey](https://rehablookup.com/treatment-types/outpatient-programs/new-jersey)
+- [Dual diagnosis in New Jersey](https://rehablookup.com/treatment-types/dual-diagnosis-treatment/new-jersey)
+- [Medication-assisted treatment (MAT) in New Jersey](https://rehablookup.com/treatment-types/medication-assisted-treatment/new-jersey)
+- [Alcohol rehabilitation in New Jersey](https://rehablookup.com/treatment-types/alcohol-rehabilitation/new-jersey)
+- [Drug addiction treatment in New Jersey](https://rehablookup.com/treatment-types/drug-addiction/new-jersey)
+
+## Insurance and payment
+
+- [Aetna coverage for addiction treatment](https://rehablookup.com/insurance/aetna-rehab)
+- [Ambetter coverage for addiction treatment](https://rehablookup.com/insurance/ambetter-rehab)
+- [Anthem coverage for addiction treatment](https://rehablookup.com/insurance/anthem-rehab)
+- [BCBS coverage for addiction treatment](https://rehablookup.com/insurance/bcbs-treatment)
+- [Cigna coverage for addiction treatment](https://rehablookup.com/insurance/cigna-rehab)
+- [Highmark coverage for addiction treatment](https://rehablookup.com/insurance/highmark-rehab)
+- [Humana coverage for addiction treatment](https://rehablookup.com/insurance/humana-rehab)
+- [Kaiser coverage for addiction treatment](https://rehablookup.com/insurance/kaiser-rehab)
+- [Magellan coverage for addiction treatment](https://rehablookup.com/insurance/magellan-rehab)
+- [Medicaid coverage for addiction treatment](https://rehablookup.com/insurance/medicaid-rehab)
+- [Medicare coverage for addiction treatment](https://rehablookup.com/insurance/medicare-rehab)
+- [Molina coverage for addiction treatment](https://rehablookup.com/insurance/molina-rehab)
+- [Oscar coverage for addiction treatment](https://rehablookup.com/insurance/oscar-rehab)
+- [TRICARE coverage for addiction treatment](https://rehablookup.com/insurance/tricare-rehab)
+- [United Healthcare coverage for addiction treatment](https://rehablookup.com/insurance/united-healthcare-rehab)
+- [Wellcare coverage for addiction treatment](https://rehablookup.com/insurance/wellcare-rehab)
+
+## Guides and articles
+
+- [30 Day vs 90 Day Rehab: Why Treatment Length Matters](https://rehablookup.com/resources/30-vs-90-day-rehab)
+- [A Note from Our CEO: Scaling RehabLookup for Every Family](https://rehablookup.com/resources/ceo-chiedu-kabakwu-scaling-rehablookup)
+- [Addiction Resources for Veterans](https://rehablookup.com/resources/veterans-addiction-resources)
+- [Addiction Treatment for Healthcare Workers: Confidential Help for Nurses and Doctors](https://rehablookup.com/resources/healthcare-worker-addiction-treatment)
+- [Addiction Treatment for Seniors: Special Considerations](https://rehablookup.com/resources/seniors-addiction-treatment)
+- [Addressing Addiction in the Workplace](https://rehablookup.com/resources/workplace-addiction-support)
+- [Alcohol Withdrawal: Symptoms, Timeline, and Safe Detox](https://rehablookup.com/resources/alcohol-withdrawal-guide)
+- [Best EMR Software for Treatment Centers: A Buyer's Guide](https://rehablookup.com/resources/treatment-center-emr-software)
+- [Best Rehab Centers in America for International Patients](https://rehablookup.com/resources/best-rehab-usa-foreigners)
+- [Best Rehab Centers That Accept Blue Cross Blue Shield in 2026](https://rehablookup.com/resources/best-rehab-bcbs-2026)
+- [Building Healthy Relationships in Recovery](https://rehablookup.com/resources/building-sober-relationships)
+- [Can I Go to Rehab While on Probation? Legal Guide for 2026](https://rehablookup.com/resources/rehab-while-on-probation)
+- [Can You Visit Someone in Rehab? Family Visitation Policies Explained](https://rehablookup.com/resources/can-you-visit-someone-in-rehab)
+- [Chronic Pain and Addiction: Finding Balance in Treatment](https://rehablookup.com/resources/chronic-pain-addiction)
+- [Colorado Drug Rehab Guide: Mountain Recovery Programs](https://rehablookup.com/resources/colorado-drug-rehab-guide)
+- [Court-Ordered Addiction Treatment: What to Expect](https://rehablookup.com/resources/court-ordered-treatment)
+- [Denver Drug Rehab Guide: Colorado Treatment Centers](https://rehablookup.com/resources/denver-drug-rehab)
+- [Detox Timeline: What to Expect During Withdrawal](https://rehablookup.com/resources/detox-timeline)
+- [Detox vs Rehab: Understanding the Difference and Why You Need Both](https://rehablookup.com/resources/detox-vs-rehab)
+- [Does Medicaid Cover Drug Rehab? What Is Covered and How to Access Treatment](https://rehablookup.com/resources/does-medicaid-cover-drug-rehab)
+- [Drug Rehab in Austin: Guide to Addiction Treatment in Central Texas](https://rehablookup.com/resources/austin-drug-rehab-guide)
+- [Drug Rehab in Boston: Guide to Massachusetts Addiction Treatment](https://rehablookup.com/resources/boston-drug-rehab-guide)
+- [Drug Rehab in Dallas: Guide to Addiction Treatment in North Texas](https://rehablookup.com/resources/dallas-drug-rehab-guide)
+- [Drug Rehab in Detroit: Guide to Michigan Addiction Treatment](https://rehablookup.com/resources/detroit-drug-rehab-guide)
+- [Drug Rehab in Houston: Guide to Addiction Treatment in Southeast Texas](https://rehablookup.com/resources/houston-drug-rehab-guide)
+- [Drug Rehab in Las Vegas: Guide to Nevada Addiction Treatment](https://rehablookup.com/resources/las-vegas-drug-rehab-guide)
+- [Drug Rehab in Miami: Guide to South Florida Addiction Treatment](https://rehablookup.com/resources/miami-drug-rehab-guide)
+- [Drug Rehab in New York City: Complete Guide to Addiction Treatment in NYC](https://rehablookup.com/resources/new-york-city-drug-rehab-guide)
+- [Drug Rehab in Orlando: Guide to Central Florida Addiction Treatment](https://rehablookup.com/resources/orlando-drug-rehab-guide)
+- [Drug Rehab in Philadelphia: Guide to PA Addiction Treatment](https://rehablookup.com/resources/philadelphia-drug-rehab-guide)
+- [Drug Rehab in San Antonio: Guide to South Texas Addiction Treatment](https://rehablookup.com/resources/san-antonio-drug-rehab-guide)
+- [Drug Rehab in San Francisco: Guide to Bay Area Addiction Treatment](https://rehablookup.com/resources/san-francisco-drug-rehab-guide)
+- [Drug Rehab in Tampa: Guide to Tampa Bay Addiction Treatment](https://rehablookup.com/resources/tampa-drug-rehab-guide)
+- [Drug Rehab vs Alcohol Rehab: Key Differences You Should Know](https://rehablookup.com/resources/drug-rehab-vs-alcohol-rehab)
+- [Drug Withdrawal Symptoms Timeline: What to Expect for Every Substance](https://rehablookup.com/resources/drug-withdrawal-symptoms-timeline)
+- [Dual Diagnosis: Understanding Co-Occurring Disorders](https://rehablookup.com/resources/dual-diagnosis-explained)
+- [English-Speaking Rehab Centers in America: What International Patients Need to Know](https://rehablookup.com/resources/english-speaking-rehab-america)
+- [Essential Staff Training for Treatment Centers: Building Clinical Excellence](https://rehablookup.com/resources/treatment-center-staff-training)
+- [Executive and Professional Rehab Programs: Privacy and Quality Care](https://rehablookup.com/resources/executive-professional-rehab)
+- [Faith-Based Addiction Recovery: Spiritual Approaches to Healing](https://rehablookup.com/resources/faith-based-recovery)
+- [First Responder Addiction Treatment: Help for Police, Firefighters, and EMTs](https://rehablookup.com/resources/first-responder-addiction-treatment)
+- [Florida Addiction Treatment: Why the Sunshine State is a Recovery Destination](https://rehablookup.com/resources/florida-addiction-treatment-guide)
+- [Florida Drug Rehab Resources: Laws, Insurance & Treatment Guide 2026](https://rehablookup.com/resources/florida-drug-rehab-resources-guide)
+- [FMLA and Addiction Treatment: Your Employee Rights in 2026](https://rehablookup.com/resources/fmla-addiction-treatment-employee-rights)
+- [Free and Low-Cost Rehab Centers in California: 2026 Guide](https://rehablookup.com/resources/free-low-cost-rehab-california-2026)
+- [Free and Low-Cost Rehab Centers in Florida: 2026 Directory](https://rehablookup.com/resources/free-low-cost-rehab-florida-2026)
+- [Free and Low-Cost Rehab Centers in New York: 2026 Guide](https://rehablookup.com/resources/free-low-cost-rehab-new-york-2026)
+- [Gambling Addiction: Signs, Treatment, and Recovery](https://rehablookup.com/resources/gambling-addiction-guide)
+- [Growing Your Treatment Center Census: What Actually Works in 2026](https://rehablookup.com/resources/grow-treatment-center-census)
+- [Houston Drug Rehab Guide: Treatment Centers in TX](https://rehablookup.com/resources/houston-drug-rehab)
+- [How Long Does Rehab Take? A Realistic Timeline Guide](https://rehablookup.com/resources/how-long-does-rehab-take)
+- [How Much Does Rehab Cost Per Day? Complete 2026 Pricing Guide](https://rehablookup.com/resources/how-much-does-rehab-cost-per-day)
+- [How to Appeal an Insurance Denial for Rehab: Step-by-Step Guide](https://rehablookup.com/resources/insurance-appeal-rehab-denial)
+- [How to Convince Someone to Go to Rehab: What Actually Works](https://rehablookup.com/resources/how-to-convince-someone-to-go-to-rehab)
+- [How to Find a Good Rehab: 15 Questions to Ask Before Choosing Treatment](https://rehablookup.com/resources/how-to-find-good-rehab)
+- [How to Get Into Rehab Today: Same-Day Admission Guide](https://rehablookup.com/resources/how-to-get-into-rehab-today)
+- [How to Help a Loved One Struggling with Addiction](https://rehablookup.com/resources/how-to-help-loved-one)
+- [How to Help Someone Who Doesn't Want Help: Strategies for Resistant Loved Ones](https://rehablookup.com/resources/how-to-help-someone-who-doesnt-want-help)
+- [How to Pay for Rehab Without Insurance: 10 Real Options for 2026](https://rehablookup.com/resources/how-to-pay-for-rehab-without-insurance)
+- [How to Stage an Intervention: A Complete Step-by-Step Guide for Families](https://rehablookup.com/resources/how-to-stage-an-intervention)
+- [How to Stage an Intervention: A Step-by-Step Family Guide](https://rehablookup.com/resources/intervention-guide-how-to-plan)
+- [How to Start a Treatment Center: A Comprehensive Business Guide](https://rehablookup.com/resources/how-to-start-treatment-center)
+- [How to Support Someone in Addiction Recovery: A Practical Guide for Families](https://rehablookup.com/resources/how-to-support-someone-in-recovery)
+- [How to Talk to Someone About Their Addiction: A Compassionate Guide](https://rehablookup.com/resources/how-to-talk-about-addiction)
+- [How to Verify a Rehab Center Is Legitimate in 5 Minutes](https://rehablookup.com/resources/how-to-verify-rehab-center)
+- [Illinois Drug Rehab Resources: Laws, Insurance & Treatment Guide 2026](https://rehablookup.com/resources/illinois-drug-rehab-resources-guide)
+- [Is Rehab Confidential? Understanding Your Privacy Rights in Addiction Treatment](https://rehablookup.com/resources/is-rehab-confidential)
+- [LGBTQ+ Addiction Treatment: Finding Affirming Care](https://rehablookup.com/resources/lgbtq-addiction-treatment)
+- [Luxury Rehab vs Standard Treatment: Is Luxury Worth It?](https://rehablookup.com/resources/luxury-rehab-vs-standard)
+- [Medication-Assisted Treatment (MAT): What You Need to Know](https://rehablookup.com/resources/medication-assisted-treatment-guide)
+- [Miami Drug Rehab Guide: South Florida Treatment Centers](https://rehablookup.com/resources/miami-drug-rehab)
+- [Naloxone (Narcan): How to Get It, How to Use It, and When to Call 911](https://rehablookup.com/resources/naloxone-narcan-overdose-rescue-guide)
+- [North Carolina Drug Rehab Resources: Laws, Insurance & Treatment Guide 2026](https://rehablookup.com/resources/north-carolina-drug-rehab-resources-guide)
+- [Nutrition and Exercise in Addiction Recovery](https://rehablookup.com/resources/nutrition-exercise-recovery)
+- [Ohio Drug Rehab Resources: Laws, Insurance & Treatment Guide 2026](https://rehablookup.com/resources/ohio-drug-rehab-resources-guide)
+- [Outpatient vs. Inpatient Rehab: Which Is Right for You?](https://rehablookup.com/resources/outpatient-vs-inpatient)
+- [Patient Retention Strategies: Keeping Clients Engaged Throughout Treatment](https://rehablookup.com/resources/patient-retention-strategies-rehab)
+- [Pennsylvania Drug Rehab Guide: PA Treatment Centers](https://rehablookup.com/resources/pennsylvania-drug-rehab-guide)
+- [Pennsylvania Drug Rehab Resources: Laws, Insurance & Treatment Guide 2026](https://rehablookup.com/resources/pennsylvania-drug-rehab-resources-guide)
+- [Phoenix Drug Rehab Guide: Arizona Treatment Centers](https://rehablookup.com/resources/phoenix-drug-rehab)
+- [PHP vs IOP vs Outpatient: What Level of Care Do You Need?](https://rehablookup.com/resources/php-vs-iop-vs-outpatient)
+- [Prescription Drug Addiction: From Medicine to Misuse](https://rehablookup.com/resources/prescription-drug-addiction)
+- [Private Pay vs Insurance for Rehab: Complete Cost Guide](https://rehablookup.com/resources/private-pay-vs-insurance-rehab)
+- [Rebuilding Your Life After Rehab](https://rehablookup.com/resources/rebuilding-life-after-rehab)
+- [Recognizing Addiction in Teens and Young Adults](https://rehablookup.com/resources/youth-addiction-warning-signs)
+- [Rehab for Couples: Can You Go to Treatment Together?](https://rehablookup.com/resources/rehab-for-couples-guide)
+- [Rehab for Depression and Addiction: Understanding Dual Diagnosis Treatment](https://rehablookup.com/resources/rehab-for-depression-and-addiction)
+- [Rehab for First Responders: Police, Fire and EMS Programs](https://rehablookup.com/resources/rehab-for-police-fire-ems)
+- [Rehab vs AA/NA: Understanding Professional Treatment and Support Groups](https://rehablookup.com/resources/rehab-vs-aa-na)
+- [RehabLookup Hits 65,000 Monthly Users in April 2026](https://rehablookup.com/resources/rehablookup-april-2026-analytics-milestone)
+- [Relapse Prevention: Strategies for Lasting Recovery](https://rehablookup.com/resources/relapse-prevention)
+- [Signs of Relapse: The 3 Stages and What to Do Before They Escalate](https://rehablookup.com/resources/signs-of-relapse-warning-signs)
+- [Sober Living: What to Know Before You Go](https://rehablookup.com/resources/sober-living-guide)
+- [Suboxone vs Methadone: Which MAT Medication Is Right for You?](https://rehablookup.com/resources/suboxone-vs-methadone-comparison)
+- [Texas Rehab: Addiction Treatment Options and Medicaid Coverage](https://rehablookup.com/resources/texas-rehab-medicaid-guide)
+- [The Connection Between Mental Health and Addiction](https://rehablookup.com/resources/mental-health-addiction-connection)
+- [The Opioid Epidemic: Facts, Statistics, and Solutions](https://rehablookup.com/resources/opioid-epidemic-facts)
+- [Treatment Center Accreditation: JCAHO, CARF, and What They Mean for Your Facility](https://rehablookup.com/resources/rehab-accreditation-guide)
+- [Understanding Rehab Aftercare Programs: Your Key to Long-Term Recovery](https://rehablookup.com/resources/understanding-rehab-aftercare-programs)
+- [Understanding the 12-Step Program](https://rehablookup.com/resources/12-step-program-guide)
+- [Understanding the Fentanyl Crisis: What You Need to Know](https://rehablookup.com/resources/fentanyl-crisis-guide)
+- [Understanding Trauma-Informed Care in Addiction Treatment](https://rehablookup.com/resources/trauma-informed-care)
+- [What Happens After Detox? Your Complete Guide to the Next Steps](https://rehablookup.com/resources/what-happens-after-detox)
+- [What is PHP Treatment? Understanding Partial Hospitalization Programs](https://rehablookup.com/resources/what-is-php-treatment)
+- [What Questions to Ask Before Choosing Rehab: Your Complete Checklist](https://rehablookup.com/resources/questions-to-ask-before-rehab)
+- [What to Bring to Rehab: The Complete Packing List for Inpatient Treatment](https://rehablookup.com/resources/what-to-bring-to-rehab-packing-list)
+- [Why International Patients Choose American Rehab: Quality, Privacy, and Results](https://rehablookup.com/resources/international-patients-usa-rehab)
+- [Young Adult Addiction Treatment: Programs for Ages 18-25](https://rehablookup.com/resources/young-adult-treatment)
