@@ -1,13 +1,13 @@
 # How to Increase Treatment Center Admissions: A Weekly Funnel Review
 
-**Status:** Draft for owner review. Not live.
-
-## Page details
-
-* **Slug:** `how-to-increase-treatment-center-admissions`
-* **Proposed title:** How to Increase Treatment Center Admissions: A Weekly Funnel Review
-* **Old title (replaced):** "How to Increase Treatment Center Admissions: The Definitive Playbook". The old description claimed the framework is "used by facilities running at 90%+ census" and the old body cited a "78% of the time" first-responder figure. No source backs either, so both are dropped.
-* **Meta description:** A weekly routine for treatment center operators: define your admissions funnel, find the stage where inquiries are lost, fix it, and stay within EKRA, HIPAA and Part 2.
+- **Slug:** `how-to-increase-treatment-center-admissions`
+- **URL:** `/providers/resources/how-to-increase-treatment-center-admissions`
+- **Category:** growth
+- **Old title:** How to Increase Treatment Center Admissions: The Definitive Playbook
+- **Old description:** A step-by-step framework used by facilities running at 90%+ census. Covers the full funnel from visibility to conversion.
+- **Proposed title:** How to Increase Treatment Center Admissions: A Weekly Funnel Review
+- **Proposed meta description:** A weekly routine for treatment center operators: define your admissions funnel, find where inquiries are lost, fix it, and stay within EKRA, HIPAA and Part 2.
+- **Status:** Draft for owner review. Not live. The old description claimed the framework is "used by facilities running at 90%+ census" and the old body cited a "78% of the time" first-responder figure. No source backs either, so both are dropped.
 
 ## Overlapping /provider-guides/ pages
 

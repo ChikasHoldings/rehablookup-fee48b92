@@ -2,17 +2,16 @@
 
 **Status:** Draft for owner review. Not live.
 
-**Slug:** `insurance-verification-speed-up-admissions`
+## Page details
 
-**Old title:** Insurance Verification: How to Speed Up Admissions and Reduce Denials
-
-**Proposed title:** Insurance Verification for Treatment Admissions: A Step-by-Step Workflow
-
-**Meta description:** A working VOB process for treatment center admissions: eligibility checks, prior authorization, level-of-care reviews and how to document every payer call.
-
-**Audience:** Admissions directors, intake and VOB staff, utilization review staff.
-
-**Old claims removed:** "Slow VOB kills 30% of admissions", "every hour of delay reduces conversion probability by 15%", "65% of denials are preventable", "50-60% of behavioral health denials are overturned on appeal". None had a source.
+* **Slug:** `insurance-verification-speed-up-admissions`
+* **URL:** `/providers/resources/insurance-verification-speed-up-admissions`
+* **Old title:** "Insurance Verification: How to Speed Up Admissions and Reduce Denials"
+* **Old description (replaced):** "Slow VOB kills 30% of admissions. Streamline insurance verification to admit patients within hours, not days."
+* **Proposed title:** Insurance Verification for Treatment Admissions: A Step-by-Step Workflow
+* **Proposed meta description:** A working VOB process for treatment center admissions: eligibility checks, prior authorization, level-of-care reviews and how to document every payer call.
+* **Audience:** Admissions directors, intake and VOB staff, utilization review staff.
+* **Old claims removed:** "Slow VOB kills 30% of admissions", "every hour of delay reduces conversion probability by 15%", "65% of denials are preventable", "50-60% of behavioral health denials are overturned on appeal". None had a source.
 
 ## Overlapping /provider-guides/ pages
 

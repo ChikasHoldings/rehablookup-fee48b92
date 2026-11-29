@@ -1,13 +1,13 @@
 # Lead Generation for Rehab Centers: How to Build and Audit Your Lead Sources
 
-**Status:** Draft for owner review. Not live.
-
-## Page details
-
-* **Slug:** `lead-generation-strategies-rehab-centers`
-* **Proposed title:** Lead Generation for Rehab Centers: How to Build and Audit Your Lead Sources
-* **Old title (replaced):** "Lead Generation Strategies That Actually Work for Rehab Centers". The old version promised "6 channels that consistently deliver" based on "analyzing hundreds of treatment centers", and quoted unsourced conversion rates ("1-3% vs. 15-25%") and spend ranges ("$15,000-$40,000/month"). All removed.
-* **Meta description:** How to inventory every lead source, check how each one is paid for against EKRA and kickback law, question lead vendors, and measure cost per admission by source.
+- **Slug:** `lead-generation-strategies-rehab-centers`
+- **URL:** `/providers/resources/lead-generation-strategies-rehab-centers`
+- **Category:** growth
+- **Old title:** Lead Generation Strategies That Actually Work for Rehab Centers
+- **Old description:** Why most lead gen fails in behavioral health and the 6 channels that consistently deliver qualified admissions.
+- **Proposed title:** Lead Generation for Rehab Centers: How to Build and Audit Your Lead Sources
+- **Proposed meta description:** How to list every lead source, check how each is paid against EKRA and kickback law, question lead vendors, and measure cost per admission by source.
+- **Status:** Draft for owner review. Not live. The old version promised "6 channels that consistently deliver" based on "analyzing hundreds of treatment centers", and quoted unsourced conversion rates ("1-3% vs. 15-25%") and spend ranges ("$15,000-$40,000/month"). All removed.
 
 ## Overlapping /provider-guides/ pages
 
@@ -68,7 +68,7 @@ Before signing with a call center, pay-per-call network, lead seller or marketin
 8. Will you sign a business associate agreement, and what caller data do you keep after transfer?
 9. Can we listen to recorded sample calls from the last month?
 
-Treat refusal to answer questions 1, 2, 5 or 9 as a reason not to proceed. A vendor whose sites pose as your facility, or as a neutral helpline while selling calls, exposes you to deceptive-marketing risk. The FTC can seek civil penalties for unfair or deceptive acts involving substance use disorder treatment services under the Opioid Addiction Recovery Fraud Prevention Act **[Reviewer: verify against 15 U.S.C. § 45d]**, and the FTC's 2024 rule on reviews and testimonials prohibits misrepresenting that a company-controlled website reviewing products or services is independent **[Reviewer: verify against 16 CFR Part 465, § 465.6]**.
+Treat refusal to answer questions 1, 2, 5 or 9 as a reason not to proceed. A vendor whose sites pose as your facility, or as a neutral helpline while selling calls, exposes you to deceptive-marketing risk. The FTC can seek civil penalties for unfair or deceptive acts involving substance use disorder treatment services under the Opioid Addiction Recovery Fraud Prevention Act **[Reviewer: verify against 15 U.S.C. § 45d]**, and the FTC's 2024 rule on reviews and testimonials prohibits misrepresenting that a company-controlled website reviewing products or services is independent **[Reviewer: verify against 16 CFR Part 465, company-controlled review websites provision]**.
 
 ### Build sources you own or earn
 
@@ -160,7 +160,7 @@ This is a summary for operators, not legal advice. Have healthcare counsel revie
 5. Anti-Kickback Statute citation and scope; 42 CFR § 1001.952 safe harbors: confirm.
 6. Fla. Stat. § 817.505: confirm citation.
 7. 15 U.S.C. § 45d: confirm FTC civil-penalty authority for SUD treatment deceptive practices.
-8. 16 CFR Part 465 (final rule August 2024, effective October 2024): confirm that the company-controlled review website provision is § 465.6 and how it is worded.
+8. 16 CFR Part 465 (final rule August 2024, effective October 2024): confirm which section holds the company-controlled review website provision and how it is worded.
 9. Google Ads and Meta addiction treatment policies requiring LegitScript certification: confirm current wording and whether they cover referral services and call centers.
 10. TCPA consent for calls and texts placed by vendors: confirm; note that the FCC's 2023 one-to-one consent rule was vacated by the Eleventh Circuit in January 2025 before deciding whether to mention it.
 11. 42 CFR § 2.31 consent requirements for disclosures to referrers: confirm, and check the 2024 final rule changes.

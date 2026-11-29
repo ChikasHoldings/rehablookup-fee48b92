@@ -2,17 +2,16 @@
 
 **Status:** Draft for owner review. Not live.
 
-**Slug:** `intake-process-optimization`
+## Page details
 
-**Old title:** Intake Process Optimization: The 5-Minute Response Framework
-
-**Proposed title:** Treatment Center Intake: Screening, Consent and Pre-Admission Steps
-
-**Meta description:** How to run the intake stage at a treatment center: safety screening, the minimum dataset, the consents to capture, and a pre-admission packet that prevents surprises.
-
-**Audience:** Intake coordinators, admissions counselors, admissions directors.
-
-**Old claims removed:** "78% of admissions go to the first facility that responds". It had no source. Response time now has its own guide (`response-time-impact-on-admissions`), which explains how to measure it with your own data.
+* **Slug:** `intake-process-optimization`
+* **URL:** `/providers/resources/intake-process-optimization`
+* **Old title:** "Intake Process Optimization: The 5-Minute Response Framework"
+* **Old description (replaced):** "The facility that responds first wins 78% of the time. Build an intake system that converts at scale."
+* **Proposed title:** Treatment Center Intake: Screening, Consent and Pre-Admission Steps
+* **Proposed meta description:** How to run treatment center intake: safety screening first, a minimum dataset, the consents to capture and a pre-admission packet that prevents surprises.
+* **Audience:** Intake coordinators, admissions counselors, admissions directors.
+* **Old claims removed:** "78% of admissions go to the first facility that responds". It had no source. Response time now has its own guide (`response-time-impact-on-admissions`), which explains how to measure it with your own data.
 
 ## Overlapping /provider-guides/ pages
 
@@ -82,6 +81,14 @@ Use a call guide, not a script read word for word. A practical order:
 6. **Insurance details**, then start the VOB.
 7. **Explain the next steps and give a time:** "A clinician will call you back by 3 p.m. to talk about which program fits. I'll call you by 2 p.m. with what your insurance said."
 8. **Recap** and confirm the callback number.
+
+### Inquiries that do not start with a phone call
+
+Web forms, chat, emails and referral faxes should go into the same intake record as phone calls, not into a separate inbox.
+
+* **Web form or chat:** the first reply should be a call, if the person asked for one, or a short message that names the facility and gives a direct line. Do not ask clinical questions by text or email.
+* **Referral from a hospital or provider:** confirm that the patient knows about the referral and agrees to it, and check what consent covers the information you received. Then call the patient directly.
+* **A second contact from the same person:** merge it into the existing record. Do not open a new one.
 
 ### Remove friction
 
