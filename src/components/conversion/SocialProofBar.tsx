@@ -1,4 +1,4 @@
-import { Building2, MapPin, ShieldCheck, Users, Star } from "lucide-react";
+import { Building2, MapPin, ShieldCheck, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface StatItem {
@@ -8,11 +8,10 @@ interface StatItem {
 }
 
 const STATS: StatItem[] = [
-  { icon: Building2, value: "3,800+", label: "Verified Facilities" },
+  { icon: Building2, value: "3,800+", label: "Listed Facilities" },
   { icon: MapPin, value: "All 50", label: "States Covered" },
   { icon: Users, value: "Free", label: "For Clients" },
   { icon: ShieldCheck, value: "HIPAA", label: "Compliant" },
-  { icon: Star, value: "4.8★", label: "Directory Rating" },
 ];
 
 interface SocialProofBarProps {

@@ -7,7 +7,8 @@ import { SEO } from "@/components/SEO";
 import { InternationalFacilitiesSection } from "@/components/international/InternationalFacilitiesSection";
 import { InternationalPageHero } from "./components";
 import { motion } from "framer-motion";
-import { Globe, Plane, FileCheck, Heart, Users, MessageCircle, ArrowRight, ChevronRight, Sparkles, Clock, Building2, Shield } from "lucide-react";
+import { Globe, Plane, FileCheck, Heart, Users, MessageCircle, ArrowRight, ChevronRight, Sparkles, Building2, Shield } from "lucide-react";
+import { STATS } from "@/lib/copy/stats";
 import heroImage from "@/assets/hero-international-rehab.jpg";
 
 const fadeUp = {
@@ -20,9 +21,9 @@ const internationalServices = [
   { icon: Plane, title: "Arrival Assistance", description: "Some facilities offer airport pickup and arrival help — ask each facility what it provides." },
   { icon: FileCheck, title: "Visa Letters", description: "Facilities that accept international patients usually provide an admission letter for ESTA or B-2 applications." },
   { icon: Globe, title: "Multilingual Staff", description: "Some treatment teams speak multiple languages — check each listing and ask the facility." },
-  { icon: Heart, title: "Cultural Sensitivity", description: "Programmes respecting diverse backgrounds, dietary needs, and traditions." },
-  { icon: Users, title: "Family Support", description: "International family programmes and virtual sessions across time zones." },
-  { icon: MessageCircle, title: "24/7 Communication", description: "Support available across all time zones via phone, email, and secure chat." }
+  { icon: Heart, title: "Cultural Sensitivity", description: "Some programmes accommodate diverse backgrounds, dietary needs, and traditions — ask the facility." },
+  { icon: Users, title: "Family Support", description: "Some facilities offer family programmes and virtual sessions across time zones." },
+  { icon: MessageCircle, title: "Time-Zone Communication", description: "Ask each facility how it handles calls, email, and family updates across time zones." }
 ];
 
 const InternationalPatients = () => {
@@ -30,7 +31,7 @@ const InternationalPatients = () => {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "US Rehab for International Patients",
-    "description": "Specialized addiction treatment services for international patients seeking treatment in the United States.",
+    "description": "Directory of US addiction treatment facilities that accept international patients.",
     "provider": { "@type": "Organization", "name": "RehabLookup" },
     "areaServed": { "@type": "Country", "name": "United States" }
   };
@@ -39,7 +40,7 @@ const InternationalPatients = () => {
     <Layout>
       <SEO
         title="Rehab for International Patients | US Addiction Treatment for Foreigners"
-        description="Specialized US addiction treatment services for international patients. Visa support, travel coordination, multilingual staff, and culturally sensitive care."
+        description="Find US addiction treatment facilities that accept international patients, and learn what to ask about visas, travel, and multilingual staff."
         canonical="/us-rehab/international-patients"
         keywords={["rehab for foreigners USA", "international patient treatment", "US rehab for overseas patients"]}
         structuredData={schemaData}
@@ -60,11 +61,11 @@ const InternationalPatients = () => {
 
       <InternationalPageHero
         flag="🌍"
-        badge="Serving Clients from 50+ Countries"
+        badge="For Patients Outside the US"
         title="US Rehab for International Patients"
-        subtitle="World-Class Treatment, Global Accessibility"
+        subtitle="US Treatment Programs That Accept International Patients"
         description="Compare US addiction treatment facilities that accept international patients, and learn what to ask about visas, travel and aftercare before you contact them."
-        trustPoints={["1,000+ Vetted Facilities", "24-Hour Response", "100% Confidential"]}
+        trustPoints={["Programs that accept international patients", "Contact facilities directly", "Free to search"]}
         heroImage={heroImage}
         heroAlt="Panoramic view of luxury US rehab destinations for international patients"
       />
@@ -74,10 +75,10 @@ const InternationalPatients = () => {
         <div className="container px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center max-w-4xl mx-auto">
             {[
-              { icon: Globe, value: "50+", label: "Countries Served" },
-              { icon: Building2, value: "1,000+", label: "US Facilities" },
-              { icon: Clock, value: "24hr", label: "Response Time" },
-              { icon: Shield, value: "50+", label: "Countries Reached" },
+              { icon: Building2, value: STATS.facilities, label: "US Facility Listings" },
+              { icon: Globe, value: "Opt-in", label: "Facilities choose international intake" },
+              { icon: Shield, value: "SAMHSA", label: "Primary Data Source" },
+              { icon: Heart, value: "Free", label: "To Search & Compare" },
             ].map((s) => (
               <div key={s.label} className="px-1">
                 <div className="flex items-center justify-center gap-1.5 mb-0.5">
@@ -99,8 +100,8 @@ const InternationalPatients = () => {
         <div className="container mx-auto px-4 max-w-6xl">
           <motion.div {...fadeUp} transition={{ duration: 0.4 }} className="text-center mb-12">
             <p className="text-xs sm:text-sm font-semibold text-primary uppercase tracking-wide mb-2">International Services</p>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-3">Comprehensive Support for Global Clients</h2>
-            <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">End-to-end support for your treatment journey in America.</p>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-3">What to Ask Facilities About</h2>
+            <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">Services vary by facility. Check each listing and ask the facility directly.</p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {internationalServices.map((service, i) => (
@@ -132,7 +133,7 @@ const InternationalPatients = () => {
               { flag: "🇦🇪", region: "UAE & Middle East", desc: "Maximum discretion, Arabic support, luxury", href: "/us-rehab/uae-middle-east" },
               { flag: "🇪🇺", region: "Europe", desc: "ESTA for most EU nations, multilingual support", href: "/us-rehab/european-patients" },
               { flag: "🇦🇺", region: "Australia", desc: "ESTA visa-free, direct flights to California", href: "/us-rehab/australian-patients" },
-              { flag: "🌍", region: "All Other Countries", desc: "B-2 medical visa guidance, full coordination", href: "/international/apply" },
+              { flag: "🌍", region: "All Other Countries", desc: "B-2 medical visa guidance", href: "/international" },
             ].map((item, i) => (
               <motion.div key={item.region} {...fadeUp} transition={{ duration: 0.4, delay: i * 0.06 }}>
                 <Link to={item.href} className="group block p-5 bg-background rounded-xl border hover:border-primary/30 hover:shadow-lg transition-all h-full">
@@ -215,9 +216,9 @@ const InternationalPatients = () => {
                   <span>International Patients</span>
                 </div>
                 <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-3">Start Your US Treatment Journey</h2>
-                <p className="text-sm sm:text-base text-muted-foreground mb-8 max-w-xl mx-auto leading-relaxed">Our international team is ready to guide you through every step — from initial enquiry to admission and beyond.</p>
+                <p className="text-sm sm:text-base text-muted-foreground mb-8 max-w-xl mx-auto leading-relaxed">Search listings that accept international patients and contact facilities directly about admission, visa letters, and travel.</p>
                 <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground text-base px-8 py-6 shadow-lg shadow-accent/25">
-                  <Link to="/international/apply" className="flex items-center gap-2">Apply for Treatment <ArrowRight className="h-5 w-5" /></Link>
+                  <Link to="/search-results" className="flex items-center gap-2">Search Treatment Centers <ArrowRight className="h-5 w-5" /></Link>
                 </Button>
               </div>
             </div>

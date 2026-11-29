@@ -22,13 +22,15 @@ export default function BestInStatePage() {
     return bestInStateConfigs.find((s) => s.slug === stateSlug) || null;
   }, [stateSlug]);
 
-  const facilities = useMemo(() => {
-    if (!stateConfig) return [];
+  // `stateTotal` is the uncapped count of listings in the state; the
+  // rendered list is capped at 12, so the cap must never be shown as a total.
+  const { facilities, stateTotal } = useMemo(() => {
+    if (!stateConfig) return { facilities: [], stateTotal: 0 };
     const allFacilities = [...treatmentCenters, ...approvedFacilities];
     // Canonical state normalization (handles CA/California and DC).
     const scopeState = normalizeState(stateConfig.state);
 
-    return allFacilities
+    const sorted = allFacilities
       .filter((f) => normalizeState(f.state) === scopeState)
       .sort((a, b) => {
         const aPro = (a as { isPro?: boolean }).isPro ? 1 : 0;
@@ -39,8 +41,8 @@ export default function BestInStatePage() {
         const bScore = (b as { calculatedRankingScore?: number }).calculatedRankingScore || 0;
         if (bScore !== aScore) return bScore - aScore;
         return a.name.localeCompare(b.name);
-      })
-      .slice(0, 12);
+      });
+    return { facilities: sorted.slice(0, 12), stateTotal: sorted.length };
   }, [approvedFacilities, stateConfig]);
 
   const relatedCityLinks = useMemo(() => {
@@ -138,7 +140,7 @@ export default function BestInStatePage() {
       benefits={stateConfig.benefits}
       facilities={facilities}
       isLoading={isLoading}
-      facilityCount={facilities.length}
+      facilityCount={stateTotal}
       showMoreLink={`/rehab-centers/${stateConfig.slug}`}
       faqs={stateConfig.faqs}
       faqTreatmentType="Rehab Centers"

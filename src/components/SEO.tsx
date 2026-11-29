@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { fitTitle } from "@/lib/seo/pageTitle";
+import { fitDescription, fitTitle } from "@/lib/seo/pageTitle";
 import { resolveFacilitySlug, buildFacilityPath } from "@/lib/slugUtils";
 
 interface SEOProps {
@@ -158,7 +158,7 @@ export function SEO({
   const nextHref = buildPaginationUrl(nextUrl);
 
   const imageUrl = image.startsWith("http") ? image : `${SITE_URL}${image}`;
-  const truncatedDescription = description.length > 160 ? description.slice(0, 157) + "..." : description;
+  const truncatedDescription = fitDescription(description);
 
   // Base organization schema with comprehensive trust signals
   const organizationSchema = {

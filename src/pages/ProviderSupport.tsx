@@ -111,9 +111,13 @@ export default function ProviderSupport() {
     <>
     <Helmet>
       <title>Provider Support | RehabLookup</title>
-      <meta name="description" content="Get help with your RehabLookup provider account, billing, listings, and lead notifications. Contact our provider support team or browse our knowledge base." />
+      <meta name="description" content="Get help with your RehabLookup provider account, billing, listings, and inquiry notifications. Contact our provider support team or browse our knowledge base." />
       <link rel="canonical" href="https://rehablookup.com/provider-support" />
       <meta name="robots" content="index, follow" />
+      <meta property="og:title" content="Provider Support | RehabLookup" />
+      <meta property="og:description" content="Help with your RehabLookup provider account, billing and listings." />
+      <meta property="og:url" content="https://rehablookup.com/provider-support" />
+      <meta property="og:image" content="https://rehablookup.com/og-image.jpg" />
     </Helmet>
     <div className="flex min-h-screen flex-col bg-background">
       <Header />

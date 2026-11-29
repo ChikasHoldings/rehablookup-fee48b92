@@ -61,6 +61,11 @@ export const BANNED = [
   [/\bVerified listings\b/, "listings are not independently verified", { publicOnly: true }],
   [/proven (?:outcomes|track records)|curated network includes only/i, "unsupported outcome / curation claim", { publicOnly: true }],
   [/verified,\s+accredited programs/i, "listings are not independently verified", { publicOnly: true }],
+  // 2026-11-29 audit (owner: keep count, pricing and concierge removals).
+  [/\bVerified Centers\b/, "a total listing count is not a count of verified (claimed) listings"],
+  [/\b\d[\d,]*\+? Vetted (?:Facilities|treatment centers|centers)\b/i, "inflated vetted-facility count"],
+  [/never accept payment to rank/i, "Featured and Pro placements are paid"],
+  [/Avg\. Response Time|Beds Available/, "no response-time or bed-availability data exists"],
   [/Verified facilities receive \d/i, "unsupported verified-listing statistic"],
   [/Each accreditation is independently reviewed by our team/i, "accreditations are not independently reviewed"],
   [/The clinical team tailors the mix/i, "fabricated facility capability"],

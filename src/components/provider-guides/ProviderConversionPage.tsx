@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { fitTitle } from "@/lib/seo/pageTitle";
+import { fitDescription, fitTitle } from "@/lib/seo/pageTitle";
 import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { Helmet } from "react-helmet-async";
 import { BreadcrumbNav, BreadcrumbItem } from "@/components/seo/BreadcrumbNav";
@@ -57,12 +57,13 @@ export function ProviderConversionPage({
     <>
       <Helmet>
         <title>{fitTitle(metaTitle)}</title>
-        <meta name="description" content={metaDescription} />
+        <meta name="description" content={fitDescription(metaDescription)} />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="keywords" content={keywords.join(", ")} />
         <link rel="canonical" href={`https://rehablookup.com${canonical}`} />
         <meta property="og:title" content={metaTitle} />
-        <meta property="og:description" content={metaDescription} />
+        <meta property="og:description" content={fitDescription(metaDescription)} />
+        <meta property="og:image" content="https://rehablookup.com/og-image.jpg" />
         <meta property="og:url" content={`https://rehablookup.com${canonical}`} />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -168,7 +169,7 @@ export function ProviderConversionPage({
             <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">How It Works</h2>
             <div className="grid md:grid-cols-4 gap-6">
               {[
-                { step: "1", title: "List Your Facility", desc: "Claim or create your free profile. Add your services, insurance, photos, and specialties." },
+                { step: "1", title: "List Your Facility", desc: "Create your free profile in under 5 minutes. Add your services, insurance, photos, and specialties." },
                 { step: "2", title: "Appear in the Directory", desc: "Your listing appears in directory results families filter by location, level of care and insurance." },
                 { step: "3", title: "Receive Direct Inquiries", desc: "Families who choose your facility contact it directly through the details on your listing." },
                 { step: "4", title: "Respond to Families", desc: "Handle each inquiry with your own admissions process. RehabLookup does not coordinate admissions." },
@@ -194,7 +195,7 @@ export function ProviderConversionPage({
                 "Nationwide visibility for your treatment programs",
                 "No contracts, no setup fees, no monthly minimums",
                 "Families contact your facility directly — inquiries are not sold or resold",
-                "The verified badge confirms who manages the listing, not quality of care",
+                "Verification is earned independently of payment",
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3 p-4 bg-background rounded-lg border">
                   <CheckCircle className="h-5 w-5 text-accent shrink-0" />

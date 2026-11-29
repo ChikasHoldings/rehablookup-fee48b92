@@ -38,7 +38,7 @@ const QUESTIONS: QuestionCard[] = [
     iconColor: "text-primary",
     question: "Will my insurance cover this?",
     answer:
-      "Most major plans cover treatment by federal parity law — Aetna, BCBS, Cigna, UnitedHealthcare, Kaiser, and Medicaid in every state. Our team verifies your benefits at no cost.",
+      "Federal parity law requires most health plans, including Medicaid, to cover addiction treatment. Coverage varies by plan, so call your insurer and the facility to confirm your benefits.",
     cta: "Insurance carriers",
     href: "/insurance",
   },

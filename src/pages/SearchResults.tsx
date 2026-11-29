@@ -1723,12 +1723,12 @@ const SearchResults = () => {
                           <Shield className="h-5 w-5" />
                         </div>
                         <h3 className="font-semibold text-foreground text-base mb-1.5 group-hover:text-primary transition-colors">
-                          Verify your insurance
+                          Check your insurance
                         </h3>
                         <p className="text-sm text-muted-foreground leading-relaxed flex-1">
                           Most major plans cover addiction treatment by federal parity law.
-                          See which carriers we work with and check your specific benefits
-                          before you commit.
+                          Read our carrier guides, then check your specific benefits with
+                          your plan and the facility before you commit.
                         </p>
                         <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:gap-2 transition-all">
                           Check coverage
@@ -1787,9 +1787,9 @@ const SearchResults = () => {
                           Do you charge me to use this?
                         </dt>
                         <dd className="text-sm text-muted-foreground leading-relaxed pl-6">
-                          No. RehabLookup is free for seekers and families. We don't take
-                          placement fees to rank facilities higher in organic results.
-                          Featured Placements are clearly labeled when they appear.
+                          No. RehabLookup is free for seekers and families. Some placements
+                          are paid: Featured Placements are labeled as advertising, and Pro
+                          subscribers get priority placement on city and state pages.
                         </dd>
                       </div>
                       <div>

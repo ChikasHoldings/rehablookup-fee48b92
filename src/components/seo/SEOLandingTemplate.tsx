@@ -75,6 +75,10 @@ interface SEOLandingTemplateProps {
   })[];
   isLoading: boolean;
   facilityCount?: number;
+  /** Heading and note for the listings block when it shows a wider fallback
+   *  list (e.g. every program in the state because none names this insurer). */
+  listHeading?: string;
+  listNote?: string;
   showMoreLink?: string;
 
   // FAQs
@@ -126,6 +130,8 @@ export function SEOLandingTemplate({
   facilities,
   isLoading,
   facilityCount,
+  listHeading,
+  listNote,
   showMoreLink,
   faqs,
   faqTreatmentType,
@@ -289,7 +295,7 @@ export function SEOLandingTemplate({
             <div className="mt-5 grid grid-cols-2 md:grid-cols-3 gap-2 max-w-3xl">
               <LocationStatTile
                 size="sm"
-                label="Verified Centers"
+                label="Listed Programs"
                 value={isLoading ? "—" : (facilityCount ?? facilities.length).toLocaleString()}
                 icon={Building2}
               />
@@ -327,15 +333,15 @@ export function SEOLandingTemplate({
               <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 mb-2">
                 <Building2 className="h-4 w-4 text-primary" />
                 <span className="text-sm font-semibold text-primary">
-                  {facilityCount ?? facilities.length} Treatment Centers
+                  {listHeading ? facilities.length : (facilityCount ?? facilities.length)} Treatment Centers
                 </span>
               </div>
               <h2 className="text-xl md:text-2xl font-bold text-foreground">
-                {title}: listed facilities
+                {listHeading ?? `${title}: listed facilities`}
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Listings come from public treatment-locator records and the facilities themselves. Confirm
-                licensing, accreditation and programs directly with each facility.
+                {listNote ??
+                  "Listings come from public treatment-locator records and the facilities themselves. Confirm licensing, accreditation and programs directly with each facility."}
               </p>
             </div>
             {showMoreLink && displayFacilities.length > 0 && (
@@ -463,8 +469,8 @@ export function SEOLandingTemplate({
                     <Shield className="h-4 w-4 text-accent" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">Verify Insurance</p>
-                    <p className="text-xs text-muted-foreground truncate">Check your coverage</p>
+                    <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">Insurance Guide</p>
+                    <p className="text-xs text-muted-foreground truncate">Browse by insurance plan</p>
                   </div>
                 </Link>
                 <Link to="/search-results" className="flex items-center gap-3 rounded-xl border bg-card p-3 hover:border-primary/40 hover:shadow-sm transition-all group">
@@ -552,7 +558,7 @@ export function SEOLandingTemplate({
       {/* Mid-page inline intake — catches visitors who scrolled past the hero */}
       <section className="py-8 bg-muted/30">
         <div className="container max-w-2xl">
-          <p className="text-center text-sm font-semibold text-muted-foreground mb-4 uppercase tracking-wide">Get Personalized Help — Free &amp; Confidential</p>
+          <p className="text-center text-sm font-semibold text-muted-foreground mb-4 uppercase tracking-wide">Search the Directory — Free, No Account Needed</p>
           <InlineMiniSearch source="seo_landing_mid" defaultTreatment="" />
         </div>
       </section>
@@ -574,7 +580,7 @@ export function SEOLandingTemplate({
                 </Link>
               </Button>
               <Button asChild variant="hero-secondary" size="lg" className="border-white/30 text-white hover:bg-white/10">
-                <Link to="/insurance">Check Insurance Coverage</Link>
+                <Link to="/insurance">Browse by Insurance</Link>
               </Button>
             </div>
           </div>

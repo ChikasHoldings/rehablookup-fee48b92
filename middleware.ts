@@ -68,6 +68,7 @@ import { PRERENDERED_PATHS } from "./prerender-manifest.js";
 import { PROVIDER_ARTICLE_SLUGS, SPA_CATCHALL_PREFIXES, SPA_ROUTE_PATTERNS } from "./spa-routes.js";
 import { CRAWLER_REDIRECTS } from "./crawler-redirects.js";
 import { createRetiredMatcher } from "./src/lib/seo/retired.mjs";
+import { COUNTY_SLUG_ALIASES } from "./src/data/countySlugAliases.mjs";
 import { topCities } from "./src/data/seoPageConfig.js";
 
 export const config = {
@@ -134,7 +135,7 @@ const CRAWLER_UA =
 const HOME_SNAPSHOT_PATH = "/_crawler-home.html";
 
 // Pages that exist only as static HTML in public/ (no React route).
-const STATIC_ONLY_PAGES = new Set(["/notice-of-privacy-practices"]);
+const STATIC_ONLY_PAGES = new Set(["/notice-of-privacy-practices", "/site-index"]);
 
 // Social media crawlers that fetch OG/Twitter cards. Articles have
 // pre-rendered static HTML files at dist/resources/<slug>.html with correct
@@ -338,6 +339,16 @@ export default function middleware(request: Request): Response | Promise<Respons
   const bestCities = /^\/rehab-centers\/([a-z-]+)\/articles\/best-cities-in-([a-z-]+)-for-addiction-treatment\/?$/.exec(pathname);
   if (bestCities) {
     const target = new URL(`/rehab-centers/${bestCities[1]}/articles/best-cities-for-addiction-treatment-in-${bestCities[2]}`, url);
+    return new Response(null, { status: 301, headers: { Location: target.toString(), "Cache-Control": "public, max-age=3600" } });
+  }
+
+  // Short county slugs the app also resolves ("el-paso" for "el-paso-co") are
+  // the same page as the canonical slug: one 301, so only one URL is indexed.
+  const countyAlias = /^\/rehab-centers\/([a-z-]+)\/county\/([a-z0-9-]+)\/?$/.exec(pathname);
+  const countyCanonical = countyAlias && COUNTY_SLUG_ALIASES[`${countyAlias[1]}/${countyAlias[2]}`];
+  if (countyCanonical) {
+    const target = new URL(`/rehab-centers/${countyAlias[1]}/county/${countyCanonical}`, url);
+    target.search = url.search;
     return new Response(null, { status: 301, headers: { Location: target.toString(), "Cache-Control": "public, max-age=3600" } });
   }
 

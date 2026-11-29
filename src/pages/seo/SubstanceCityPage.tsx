@@ -181,21 +181,21 @@ export default function SubstanceCityPage() {
         },
         {
           heading: `Verified Facilities in ${cityName}`,
-          content: `Listings show state licensing, accreditation and clinical credential details when a facility reports them; confirm them with the facility or the issuing authority. Organic directory position is determined independently and is never purchased.`,
+          content: `Listings show state licensing, accreditation and clinical credential details when a facility reports them; confirm them with the facility or the issuing authority. Featured placements are paid advertising and are labelled; Pro subscribers get priority placement.`,
         },
       ]}
       whatToExpect={[
-        `Free, confidential phone or web assessment with a licensed clinician`,
-        `Insurance benefits verified before any commitment — no surprises`,
-        `Custom ${substance.conditionName.toLowerCase()} treatment plan within 24-48 hours`,
-        `Medically-supervised detox if needed, with 24/7 nursing`,
+        `An intake assessment with the facility you contact`,
+        `Ask the facility to check your insurance benefits before admission`,
+        `A ${substance.conditionName.toLowerCase()} treatment plan based on that assessment`,
+        `Medically-supervised detox first if clinically indicated`,
         `Therapy, group support, and family programming through the stay`,
-        `Aftercare plan + sober living referrals built into discharge`,
+        `Ask about aftercare and sober living referrals at discharge`,
       ]}
       benefits={[
-        `Licensed, accredited ${cityName} facilities only — no lead-broker listings`,
-        `Programs verified for evidence-based ${substance.conditionName.toLowerCase()} treatment`,
-        `Insurance accepted: most private plans, Medicaid, Medicare, TRICARE`,
+        `Listings sourced from SAMHSA's public treatment locator and facility updates`,
+        `Compare ${cityName} programs side by side, free`,
+        `Insurance shown as listed by each facility`,
         `Specialized tracks for ${substance.conditionName.toLowerCase()} including MAT where clinically indicated`,
         `Dual-diagnosis support for co-occurring mental health conditions`,
         `Continuing-care planning and alumni community for long-term recovery`,
@@ -212,7 +212,7 @@ export default function SubstanceCityPage() {
       showTreatmentLinks
       showInsuranceLinks
       ctaTitle={`Get ${substance.title} Help in ${cityName}`}
-      ctaSubtitle={`Our team matches you with the best ${substance.conditionName.toLowerCase()} programs in ${cityName}. Free. Confidential. No obligation.`}
+      ctaSubtitle={`Search and compare listed ${substance.conditionName.toLowerCase()} programs in ${cityName}, then contact facilities directly. Free, no account needed.`}
     >
       <SmartInternalLinks
         pageType="city"

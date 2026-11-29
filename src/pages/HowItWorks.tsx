@@ -79,13 +79,13 @@ const benefits = [
   },
   {
     icon: Heart,
-    title: "Compassionate Support",
-    description: "Our team understands the challenges of finding treatment and provides judgment-free guidance.",
+    title: "Help Using the Site",
+    description: "Our support line answers questions about using the directory. For admissions, contact facilities directly.",
   },
   {
     icon: Clock,
-    title: "24/7 Availability",
-    description: "Help is available around the clock for urgent situations and immediate assistance.",
+    title: "Crisis Resources",
+    description: "In an emergency, call 911. For crisis support, call or text 988, available 24/7.",
   },
   {
     icon: Users,
@@ -131,7 +131,7 @@ const HowItWorks = () => {
                 "@type": "HowToStep",
                 "position": 3,
                 "name": "Connect Directly",
-                "text": "Contact treatment centers directly through our platform or speak with our specialists who can help guide you to the right program.",
+                "text": "Contact treatment centers directly — call their published admissions line, visit their website, or send an inquiry through the listing.",
                 "url": "https://rehablookup.com/how-it-works#step-3"
               }
             ]
@@ -365,7 +365,7 @@ const HowItWorks = () => {
                   Ready to Get Started?
                 </h2>
                 <p className="text-muted-foreground text-sm md:text-base max-w-md">
-                  Take the first step toward recovery. Search our directory or speak with a specialist.
+                  Take the first step toward recovery. Search our directory and contact facilities directly.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-center gap-3">

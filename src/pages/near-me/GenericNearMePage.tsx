@@ -13,6 +13,7 @@ import { ConversionSection } from "@/components/seo/ConversionSection";
 import { LandingFeaturedSection } from "@/components/featured/LandingFeaturedSection";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { consolidatedHref } from "@/lib/seo/consolidatedLinks";
 import {
   InternalLinkingSection,
   treatmentTypeLinks,
@@ -506,7 +507,7 @@ export default function GenericNearMePage({ configSlug }: GenericNearMePageProps
               {statesData.slice(0, 20).map((state) => (
                 <Link
                   key={state.slug}
-                  to={`/${config.slug}/${state.slug}`}
+                  to={consolidatedHref(`/${config.slug}/${state.slug}`)}
                   className="group flex items-center gap-2.5 rounded-xl border bg-background p-3 transition-all hover:border-primary/40 hover:bg-primary/5 hover:shadow-md"
                 >
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-xs font-bold text-emerald-700 transition-colors group-hover:bg-emerald-500/15">

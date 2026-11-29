@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { MapPin, Clock, Shield, Heart, Building2, ArrowRight } from "lucide-react";
+import { MapPin, Heart, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface LocalSignalsSectionProps {
@@ -20,7 +20,6 @@ interface LocalSignalsSectionProps {
 export function LocalSignalsSection({
   location,
   nearbyAreas = [],
-  localStats,
   treatmentType,
 }: LocalSignalsSectionProps) {
   const locationName = location.city 
@@ -30,45 +29,10 @@ export function LocalSignalsSection({
   return (
     <section className="py-12 md:py-16 bg-gradient-to-b from-muted/40 to-background">
       <div className="container">
-        {/* Stats Bar */}
-        {localStats && (
-          <div className="grid gap-4 sm:grid-cols-3 mb-10 md:mb-12">
-            {localStats.avgResponseTime && (
-              <div className="flex items-center gap-4 p-5 rounded-xl bg-background border shadow-sm">
-                <div className="flex items-center justify-center h-11 w-11 rounded-lg bg-primary/10 shrink-0">
-                  <Clock className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <div className="text-lg font-bold text-foreground tabular-nums">{localStats.avgResponseTime}</div>
-                  <div className="text-sm text-muted-foreground">Avg. Response Time</div>
-                </div>
-              </div>
-            )}
-            {localStats.insuranceAcceptance && (
-              <div className="flex items-center gap-4 p-5 rounded-xl bg-background border shadow-sm">
-                <div className="flex items-center justify-center h-11 w-11 rounded-lg bg-primary/10 shrink-0">
-                  <Shield className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <div className="text-lg font-bold text-foreground tabular-nums">{localStats.insuranceAcceptance}%</div>
-                  <div className="text-sm text-muted-foreground">Accept Insurance</div>
-                </div>
-              </div>
-            )}
-            {localStats.availableBeds && (
-              <div className="flex items-center gap-4 p-5 rounded-xl bg-background border shadow-sm">
-                <div className="flex items-center justify-center h-11 w-11 rounded-lg bg-primary/10 shrink-0">
-                  <Building2 className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <div className="text-lg font-bold text-foreground tabular-nums">{localStats.availableBeds}</div>
-                  <div className="text-sm text-muted-foreground">Beds Available</div>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
+        {/* The former stats bar (response time, % accepting insurance, beds
+            available) showed figures each page hard-coded, not data. The
+            directory has no availability or response-time data, so it is gone;
+            `localStats` is accepted for compatibility and ignored. */}
         <div className="grid gap-10 lg:grid-cols-5">
           {/* Local Availability - takes more space */}
           <div className="lg:col-span-3">
@@ -76,8 +40,8 @@ export function LocalSignalsSection({
               Treatment Availability in {locationName}
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6 max-w-2xl">
-              Get connected with verified {treatmentType?.toLowerCase() || "addiction treatment"} centers 
-              near you. Our network includes facilities with immediate availability.
+              Find {treatmentType?.toLowerCase() || "addiction treatment"} centers near you, including verified
+              listings managed by their facilities. Our network includes facilities with immediate availability.
             </p>
 
             <Link to="/search-results">

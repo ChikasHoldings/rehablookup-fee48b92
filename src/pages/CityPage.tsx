@@ -347,7 +347,7 @@ const CityPage = () => {
         <div className="container py-4">
           <div className="grid grid-cols-2 gap-2">
             <LocationStatTile
-              label="Verified"
+              label="Listed"
               value={isLoading ? "—" : cityCenters.length.toLocaleString()}
               icon={Building2}
               compact
@@ -438,7 +438,7 @@ const CityPage = () => {
               <Building2 className="mx-auto h-12 w-12 text-muted-foreground/40" />
               <h3 className="mt-4 text-lg font-semibold">No Facilities Listed Yet in {cityData.name}</h3>
               <p className="mt-2 text-muted-foreground max-w-md mx-auto">
-                We're actively adding treatment centers. In the meantime, explore treatment options across {stateData.name} or get personalized help.
+                We're actively adding treatment centers. In the meantime, explore treatment options across {stateData.name} or search the full directory.
               </p>
               <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link to={`/rehab-centers/${stateData.slug}`}>
@@ -706,7 +706,7 @@ const CityPage = () => {
                     to="/insurance"
                     className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
                   >
-                    Verify insurance coverage <ArrowRight className="h-3.5 w-3.5" />
+                    Insurance guide <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
@@ -861,8 +861,8 @@ const CityPage = () => {
               Need Help Finding Treatment in {cityData.name}?
             </h2>
             <p className="mb-6 text-muted-foreground max-w-xl mx-auto">
-              Our team can help you find the right treatment center based on your specific needs, 
-              insurance coverage, and preferences.
+              Search and compare listed programs by care level, services and the insurance each
+              facility lists, then contact facilities directly.
             </p>
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link to="/search-results">

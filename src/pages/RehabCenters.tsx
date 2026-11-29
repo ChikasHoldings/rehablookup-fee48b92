@@ -259,7 +259,7 @@ const RehabCenters = () => {
   const faqItems = [
     {
       question: "How do I find the right treatment center?",
-      answer: "Start by considering your specific needs: the type of addiction, preferred location, insurance coverage, and treatment approach. Our search tools help filter centers by these criteria. You can also contact our specialists for personalized recommendations."
+      answer: "Start by considering your specific needs: the type of addiction, preferred location, insurance coverage, and treatment approach. Our search tools help filter listed centers by these criteria, and you contact the facilities directly."
     },
     {
       question: "What types of treatment programs are available?",
@@ -431,8 +431,8 @@ const RehabCenters = () => {
           <div className="mt-5 grid grid-cols-3 gap-2 max-w-2xl mx-auto">
             <LocationStatTile
               size="sm"
-              label="Verified Centers"
-              value={`${allCenters.length.toLocaleString()}+`}
+              label="Listed Programs"
+              value={allCenters.length.toLocaleString()}
               icon={Building2}
             />
             <LocationStatTile
@@ -465,7 +465,7 @@ const RehabCenters = () => {
                 Featured and Listed Programs
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                Highly rated treatment centers trusted by thousands
+                Featured placements are paid and labelled as such
               </p>
             </div>
             <Link 
@@ -1106,17 +1106,10 @@ const RehabCenters = () => {
                 <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-background to-secondary/50">
                   <img 
                     src={supportSpecialistImg} 
-                    alt="Support specialist ready to help" 
+                    alt="" 
                     className="w-full h-full object-cover object-top scale-110"
                   />
                 </div>
-              </div>
-              <div className="absolute bottom-0 right-0 flex items-center gap-1 rounded-full bg-card px-2 py-0.5 shadow-sm border border-border">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                </span>
-                <span className="text-xs font-medium text-foreground">Online</span>
               </div>
             </div>
             
@@ -1125,7 +1118,7 @@ const RehabCenters = () => {
                 Need Help Finding the Right Center?
               </h2>
               <p className="text-muted-foreground text-sm max-w-md">
-                Our specialists provide free, confidential guidance on treatment options.
+                Search and compare listed programs, then contact facilities directly. For free, confidential referrals, call the SAMHSA National Helpline at 1-800-662-4357.
               </p>
             </div>
             

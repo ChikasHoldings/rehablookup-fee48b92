@@ -30,8 +30,8 @@ interface NearMeHeroProps {
  *   2. PULSING live-location dot in the eyebrow chip. Subtle, but
  *      reinforces the live / right-now intent that distinguishes
  *      near-me from the other location archetypes.
- *   3. Stat strip emphasises NEARBY signals (Centers Nearby, Same-Day
- *      Admit, States Covered) rather than location-static metrics.
+ *   3. Stat strip: the real count of listed programs passed in,
+ *      same-day admission and credentials.
  *
  * Hero footprint is intentionally smaller than the State hero
  * (py-6 md:py-8) — State remains the network centerpiece.
@@ -123,8 +123,8 @@ export function NearMeHero({
         <div className="mt-5 hidden md:grid grid-cols-3 gap-2 max-w-3xl">
           <LocationStatTile
             size="sm"
-            label={facilityCount > 0 ? "Centers Nearby" : "Growing Network"}
-            value={facilityCount > 0 ? `${facilityCount}+` : "Live"}
+            label={facilityCount > 0 ? "Listed Programs" : "Search"}
+            value={facilityCount > 0 ? facilityCount.toLocaleString() : "Nationwide"}
             icon={Building2}
           />
           <LocationStatTile

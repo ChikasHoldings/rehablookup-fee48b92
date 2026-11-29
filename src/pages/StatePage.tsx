@@ -320,8 +320,8 @@ const StatePage = () => {
                 return (
                   <>
                     <StatTile
-                      label="SAMHSA Licensed"
-                      value={s.samhsaFacilities.toLocaleString() + "+"}
+                      label="Statewide (SAMHSA)"
+                      value={"~" + s.samhsaFacilities.toLocaleString()}
                       icon={Shield}
                     />
                     <StatTile
@@ -789,7 +789,7 @@ const StatePage = () => {
                 to="/insurance"
                 className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
               >
-                Verify coverage <ArrowRight className="h-3.5 w-3.5" />
+                Insurance guide <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
@@ -887,6 +887,7 @@ const StatePage = () => {
           { title: `Outpatient Programs in ${stateData.name}`, href: `/treatment-types/outpatient-programs/${stateData.slug}` },
           { title: `Dual Diagnosis in ${stateData.name}`, href: `/treatment-types/dual-diagnosis-treatment/${stateData.slug}` },
           { title: `Medication-Assisted Treatment in ${stateData.name}`, href: `/treatment-types/medication-assisted-treatment/${stateData.slug}` },
+          { title: `Best Rehab Centers in ${stateData.name}`, href: `/best-rehab-centers-in-${stateData.slug}` },
         ]}
         locationLinks={[
           ...counties.slice(0, 4).map(county => ({
@@ -916,8 +917,8 @@ const StatePage = () => {
               Ready to Start Your Recovery Journey?
             </h2>
             <p className="mb-6 text-muted-foreground max-w-xl mx-auto">
-              Our team can help you find the right treatment center in {stateData.name}. 
-              Get personalized recommendations based on your needs.
+              Search and compare listed programs in {stateData.name}, then contact
+              facilities directly. Free, no account needed.
             </p>
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link to="/search-results">

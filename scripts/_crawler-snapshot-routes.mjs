@@ -7,10 +7,11 @@
  * routes selected here, scripts/render-crawler-snapshots.mjs replaces the
  * generator HTML with the SPA's own rendered document.
  *
- * Selection = advertised in the build's sitemaps AND in a retained template
- * family (SEO_REMOVAL_PLAN.md "keep and improve" families, plus hubs, guides,
- * articles and static content pages). Families proposed for removal are not
- * rendered: they keep their generator HTML until the owner decides on them.
+ * Selection = advertised in the build's sitemaps AND in a template family
+ * below. Since 2026-11-29 every family still in the sitemaps is snapshotted
+ * (the owner kept best-in-state, near-me, insurer × state and /us-rehab pages
+ * and asked for them to be built properly), so crawlers no longer get the
+ * thinner generator HTML for any advertised page.
  */
 
 /** Ordered: the first matching family wins. */
@@ -21,11 +22,18 @@ export const SNAPSHOT_FAMILIES = [
   ["state_article", /^\/rehab-centers\/[a-z-]+\/articles\/[a-z0-9-]+$/],
   ["city_hub", /^\/rehab-centers\/[a-z-]+\/(?!county$|articles$)[a-z0-9-]+$/],
   ["treatment_type", /^\/treatment-types(\/[a-z0-9-]+){0,3}$/],
-  ["insurance_gov_state", /^\/insurance\/(medicaid|medicare|tricare)-rehab\/[a-z-]+$/],
+  // Every insurer × state page (2026-11-29, owner: "keep and build"): the SPA
+  // lists the insurer's matches, or the state's programs labelled as such.
+  ["insurance_state", /^\/insurance\/[a-z0-9-]+\/[a-z-]+$/],
   ["insurance_hub", /^\/insurance(\/[a-z0-9-]+)?$/],
   ["provider_guide", /^\/provider-guides(\/[a-z0-9-]+)?$/],
   ["resource", /^\/resources(\/category)?(\/[a-z0-9-]+)?$/],
   ["facility_profile", /^\/center\/[a-z0-9-]+$/],
+  // 2026-11-29 audit (owner: keep and build): these served thin generator HTML.
+  ["best_in_state", /^\/best-rehab-centers-in-[a-z-]+$/],
+  ["near_me", /^\/[a-z0-9-]+-near-me$/],
+  ["us_rehab", /^\/us-rehab\/[a-z0-9-]+$/],
+  ["provider_resources", /^\/providers\/resources$/],
   // Single-segment content and static pages. Programmatic families are
   // excluded below (near-me, city combos, provider-city landings).
   ["content_static", /^\/[a-z0-9-]+$/],
@@ -33,8 +41,11 @@ export const SNAPSHOT_FAMILIES = [
 
 /** Families proposed for removal or consolidation: never snapshotted. */
 export const EXCLUDE = [
-  /-near-me(\/|$)/,
-  /^\/[a-z0-9-]+-in-[a-z0-9-]+$/, // /{prefix}-in-{city} city combos
+  // Near-me state/county/city variants and /{prefix}-in-{city} combos are
+  // retired (410/301) and never in a sitemap; national near-me pages and
+  // content pages with "-in-" in the slug are snapshotted.
+  /-near-me\//,
+  /^\/site-index$/, // static HTML sitemap (scripts/generate-site-index.mjs), no React route
   /^\/rehab-marketing(\/|$)/,
   /^\/(detox-centers|medicaid-rehab|medicare-rehab)\//,
   /^\/insurance\/[^/]+\/[^/]+\/(county|city)\//,

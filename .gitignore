@@ -45,3 +45,4 @@ blob-report/
 
 # Build-time facility manifest (see scripts/_facility-data.mjs) — ephemeral
 .tmp/
+public/site-index.html

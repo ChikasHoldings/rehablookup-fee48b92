@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import { consolidatedHref } from "@/lib/seo/consolidatedLinks";
 import { Layout } from "@/components/layout/Layout";
 import { SEO, generateNearMeSchema } from "@/components/SEO";
 import { shouldEmitFAQSchema } from "@/utils/seoPageValidator";
@@ -267,7 +268,7 @@ export default function SubstanceRehabNearMe({ configSlug }: SubstanceRehabNearM
               {statesData.slice(0, 20).map((state) => (
                 <Link
                   key={state.slug}
-                  to={`/${config.slug}/${state.slug}`}
+                  to={consolidatedHref(`/${config.slug}/${state.slug}`)}
                   className="flex items-center gap-2 p-3 rounded-lg bg-background border hover:border-primary hover:bg-primary/5 transition-all group"
                 >
                   <MapPin className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
