@@ -35,8 +35,6 @@ import {
   ArrowRight,
   CheckCircle,
   Shield,
-  Clock,
-  Star,
   Heart,
   ChevronDown,
   HelpCircle,
@@ -278,7 +276,7 @@ const StatePage = () => {
                 Rehab Centers in {stateData.name}
               </h1>
               <p className="mt-3 text-base text-white/80 md:text-lg max-w-xl">
-                Compare verified addiction treatment programs across {stateData.cities.length} {stateData.name} cities. Filter by care level, insurance, and city.
+                Compare listed addiction treatment programs across {stateData.cities.length} {stateData.name} cities. Filter by care level, insurance, and city.
               </p>
               <div className="mt-6 flex flex-col sm:flex-row gap-3">
                 <Link to="/search-results">
@@ -320,8 +318,8 @@ const StatePage = () => {
                 return (
                   <>
                     <StatTile
-                      label="SAMHSA Licensed"
-                      value={s.samhsaFacilities.toLocaleString() + "+"}
+                      label="Statewide (SAMHSA)"
+                      value={"~" + s.samhsaFacilities.toLocaleString()}
                       icon={Shield}
                     />
                     <StatTile
@@ -475,10 +473,10 @@ const StatePage = () => {
         <div className="container">
           <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
             {[
-              { icon: Shield, title: "Verified Facilities", sub: "Credentials checked" },
-              { icon: Clock, title: "24/7 Support", sub: "Always available" },
-              { icon: Star, title: "Quality Care", sub: "Accredited programs" },
-              { icon: CheckCircle, title: "Insurance Accepted", sub: "Most major plans" },
+              { icon: Search, title: "Free to Search", sub: "No account needed" },
+              { icon: Building2, title: "Compare Side by Side", sub: "Programs and services" },
+              { icon: CheckCircle, title: "Insurance", sub: "Listed by each facility" },
+              { icon: Shield, title: "Source", sub: "SAMHSA locator + facility updates" },
             ].map((item) => (
               <div
                 key={item.title}
@@ -722,22 +720,22 @@ const StatePage = () => {
 
               {/* Three premium pillars — replaces the 6-tile "How to
                   Choose" grid. Each pillar pairs an icon with the one
-                  thing seekers should verify. */}
+                  thing seekers should ask each facility about. */}
               <div className="mt-6 grid gap-3 sm:grid-cols-3 border-t pt-6">
                 {[
                   {
                     icon: Shield,
-                    title: "Accredited",
+                    title: "Ask About Accreditation",
                     desc: "Joint Commission or CARF",
                   },
                   {
                     icon: Stethoscope,
-                    title: "Evidence-Based",
+                    title: "Ask About Therapies",
                     desc: "CBT, DBT, MAT therapies",
                   },
                   {
                     icon: Heart,
-                    title: "Aftercare",
+                    title: "Ask About Aftercare",
                     desc: "Alumni + ongoing support",
                   },
                 ].map((p) => (
@@ -765,7 +763,7 @@ const StatePage = () => {
                 </h2>
               </div>
               <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-                Most {stateData.abbreviation} facilities accept major insurance under the ACA and Mental Health Parity.
+                Each facility lists the insurance it accepts. Confirm coverage with the facility and your insurer.
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {[
@@ -789,7 +787,7 @@ const StatePage = () => {
                 to="/insurance"
                 className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
               >
-                Verify coverage <ArrowRight className="h-3.5 w-3.5" />
+                Insurance guide <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
@@ -887,6 +885,7 @@ const StatePage = () => {
           { title: `Outpatient Programs in ${stateData.name}`, href: `/treatment-types/outpatient-programs/${stateData.slug}` },
           { title: `Dual Diagnosis in ${stateData.name}`, href: `/treatment-types/dual-diagnosis-treatment/${stateData.slug}` },
           { title: `Medication-Assisted Treatment in ${stateData.name}`, href: `/treatment-types/medication-assisted-treatment/${stateData.slug}` },
+          { title: `Best Rehab Centers in ${stateData.name}`, href: `/best-rehab-centers-in-${stateData.slug}` },
         ]}
         locationLinks={[
           ...counties.slice(0, 4).map(county => ({
@@ -916,8 +915,8 @@ const StatePage = () => {
               Ready to Start Your Recovery Journey?
             </h2>
             <p className="mb-6 text-muted-foreground max-w-xl mx-auto">
-              Our team can help you find the right treatment center in {stateData.name}. 
-              Get personalized recommendations based on your needs.
+              Search and compare listed programs in {stateData.name}, then contact
+              facilities directly. Free, no account needed.
             </p>
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link to="/search-results">

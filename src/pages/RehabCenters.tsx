@@ -19,7 +19,6 @@ import {
   Heart, 
   MapPin, 
   Phone,
-  Star,
   Shield,
   Clock,
   ChevronRight,
@@ -259,7 +258,7 @@ const RehabCenters = () => {
   const faqItems = [
     {
       question: "How do I find the right treatment center?",
-      answer: "Start by considering your specific needs: the type of addiction, preferred location, insurance coverage, and treatment approach. Our search tools help filter centers by these criteria. You can also contact our specialists for personalized recommendations."
+      answer: "Start by considering your specific needs: the type of addiction, preferred location, insurance coverage, and treatment approach. Our search tools help filter listed centers by these criteria, and you contact the facilities directly."
     },
     {
       question: "What types of treatment programs are available?",
@@ -275,7 +274,7 @@ const RehabCenters = () => {
     },
     {
       question: "Are the treatment centers verified?",
-      answer: "Yes, we verify state licensing, accreditation from organizations like The Joint Commission or CARF, and confirm that facilities meet quality standards. Look for the verified badge on center profiles."
+      answer: "No. RehabLookup does not independently verify licensing, accreditation, quality of care or insurance acceptance. Most listings come from SAMHSA's public treatment locator (FindTreatment.gov), and facilities can claim and update their listing. The verified badge only means the person managing a listing proved they represent that facility. Confirm licensing and accreditation with the facility or the issuing body."
     }
   ];
 
@@ -304,7 +303,7 @@ const RehabCenters = () => {
 
   const descSegments: string[] = [];
   descSegments.push(
-    `Browse ${browseFiltered.length} verified addiction treatment centers${
+    `Browse ${browseFiltered.length} listed addiction treatment centers${
       browseTreatmentLabel ? ` offering ${browseTreatmentLabel.toLowerCase()}` : ""
     }${browseInsuranceLabel ? ` that accept ${browseInsuranceLabel}` : ""}.`,
   );
@@ -415,7 +414,7 @@ const RehabCenters = () => {
               Find Treatment Centers
             </h1>
             <p className="mt-2 text-sm md:text-base text-white/85 max-w-lg mx-auto">
-              Search verified addiction treatment centers nationwide. Filter by city, treatment, or insurance.
+              Search listed addiction treatment centers nationwide. Filter by city, treatment, or insurance.
             </p>
           </div>
 
@@ -431,21 +430,21 @@ const RehabCenters = () => {
           <div className="mt-5 grid grid-cols-3 gap-2 max-w-2xl mx-auto">
             <LocationStatTile
               size="sm"
-              label="Verified Centers"
-              value={`${allCenters.length.toLocaleString()}+`}
+              label="Listed Programs"
+              value={allCenters.length.toLocaleString()}
               icon={Building2}
             />
             <LocationStatTile
               size="sm"
-              label="Credentials"
-              value="Verified"
+              label="Insurance"
+              value="Listed by facility"
               icon={Shield}
             />
             <LocationStatTile
               size="sm"
-              label="Reviews"
-              value="Real"
-              icon={Star}
+              label="Cost to Search"
+              value="Free"
+              icon={Search}
             />
           </div>
         </div>
@@ -465,7 +464,7 @@ const RehabCenters = () => {
                 Featured and Listed Programs
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                Highly rated treatment centers trusted by thousands
+                Featured placements are paid and labelled as such
               </p>
             </div>
             <Link 
@@ -639,7 +638,7 @@ const RehabCenters = () => {
                 Browse All Rehab Centers
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                Narrow by treatment type or insurance — page through every verified facility.
+                Narrow by treatment type or insurance — page through every listed facility.
               </p>
             </div>
             <p
@@ -772,9 +771,9 @@ const RehabCenters = () => {
                   yet
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground max-w-xl mx-auto">
-                  This combination is rare in our verified directory. Try one of the
+                  This combination is rare in our directory. Try one of the
                   options below — or widen the search and compare
-                  with vetted centers nationwide, free.
+                  listed centers nationwide, free.
                 </p>
 
                 {/* Prominent contact CTA — surfaced inside the empty card so the
@@ -1106,17 +1105,10 @@ const RehabCenters = () => {
                 <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-background to-secondary/50">
                   <img 
                     src={supportSpecialistImg} 
-                    alt="Support specialist ready to help" 
+                    alt="" 
                     className="w-full h-full object-cover object-top scale-110"
                   />
                 </div>
-              </div>
-              <div className="absolute bottom-0 right-0 flex items-center gap-1 rounded-full bg-card px-2 py-0.5 shadow-sm border border-border">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                </span>
-                <span className="text-xs font-medium text-foreground">Online</span>
               </div>
             </div>
             
@@ -1125,7 +1117,7 @@ const RehabCenters = () => {
                 Need Help Finding the Right Center?
               </h2>
               <p className="text-muted-foreground text-sm max-w-md">
-                Our specialists provide free, confidential guidance on treatment options.
+                Search and compare listed programs, then contact facilities directly. For free, confidential referrals, call the SAMHSA National Helpline at 1-800-662-4357.
               </p>
             </div>
             

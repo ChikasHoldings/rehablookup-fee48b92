@@ -68,7 +68,7 @@ const getCityFAQs = (cityName: string, stateName: string, stateAbbrev: string, f
   },
   {
     question: `How much does rehab cost in ${cityName}?`,
-    answer: `Rehab costs in ${cityName}, ${stateAbbrev} vary by program type. Outpatient programs typically cost $1,000-$10,000 for 3 months, while intensive outpatient (IOP) runs $3,000-$15,000. Residential inpatient treatment ranges from $6,000-$60,000+ for 30 days depending on amenities. Most facilities accept insurance, which can significantly reduce out-of-pocket costs.`
+    answer: `Rehab costs in ${cityName}, ${stateAbbrev} vary by program type. Outpatient programs typically cost $1,000-$10,000 for 3 months, while intensive outpatient (IOP) runs $3,000-$15,000. Residential inpatient treatment ranges from $6,000-$60,000+ for 30 days depending on amenities. Many facilities accept insurance, which can reduce out-of-pocket costs; confirm coverage with the facility and your insurer.`
   },
   {
     question: `Does insurance cover rehab in ${cityName}, ${stateAbbrev}?`,
@@ -306,7 +306,7 @@ const CityPage = () => {
             ) : (
               <LocationStatTile size="sm" label="Coverage" value={stateData.abbreviation} icon={MapPin} />
             )}
-            <LocationStatTile size="sm" label="Insurance" value="Most plans" icon={Shield} />
+            <LocationStatTile size="sm" label="Insurance" value="Listed by facility" icon={Shield} />
           </div>
         </div>
 
@@ -347,7 +347,7 @@ const CityPage = () => {
         <div className="container py-4">
           <div className="grid grid-cols-2 gap-2">
             <LocationStatTile
-              label="Verified"
+              label="Listed"
               value={isLoading ? "—" : cityCenters.length.toLocaleString()}
               icon={Building2}
               compact
@@ -438,7 +438,7 @@ const CityPage = () => {
               <Building2 className="mx-auto h-12 w-12 text-muted-foreground/40" />
               <h3 className="mt-4 text-lg font-semibold">No Facilities Listed Yet in {cityData.name}</h3>
               <p className="mt-2 text-muted-foreground max-w-md mx-auto">
-                We're actively adding treatment centers. In the meantime, explore treatment options across {stateData.name} or get personalized help.
+                We're actively adding treatment centers. In the meantime, explore treatment options across {stateData.name} or search the full directory.
               </p>
               <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link to={`/rehab-centers/${stateData.slug}`}>
@@ -461,10 +461,10 @@ const CityPage = () => {
         <div className="container">
           <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
             {[
-              { icon: Shield, title: "Verified Facilities", sub: "Credentials checked" },
-              { icon: Clock, title: "Same-Day Admit", sub: "Many programs" },
-              { icon: Heart, title: "Compassionate Care", sub: "Recovery-focused" },
-              { icon: CheckCircle, title: "Insurance Accepted", sub: "Most major plans" },
+              { icon: Search, title: "Free to Search", sub: "No account needed" },
+              { icon: Building2, title: "Compare Side by Side", sub: "Programs and services" },
+              { icon: CheckCircle, title: "Insurance", sub: "Listed by each facility" },
+              { icon: Shield, title: "Source", sub: "SAMHSA locator + facility updates" },
             ].map((item) => (
               <div
                 key={item.title}
@@ -706,7 +706,7 @@ const CityPage = () => {
                     to="/insurance"
                     className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
                   >
-                    Verify insurance coverage <ArrowRight className="h-3.5 w-3.5" />
+                    Insurance guide <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
@@ -861,8 +861,8 @@ const CityPage = () => {
               Need Help Finding Treatment in {cityData.name}?
             </h2>
             <p className="mb-6 text-muted-foreground max-w-xl mx-auto">
-              Our team can help you find the right treatment center based on your specific needs, 
-              insurance coverage, and preferences.
+              Search and compare listed programs by care level, services and the insurance each
+              facility lists, then contact facilities directly.
             </p>
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link to="/search-results">

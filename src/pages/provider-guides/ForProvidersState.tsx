@@ -212,7 +212,7 @@ export default function ForProvidersState() {
             <div className="grid md:grid-cols-3 gap-6">
               {[
                 { step: "1", title: "Sign Up Free", desc: "Create your account and add your facility details, photos, and programs." },
-                { step: "2", title: "Get Verified", desc: "Our team reviews your listing for licensing and quality standards." },
+                { step: "2", title: "Get Verified", desc: "Prove you represent the facility with a work email on its domain, a code sent to its phone, or a document our team reviews." },
                 { step: "3", title: "Start Connecting", desc: `Receive exclusive inquiries from ${state.name} families seeking care.` },
               ].map((item) => (
                 <div key={item.step} className="text-center">

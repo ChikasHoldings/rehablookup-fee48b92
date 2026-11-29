@@ -103,7 +103,7 @@ export default function ProviderResourceHub() {
               Actionable Guides for Treatment Center Growth
             </h1>
             <p className="text-sm md:text-base text-white/80 max-w-2xl mx-auto mb-4">
-              No-fluff resources for facility owners and admissions directors — fill beds, reduce costs, grow sustainably.
+              Practical guides for facility owners and admissions directors on operations, compliance, billing and marketing.
             </p>
             <div className="flex flex-col sm:flex-row gap-2.5 justify-center">
               <Link to="/provider-signup">
@@ -242,7 +242,7 @@ export default function ProviderResourceHub() {
                   Ready to Grow Your Treatment Center?
                 </h2>
                 <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
-                  List your facility on RehabLookup and start receiving verified patient inquiries. Free to get started.
+                  Claim or list your facility on RehabLookup so families searching for treatment can find and contact you. Free to get started.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center mb-5">
                   <Link to="/provider-signup">
@@ -259,7 +259,7 @@ export default function ProviderResourceHub() {
                 </div>
                 <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
                   <span className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5" /> No credit card</span>
-                  <span className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5" /> 5-minute setup</span>
+                  <span className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5" /> No per-lead fees</span>
                   <span className="flex items-center gap-1.5"><CheckCircle className="h-3.5 w-3.5" /> Cancel anytime</span>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Building2, CheckCircle, Scale, Search, Clock } from "lucide-react";
+import { Building2, Scale, Search } from "lucide-react";
 import { BreadcrumbNav } from "@/components/seo/BreadcrumbNav";
 import { LocationStatTile } from "@/components/seo/LocationStatTile";
 
@@ -30,8 +30,9 @@ interface NearMeHeroProps {
  *   2. PULSING live-location dot in the eyebrow chip. Subtle, but
  *      reinforces the live / right-now intent that distinguishes
  *      near-me from the other location archetypes.
- *   3. Stat strip emphasises NEARBY signals (Centers Nearby, Same-Day
- *      Admit, States Covered) rather than location-static metrics.
+ *   3. Stat strip shows plain directory facts: the real count of
+ *      listed programs passed in, free search, side-by-side compare.
+ *      No availability, admission or credential claims.
  *
  * Hero footprint is intentionally smaller than the State hero
  * (py-6 md:py-8) — State remains the network centerpiece.
@@ -123,21 +124,21 @@ export function NearMeHero({
         <div className="mt-5 hidden md:grid grid-cols-3 gap-2 max-w-3xl">
           <LocationStatTile
             size="sm"
-            label={facilityCount > 0 ? "Centers Nearby" : "Growing Network"}
-            value={facilityCount > 0 ? `${facilityCount}+` : "Live"}
+            label={facilityCount > 0 ? "Listed Programs" : "Search"}
+            value={facilityCount > 0 ? facilityCount.toLocaleString() : "Nationwide"}
             icon={Building2}
           />
           <LocationStatTile
             size="sm"
-            label="Same-Day Admit"
-            value="24/7"
-            icon={Clock}
+            label="Cost to Search"
+            value="Free"
+            icon={Search}
           />
           <LocationStatTile
             size="sm"
-            label="Credentials"
-            value="Verified"
-            icon={CheckCircle}
+            label="Compare"
+            value="Side by side"
+            icon={Scale}
           />
         </div>
       </div>

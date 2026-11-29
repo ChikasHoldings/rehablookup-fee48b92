@@ -298,7 +298,7 @@ export default function Resources() {
               Expert Guides for Recovery
             </h1>
             <p className="speakable-summary text-sm md:text-base text-white/80 max-w-xl mx-auto">
-              Vetted articles on addiction treatment, family support, and mental-health recovery.
+              Guides on addiction treatment, family support, and mental-health recovery.
             </p>
           </div>
         </div>

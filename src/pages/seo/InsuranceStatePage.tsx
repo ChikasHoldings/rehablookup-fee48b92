@@ -77,7 +77,7 @@ export default function InsuranceStatePage() {
       "@context": "https://schema.org",
       "@type": "WebPage",
       name: pageTitle,
-      description: `Find rehab centers accepting ${insurer.name} in ${stateConfig.state}. Verify coverage, compare facilities, and start treatment today.`,
+      description: `Find rehab centers that list ${insurer.name} in ${stateConfig.state}. Compare facilities, then confirm coverage with ${insurer.name} and the facility.`,
       url: `https://rehablookup.com/insurance/${slug}/${stateSlug}`,
     },
   ];
@@ -114,7 +114,7 @@ export default function InsuranceStatePage() {
     <SEOLandingTemplate
       title={pageTitle}
       metaTitle={`${insurer.name} Rehab Coverage in ${stateConfig.state} — Find Treatment | RehabLookup`}
-      metaDescription={`Find rehab centers accepting ${insurer.name} in ${stateConfig.state}. ${stateConfig.medicaidExpanded ? "Medicaid expanded state." : ""} Verify coverage, compare ${facilities.length}+ facilities. Get help today.`}
+      metaDescription={`Find rehab centers accepting ${insurer.name} in ${stateConfig.state}. ${stateConfig.medicaidExpanded ? "Medicaid expanded state." : ""} ${directMatchCount > 0 ? `Compare ${directMatchCount} listed ${directMatchCount === 1 ? "facility" : "facilities"}` : `Compare programs in ${stateConfig.state}`} and confirm coverage with your insurer.`}
       canonical={`https://rehablookup.com/insurance/${slug}/${stateSlug}`}
       noindex={!validation.shouldIndex}
       structuredData={[structuredData, { "@context": "https://schema.org", "@type": "MedicalWebPage", specialty: "Addiction Medicine", lastReviewed: new Date().toISOString().split("T")[0] }]}
@@ -125,23 +125,23 @@ export default function InsuranceStatePage() {
         { name: stateConfig.state, url: `/insurance/${slug}/${stateSlug}` },
       ]}
       heroTitle={pageTitle}
-      heroSubtitle={`Verify your ${insurer.name} benefits and find accredited treatment facilities in ${stateConfig.state} that accept your plan.`}
+      heroSubtitle={`Find treatment facilities in ${stateConfig.state} that list ${insurer.name} as accepted, then confirm your benefits with ${insurer.name} and the facility.`}
       heroLocation={stateConfig.state}
       heroImage={getStateImage(stateSlug)}
-      heroBadge="Insurance Verified"
-      introContent={`Looking for rehab centers that accept ${insurer.name} in ${stateConfig.state}? Under the Mental Health Parity and Addiction Equity Act, ${insurer.name} is required to cover substance abuse treatment at the same level as other medical conditions. ${stateConfig.medicaidExpanded ? `${stateConfig.state} has expanded Medicaid, providing additional coverage options for qualifying residents.` : ""} RehabLookup helps you find facilities in ${stateConfig.state} that accept ${insurer.name}, compare programs, and start treatment with confidence.`}
+      heroBadge="Insurance as Listed"
+      introContent={`Looking for rehab centers that accept ${insurer.name} in ${stateConfig.state}? Under the Mental Health Parity and Addiction Equity Act, ${insurer.name} is required to cover substance abuse treatment at the same level as other medical conditions. ${stateConfig.medicaidExpanded ? `${stateConfig.state} has expanded Medicaid, providing additional coverage options for qualifying residents.` : ""} RehabLookup lists facilities in ${stateConfig.state} that report accepting ${insurer.name} so you can compare programs; confirm coverage with ${insurer.name} and the facility before admission.`}
       sections={[
         {
           heading: `${insurer.name} Coverage in ${stateConfig.state}`,
-          content: `${insurer.name} provides comprehensive addiction treatment coverage in ${stateConfig.state}, including medical detoxification, inpatient rehabilitation, outpatient programs (IOP/PHP), medication-assisted treatment, and therapy sessions. Coverage specifics depend on your plan type, network status, and whether pre-authorization is obtained. ${stateConfig.state} ${stateConfig.medicaidExpanded ? "has expanded Medicaid under the ACA, providing additional options for individuals who qualify based on income." : "provides state-funded treatment programs for residents without adequate insurance coverage."}`,
+          content: `${insurer.name} plans in ${stateConfig.state} generally cover addiction treatment, which can include medical detoxification, inpatient rehabilitation, outpatient programs (IOP/PHP), medication-assisted treatment, and therapy sessions. Coverage specifics depend on your plan type, network status, and whether pre-authorization is obtained. ${stateConfig.state} ${stateConfig.medicaidExpanded ? "has expanded Medicaid under the ACA, providing additional options for individuals who qualify based on income." : "provides state-funded treatment programs for residents without adequate insurance coverage."}`,
         },
         {
           heading: `How to Verify Your ${insurer.name} Benefits`,
-          content: `To check your ${insurer.name} coverage for rehab in ${stateConfig.state}: 1) Call the member services number on your insurance card, 2) Ask about "substance use disorder" or "behavioral health" benefits, 3) Inquire about in-network vs. out-of-network coverage levels, 4) Confirm pre-authorization requirements, 5) Ask about the number of covered treatment days. Many facilities listed on RehabLookup offer complimentary ${insurer.name} benefits verification — contact their admissions teams directly to request it.`,
+          content: `To check your ${insurer.name} coverage for rehab in ${stateConfig.state}: 1) Call the member services number on your insurance card, 2) Ask about "substance use disorder" or "behavioral health" benefits, 3) Inquire about in-network vs. out-of-network coverage levels, 4) Confirm pre-authorization requirements, 5) Ask about the number of covered treatment days. Many facilities will also check your ${insurer.name} benefits if you ask their admissions team.`,
         },
         {
           heading: `Treatment Options in ${stateConfig.state}`,
-          content: `${stateConfig.state} offers a range of treatment settings for ${insurer.name} members, including medical detox facilities, residential inpatient programs, partial hospitalization programs (PHP), intensive outpatient programs (IOP), and outpatient counseling. ${stateConfig.notableInfo} The state has ${facilities.length > 0 ? `multiple accredited facilities accepting ${insurer.name}` : "treatment programs available"} across major metro areas.`,
+          content: `${stateConfig.state} offers a range of treatment settings for ${insurer.name} members, including medical detox facilities, residential inpatient programs, partial hospitalization programs (PHP), intensive outpatient programs (IOP), and outpatient counseling. ${stateConfig.notableInfo} ${directMatchCount > 0 ? `RehabLookup lists ${directMatchCount} ${directMatchCount === 1 ? "facility" : "facilities"} in ${stateConfig.state} that list ${insurer.name} as accepted.` : `RehabLookup has no ${stateConfig.state} facility listing ${insurer.name} yet.`}`,
         },
         {
           heading: `Federal Parity Protections`,
@@ -149,32 +149,38 @@ export default function InsuranceStatePage() {
         },
         {
           heading: `Out-of-Pocket Cost in ${stateConfig.state}`,
-          content: `Your share after ${insurer.name} pays depends on plan tier, deductible status, in-network vs out-of-network, and level of care. ${stateConfig.state} facilities provide a written cost estimate before admission so there are no surprise bills. Many offer payment plans, sliding-scale fees, or scholarship beds for portions insurance doesn't cover.`,
+          content: `Your share after ${insurer.name} pays depends on plan tier, deductible status, in-network vs out-of-network, and level of care. Ask each facility for a written cost estimate before admission to avoid surprise bills. Many offer payment plans, sliding-scale fees, or scholarship beds for portions insurance doesn't cover.`,
         },
         {
           heading: `If Coverage Is Denied`,
-          content: `If ${insurer.name} denies authorization or coverage for treatment, you have a right to appeal. Most denials come down to medical-necessity documentation; ${stateConfig.state} facilities have utilization-review teams that handle appeals as part of their service. The state insurance commissioner and federal parity-compliance offices provide additional escalation paths if internal appeals are unsuccessful.`,
+          content: `If ${insurer.name} denies authorization or coverage for treatment, you have a right to appeal. Most denials come down to medical-necessity documentation; many facilities have utilization-review staff who can help with an appeal, so ask the facility. The state insurance commissioner and federal parity-compliance offices provide additional escalation paths if internal appeals are unsuccessful.`,
         },
       ]}
       whatToExpect={[
-        `Free, confidential ${insurer.name} benefits verification`,
-        `Pre-authorization handled by the facility's admissions team`,
-        `Written cost estimate within 24-48 hours of intake`,
-        `Medical detox first if clinically indicated, fully coordinated with ${insurer.name}`,
-        `Daily therapy, group, and family programming through the stay`,
-        `Continued-care authorization tracked through discharge planning`,
+        `Call ${insurer.name} member services to confirm your substance use disorder benefits`,
+        `Ask the facility whether it is in-network for your specific plan`,
+        `Pre-authorization is often handled by the facility's admissions team; confirm with them`,
+        `Ask for a written cost estimate before admission`,
+        `Medical detox first if clinically indicated`,
+        `Continued-care authorization reviewed during discharge planning`,
       ]}
       benefits={[
-        `Verified ${insurer.name}-accepting facilities across ${stateConfig.state}`,
+        `Facilities across ${stateConfig.state} that list ${insurer.name} (confirm with each facility)`,
         `Parity-protected coverage equal to other medical care`,
-        `Pre-authorization and utilization review handled by intake teams`,
+        `Facility admissions teams can often help with pre-authorization`,
         `Dual-diagnosis programs covered for co-occurring conditions`,
         `Full continuum: detox, residential, PHP, IOP, outpatient, MAT`,
-        `Appeal support if coverage is initially denied`,
+        `Right to appeal if coverage is initially denied`,
       ]}
       facilities={facilities}
       isLoading={isLoading}
       facilityCount={directMatchCount}
+      listHeading={directMatchCount === 0 && facilities.length > 0 ? `Programs listed in ${stateConfig.state}` : undefined}
+      listNote={
+        directMatchCount === 0 && facilities.length > 0
+          ? `No ${stateConfig.state} listing names ${insurer.name} yet, and most listings name only Medicaid, Medicare, TRICARE or self-pay. These are other programs in ${stateConfig.state}: ask each one whether it is in network for your ${insurer.name} plan.`
+          : undefined
+      }
       showMoreLink={`/rehab-centers/${stateSlug}`}
       faqs={faqs}
       faqTreatmentType={`${insurer.name} Coverage`}
@@ -183,9 +189,9 @@ export default function InsuranceStatePage() {
       relatedStateLinks={relatedStateLinks}
       showTreatmentLinks
       showInsuranceLinks
-      ctaTitle={`Verify Your ${insurer.name} Benefits Today`}
-      ctaSubtitle={`Our team will check your ${insurer.name} coverage and match you with the best treatment programs in ${stateConfig.state}. Free and confidential.`}
-      ctaButtonText="Verify My Coverage"
+      ctaTitle={`Compare Programs That List ${insurer.name}`}
+      ctaSubtitle={`Search listed programs in ${stateConfig.state}, then confirm your ${insurer.name} benefits with your insurer and the facility. RehabLookup does not verify insurance benefits.`}
+      ctaButtonText="Search Treatment Centers"
     >
       <SmartInternalLinks
         pageType="insurance-state"

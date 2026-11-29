@@ -142,7 +142,7 @@ export default function SuboxoneClinicNearMe() {
               <CardContent className="p-6">
                 <Clock className="h-8 w-8 text-primary mb-3" />
                 <h3 className="font-semibold mb-2">Quick Access</h3>
-                <p className="text-sm text-muted-foreground">Same-day or next-day appointments available</p>
+                <p className="text-sm text-muted-foreground">Some clinics offer same-day or next-day appointments; ask when you call</p>
               </CardContent>
             </Card>
           </div>

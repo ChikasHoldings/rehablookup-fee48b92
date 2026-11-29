@@ -141,8 +141,8 @@ export default function CourtOrderedRehabNearMe() {
             <Card>
               <CardContent className="p-6">
                 <Shield className="h-8 w-8 text-primary mb-3" />
-                <h3 className="font-semibold mb-2">Accredited Facilities</h3>
-                <p className="text-sm text-muted-foreground">Licensed and certified treatment centers</p>
+                <h3 className="font-semibold mb-2">Court-Accepted Programs</h3>
+                <p className="text-sm text-muted-foreground">Confirm with the court which licensed programs it accepts</p>
               </CardContent>
             </Card>
           </div>

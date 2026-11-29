@@ -38,7 +38,7 @@ const QUESTIONS: QuestionCard[] = [
     iconColor: "text-primary",
     question: "Will my insurance cover this?",
     answer:
-      "Most major plans cover treatment by federal parity law — Aetna, BCBS, Cigna, UnitedHealthcare, Kaiser, and Medicaid in every state. Our team verifies your benefits at no cost.",
+      "Federal parity law requires most health plans, including Medicaid, to cover addiction treatment. Coverage varies by plan, so call your insurer and the facility to confirm your benefits.",
     cta: "Insurance carriers",
     href: "/insurance",
   },
@@ -47,7 +47,7 @@ const QUESTIONS: QuestionCard[] = [
     iconColor: "text-emerald-700",
     question: "How fast can someone get in?",
     answer:
-      "Many listed facilities offer same-day or next-day admission for crisis cases. Listings publish admissions phone numbers — a short call to the facility confirms insurance and bed availability.",
+      "Some facilities list same-day or next-day admission. Listings publish admissions phone numbers — a short call to the facility confirms insurance and bed availability.",
     cta: "Same-day admission",
     href: "/resources/how-to-get-into-rehab-today",
   },

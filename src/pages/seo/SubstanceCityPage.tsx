@@ -85,7 +85,7 @@ export default function SubstanceCityPage() {
     },
     {
       question: `Does insurance cover ${substance.conditionName.toLowerCase()} rehab in ${cityName}?`,
-      answer: `Yes, under federal parity laws, most insurance plans must cover substance abuse treatment. Medicaid, Medicare, and private insurance all provide coverage for ${substance.conditionName.toLowerCase()} treatment in ${cityName}, ${stateName}. Contact facilities directly to verify your specific plan.`,
+      answer: `Yes, under federal parity laws, most insurance plans must cover substance abuse treatment. Medicaid, Medicare, and private insurance all provide coverage for ${substance.conditionName.toLowerCase()} treatment in ${cityName}, ${stateName}. Contact your insurer and the facility to confirm what your specific plan covers.`,
     },
     {
       question: `How long does ${substance.conditionName.toLowerCase()} treatment take in ${cityName}?`,
@@ -93,7 +93,7 @@ export default function SubstanceCityPage() {
     },
     {
       question: `How do I choose the right ${substance.conditionName.toLowerCase()} program in ${cityName}?`,
-      answer: `Consider the facility's accreditation (JCAHO or CARF), available treatment modalities, staff qualifications, insurance acceptance, and aftercare support. RehabLookup verifies all listed facilities for proper licensing and evidence-based approaches.`,
+      answer: `Consider the facility's accreditation (JCAHO or CARF), available treatment modalities, staff qualifications, insurance acceptance, and aftercare support. RehabLookup does not independently verify licensing or treatment approaches, so confirm them with each facility.`,
     },
   ];
 
@@ -153,11 +153,11 @@ export default function SubstanceCityPage() {
         { name: cityName, url: canonicalPath },
       ]}
       heroTitle={pageTitle}
-      heroSubtitle={`Find verified ${substance.conditionName.toLowerCase()} treatment programs in ${cityName}, ${stateName}. Every facility is checked for licensing, accreditation, and clinical quality.`}
+      heroSubtitle={`Find listed ${substance.conditionName.toLowerCase()} treatment programs in ${cityName}, ${stateName}. Licensing and accreditation are shown as each facility reports them; confirm them with the facility.`}
       heroLocation={`${cityName}, ${abbreviation}`}
       heroBadge="Listed Programs"
       heroImage={getCityImage(stateSlug, citySlug)}
-      introContent={`Searching for ${substance.conditionName.toLowerCase()} treatment in ${cityName}, ${stateName}? RehabLookup lists facilities offering evidence-based care. Whether you need medical detox, residential treatment, or outpatient support, our verified directory helps you compare programs and find the right fit in ${cityName}.`}
+      introContent={`Searching for ${substance.conditionName.toLowerCase()} treatment in ${cityName}, ${stateName}? RehabLookup lists treatment facilities from SAMHSA's public locator and facility updates. Whether you need medical detox, residential treatment, or outpatient support, the directory helps you compare programs and find the right fit in ${cityName}.`}
       sections={[
         {
           heading: `${substance.conditionName} Treatment Options in ${cityName}`,
@@ -169,7 +169,7 @@ export default function SubstanceCityPage() {
         },
         {
           heading: `Insurance & Cost in ${cityName}`,
-          content: `Most ${cityName} ${substance.conditionName.toLowerCase()} programs accept private insurance, Medicaid, and Medicare. Under federal parity laws, substance-use treatment is covered at the same level as other medical care. Out-of-pocket costs depend on plan, level of care, and length of stay — facilities provide free benefit checks before admission and many offer sliding-scale or financing options.`,
+          content: `Each listing shows the insurance the facility reports accepting, such as private insurance, Medicaid or Medicare; confirm with the facility. Under federal parity laws, substance-use treatment is covered at the same level as other medical care. Out-of-pocket costs depend on plan, level of care, and length of stay — many facilities will check your benefits before admission and some offer sliding-scale or financing options.`,
         },
         {
           heading: `Levels of Care Available`,
@@ -177,25 +177,25 @@ export default function SubstanceCityPage() {
         },
         {
           heading: `What Recovery Looks Like in ${cityName}`,
-          content: `After treatment, ${cityName} residents have access to community support including 12-step meetings, SMART Recovery groups, alumni programs, and outpatient counseling. Sober living homes and recovery community centers provide structure and peer accountability. Most ${cityName} treatment providers build aftercare plans into discharge so the transition home is supported, not abrupt.`,
+          content: `After treatment, ${cityName} residents have access to community support including 12-step meetings, SMART Recovery groups, alumni programs, and outpatient counseling. Sober living homes and recovery community centers provide structure and peer accountability. Ask each provider how aftercare planning is built into discharge.`,
         },
         {
-          heading: `Verified Facilities in ${cityName}`,
-          content: `Listings show state licensing, accreditation and clinical credential details when a facility reports them; confirm them with the facility or the issuing authority. Organic directory position is determined independently and is never purchased.`,
+          heading: `About These Listings in ${cityName}`,
+          content: `Listings show state licensing, accreditation and clinical credential details when a facility reports them; RehabLookup does not independently verify them, so confirm with the facility or the issuing authority. Featured placements are paid advertising and are labelled; Pro subscribers get priority placement.`,
         },
       ]}
       whatToExpect={[
-        `Free, confidential phone or web assessment with a licensed clinician`,
-        `Insurance benefits verified before any commitment — no surprises`,
-        `Custom ${substance.conditionName.toLowerCase()} treatment plan within 24-48 hours`,
-        `Medically-supervised detox if needed, with 24/7 nursing`,
+        `An intake assessment with the facility you contact`,
+        `Ask the facility to check your insurance benefits before admission`,
+        `A ${substance.conditionName.toLowerCase()} treatment plan based on that assessment`,
+        `Medically-supervised detox first if clinically indicated`,
         `Therapy, group support, and family programming through the stay`,
-        `Aftercare plan + sober living referrals built into discharge`,
+        `Ask about aftercare and sober living referrals at discharge`,
       ]}
       benefits={[
-        `Licensed, accredited ${cityName} facilities only — no lead-broker listings`,
-        `Programs verified for evidence-based ${substance.conditionName.toLowerCase()} treatment`,
-        `Insurance accepted: most private plans, Medicaid, Medicare, TRICARE`,
+        `Listings sourced from SAMHSA's public treatment locator and facility updates`,
+        `Compare ${cityName} programs side by side, free`,
+        `Insurance shown as listed by each facility`,
         `Specialized tracks for ${substance.conditionName.toLowerCase()} including MAT where clinically indicated`,
         `Dual-diagnosis support for co-occurring mental health conditions`,
         `Continuing-care planning and alumni community for long-term recovery`,
@@ -212,7 +212,7 @@ export default function SubstanceCityPage() {
       showTreatmentLinks
       showInsuranceLinks
       ctaTitle={`Get ${substance.title} Help in ${cityName}`}
-      ctaSubtitle={`Our team matches you with the best ${substance.conditionName.toLowerCase()} programs in ${cityName}. Free. Confidential. No obligation.`}
+      ctaSubtitle={`Search and compare listed ${substance.conditionName.toLowerCase()} programs in ${cityName}, then contact facilities directly. Free, no account needed.`}
     >
       <SmartInternalLinks
         pageType="city"

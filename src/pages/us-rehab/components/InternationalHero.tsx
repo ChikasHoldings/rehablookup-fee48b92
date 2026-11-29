@@ -34,7 +34,7 @@ export const InternationalHero = ({
         <div className="max-w-3xl mx-auto text-center">
           <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur-sm ring-1 ring-white/15">
             <Globe className="h-3 w-3" />
-            International · 50+ Countries
+            International Patients
           </div>
 
           <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-2 leading-tight tracking-tight font-display">
@@ -52,15 +52,15 @@ export const InternationalHero = ({
           <div className="flex flex-wrap justify-center gap-5 md:gap-8 mb-10">
             <div className="flex items-center gap-2 text-sm">
               <CheckCircle className="h-4 w-4 text-accent" />
-              <span className="text-white/85">1,000+ Vetted Facilities</span>
+              <span className="text-white/85">Programs that accept international patients</span>
             </div>
             <div className="flex items-center gap-2 text-sm">
               <Clock className="h-4 w-4 text-accent" />
-              <span className="text-white/85">24-Hour Response</span>
+              <span className="text-white/85">Contact facilities directly</span>
             </div>
             <div className="flex items-center gap-2 text-sm">
               <Shield className="h-4 w-4 text-accent" />
-              <span className="text-white/85">100% Confidential</span>
+              <span className="text-white/85">Free to search</span>
             </div>
           </div>
 
@@ -78,7 +78,7 @@ export const InternationalHero = ({
               size="lg"
               className="text-base px-8 py-6 border-white/30 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm"
             >
-              <Link to="/international">Learn About Our Process</Link>
+              <Link to="/international">International Patient Guide</Link>
             </Button>
           </div>
 

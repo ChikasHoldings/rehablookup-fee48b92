@@ -122,7 +122,7 @@ export default function NearMeCityPage() {
   }
 
   const title = `${nearMeType.label} Near Me in ${cityData.name}, ${stateData.abbreviation}`;
-  const description = `Find ${nearMeType.label.toLowerCase()} centers in ${cityData.name}, ${stateData.abbreviation}. Compare verified ${nearMeType.treatmentType.toLowerCase()} programs, check insurance, and get help today.`;
+  const description = `Find ${nearMeType.label.toLowerCase()} centers in ${cityData.name}, ${stateData.abbreviation}. Compare listed ${nearMeType.treatmentType.toLowerCase()} programs, check insurance, and get help today.`;
 
   // Unique FAQs based on treatment category (not template-swapped)
   const faqs = generateCityFAQs(

@@ -68,12 +68,12 @@ const missionCards = [
   {
     icon: Target,
     title: "Our Mission",
-    description: "To connect families with trusted addiction treatment centers through transparency, compassion, and clearly sourced information.",
+    description: "To help families find addiction treatment programs through transparency, compassion, and clearly sourced information.",
   },
   {
     icon: Heart,
     title: "Our Promise",
-    description: "We will never accept payment to rank facilities higher. Our listings are based solely on verification and quality standards.",
+    description: "Paid placements are always labeled as advertising, and payment never changes a listing's details or its verified badge.",
   },
 ];
 
@@ -142,7 +142,7 @@ const About = () => {
               About RehabLookup
             </h1>
             <p className="text-sm md:text-base text-white/80 max-w-xl mx-auto">
-              Connecting families with trusted addiction treatment centers through transparency and compassion.
+              A directory of addiction treatment programs, with clear sourcing for every listing.
             </p>
           </div>
         </div>
@@ -154,7 +154,7 @@ const About = () => {
           <div className="flex flex-wrap items-center justify-center gap-6 text-base md:gap-10 lg:gap-12 md:text-sm lg:text-base">
             <div className="flex items-center gap-2.5 text-muted-foreground md:gap-3">
               <Shield className="h-5 w-5 md:h-6 md:w-6 text-accent" />
-              <span>Verified Facilities</span>
+              <span>Clearly Sourced Listings</span>
             </div>
             <div className="flex items-center gap-2.5 text-muted-foreground md:gap-3">
               <Clock className="h-5 w-5 md:h-6 md:w-6 text-accent" />
@@ -233,8 +233,10 @@ const About = () => {
                   focused on transparency, accuracy, and compassion.
                 </p>
                 <p>
-                  Our team works diligently to verify each facility in our directory, 
-                  ensuring they meet proper licensing requirements and quality standards.
+                  Most listings are imported from SAMHSA's public treatment locator (FindTreatment.gov),
+                  and facilities can claim their listing to keep it current. We do not independently
+                  verify licensing, accreditation or quality of care, so confirm those details with the
+                  facility or the issuing body.
                 </p>
               </div>
               
@@ -242,7 +244,7 @@ const About = () => {
               <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="text-center p-4 rounded-xl bg-muted/50">
                   <div className="font-display text-2xl font-bold text-accent">{STATS.facilities}</div>
-                  <div className="text-sm text-muted-foreground">Verified Centers</div>
+                  <div className="text-sm text-muted-foreground">Facility Listings</div>
                 </div>
                 <div className="text-center p-4 rounded-xl bg-muted/50">
                   <div className="font-display text-2xl font-bold text-accent">50</div>
@@ -292,7 +294,7 @@ const About = () => {
               Dedicated to Your Success
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
-              Our team of specialists is here to help you navigate the path to recovery.
+              The people who build and maintain the directory.
             </p>
           </div>
 
@@ -300,22 +302,22 @@ const About = () => {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl group">
               <img 
                 src={aboutTeamImage} 
-                alt="RehabLookup team of dedicated specialists" 
+                alt="The RehabLookup team" 
                 className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-8 md:p-10">
                 <h3 className="font-display text-2xl font-bold text-white mb-2">
-                  Compassionate Experts
+                  Real People Behind the Directory
                 </h3>
                 <p className="text-white/80 max-w-lg">
-                  Our team combines healthcare expertise with genuine compassion. We're not just a 
-                  directory—we're real people dedicated to helping you find the right treatment.
+                  We maintain the listings, review new listing submissions, and answer questions about
+                  using the site. For treatment questions and admissions, contact facilities directly.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <span className="inline-flex items-center gap-2 rounded-full bg-white/20 backdrop-blur-sm px-4 py-2 text-sm text-white">
                     <CheckCircle className="h-4 w-4" />
-                    Trained Specialists
+                    Real People
                   </span>
                   <span className="inline-flex items-center gap-2 rounded-full bg-white/20 backdrop-blur-sm px-4 py-2 text-sm text-white">
                     <Heart className="h-4 w-4" />
@@ -532,7 +534,7 @@ const About = () => {
                 </h3>
                 <div className="space-y-3 text-muted-foreground leading-relaxed">
                   <p>
-                    RehabLookup is a directory and referral service. We are <strong className="text-foreground">not</strong> a 
+                    RehabLookup is a directory of treatment programs. We are <strong className="text-foreground">not</strong> a 
                     treatment provider, medical facility, or substitute for professional medical advice.
                   </p>
                   <p>
