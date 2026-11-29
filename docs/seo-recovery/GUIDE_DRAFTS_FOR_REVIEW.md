@@ -54,6 +54,4 @@ Each draft opens with a "DRAFT FOR MEDICAL REVIEW" paragraph and marks every spe
 
 ## Not done here
 * Images, and the `author_id` link to an author profile.
-* Known issue (pre-existing): an unknown `/resources/{slug}` answers 200 with the generic app shell, a soft 404, for crawlers and visitors alike.
-  * Returning 404 for unknown slugs needs care. A newly published article is not prerendered until the next deploy, so it would answer 404 to crawlers until then.
-  * The fix should pair the 404 with a deploy hook on publish.
+* Fixed 2026-11-29: an unknown `/resources/{slug}` used to answer 200 with the generic app shell (a soft 404). For crawlers, the middleware now checks the database for a published article with that slug: an unknown slug gets 404, while a newly published article gets the app shell until the next deploy prerenders it. See SEO_IMPLEMENTATION_LOG.md.

@@ -10,7 +10,7 @@
  * stripped-down SEO design on reload. This suite locks the invariant across
  * every route family so the bug cannot silently come back.
  */
-import { describe, it, expect, vi } from "vitest";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 
 // A prerendered path from every middleware route family. Defined via
 // vi.hoisted so the hoisted vi.mock factory and the test body share it. Mock
@@ -160,7 +160,7 @@ describe("crawler: a URL the app cannot render is a 404, not a soft-404 shell", 
     expect(res.headers.get("x-robots-tag")).toMatch(/noindex/);
   });
 
-  it.each(["/compare", "/search-results", "/login", "/detox-programs-texas", "/resources/some-new-article"])(
+  it.each(["/compare", "/search-results", "/login", "/detox-programs-texas"])(
     "%s (an app route, not prerendered) still gets the SPA shell for Googlebot",
     (path) => {
       const res = run(path, GOOGLEBOT_UA);
@@ -171,5 +171,65 @@ describe("crawler: a URL the app cannot render is a 404, not a soft-404 shell", 
 
   it("humans still get the SPA for an unknown URL (the app renders its not-found page)", () => {
     expect(rewriteTarget(run("/this-page-does-not-exist-xyz", CHROME_UA))).toBe("/");
+  });
+});
+
+describe("crawler: an article slug with no article is a 404, not a soft-404 shell", () => {
+  const ENV = { VITE_SUPABASE_URL: "https://db.example.test", VITE_SUPABASE_PUBLISHABLE_KEY: "public-key" };
+  const runAsync = (path: string, ua = GOOGLEBOT_UA) => Promise.resolve(middleware(new Request(`https://rehablookup.com${path}`, { headers: { "user-agent": ua } })));
+  function stubDb(published: string[] | "down") {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      if (published === "down") throw new Error("network");
+      const slug = /slug=eq\.([^&]+)/.exec(String(input))?.[1] ?? "";
+      return new Response(JSON.stringify(published.includes(slug) ? [{ slug }] : []), { status: 200 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    return fetchMock;
+  }
+  beforeEach(() => Object.assign(process.env, ENV));
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    for (const k of Object.keys(ENV)) delete process.env[k];
+  });
+
+  it("a published article not yet prerendered gets the SPA shell", async () => {
+    const fetchMock = stubDb(["published-yesterday"]);
+    const res = await runAsync("/resources/published-yesterday");
+    expect(res.status).not.toBe(404);
+    expect(rewriteTarget(res)).toBe("/index.html");
+    expect(String(fetchMock.mock.calls[0][0])).toContain("status=eq.published");
+  });
+
+  it("a slug with no published article is a 404 noindex", async () => {
+    stubDb(["something-else"]);
+    const res = await runAsync("/resources/no-such-article");
+    expect(res.status).toBe(404);
+    expect(res.headers.get("x-robots-tag")).toMatch(/noindex/);
+  });
+
+  it("when the database cannot answer, the shell is served (never a false 404)", async () => {
+    stubDb("down");
+    const res = await runAsync("/resources/maybe-an-article");
+    expect(res.status).not.toBe(404);
+    expect(rewriteTarget(res)).toBe("/index.html");
+  });
+
+  it("prerendered articles never hit the database", async () => {
+    const fetchMock = stubDb([]);
+    const res = await runAsync("/resources/test-article");
+    expect(rewriteTarget(res)).toBe("/resources/test-article.html");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("provider guides: a known slug gets the shell, an unknown one is a 404", async () => {
+    stubDb([]);
+    expect(rewriteTarget(await runAsync("/providers/resources/seo-for-rehab-centers"))).toBe("/index.html");
+    expect((await runAsync("/providers/resources/no-such-guide")).status).toBe(404);
+  });
+
+  it("humans always get the SPA, without a database lookup", async () => {
+    const fetchMock = stubDb([]);
+    expect(rewriteTarget(await runAsync("/resources/no-such-article", CHROME_UA))).toBe("/");
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

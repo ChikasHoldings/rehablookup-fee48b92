@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const app = readFileSync(path.join(ROOT, "src/App.tsx"), "utf8");
 const catchAll = readFileSync(path.join(ROOT, "src/components/SmartCatchAll.tsx"), "utf8");
+const providerResources = readFileSync(path.join(ROOT, "src/data/providerResourcesData.ts"), "utf8");
 
 export function routeToRegexSource(pattern) {
   const escaped = pattern
@@ -42,6 +43,9 @@ const routes = [...new Set([...app.matchAll(/<Route\s+[^>]*path=(?:"|')([^"']+)(
 const legacyPrefixes = [...catchAll.matchAll(/\{\s*prefix:\s*"([^"]+)"/g)].map((m) => m[1]);
 const pagePrefixes = [...catchAll.matchAll(/pathname\.startsWith\("([^"]+)"\)\)\s*\{\s*(?:const|return\s*\(|\n\s*return\s*\()/g)].map((m) => m[1]);
 const prefixes = [...new Set([...legacyPrefixes, ...pagePrefixes, "/best-rehab-centers-in-"])].sort();
+// /providers/resources/{slug}: static articles; any other slug is a 404 for crawlers.
+const providerArticles = [...providerResources.matchAll(/\bslug:\s*"([a-z0-9-]+)"/g)].map((m) => m[1]).sort();
+if (providerArticles.length === 0) throw new Error("generate-spa-routes: found no provider article slugs in providerResourcesData.ts");
 if (legacyPrefixes.length === 0) throw new Error("generate-spa-routes: found no legacy prefixes in SmartCatchAll.tsx; did its shape change?");
 
 const out =
@@ -49,6 +53,7 @@ const out =
   `// What the React app can render (explicit routes + catch-all page prefixes), for middleware.ts:\n` +
   `// a crawler request that is not prerendered and matches none of these gets 404, not a soft-404 shell.\n` +
   `export const SPA_ROUTE_PATTERNS: readonly string[] = ${JSON.stringify(routes.map(routeToRegexSource))};\n` +
-  `export const SPA_CATCHALL_PREFIXES: readonly string[] = ${JSON.stringify(prefixes)};\n`;
+  `export const SPA_CATCHALL_PREFIXES: readonly string[] = ${JSON.stringify(prefixes)};\n` +
+  `export const PROVIDER_ARTICLE_SLUGS: readonly string[] = ${JSON.stringify(providerArticles)};\n`;
 writeFileSync(path.join(ROOT, "spa-routes.ts"), out);
-console.log(`✓ spa-routes.ts: ${routes.length} routes, ${prefixes.length} catch-all prefixes`);
+console.log(`✓ spa-routes.ts: ${routes.length} routes, ${prefixes.length} catch-all prefixes, ${providerArticles.length} provider articles`);
