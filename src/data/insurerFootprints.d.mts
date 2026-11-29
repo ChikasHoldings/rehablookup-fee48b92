@@ -6,8 +6,10 @@ export interface InsurerFootprint {
   /** Who administers substance use and mental health benefits. */
   behavioralHealth?: string;
   behavioralHealthByState?: Readonly<Record<string, string>>;
-  /** The company name plans are sold under in a state (e.g. a Blue plan). */
-  stateBrands?: Readonly<Record<string, string>>;
+  /** A sentence about the insurer in one state (e.g. the brand plans are sold under). */
+  stateNotes?: Readonly<Record<string, string>>;
+  /** A sentence on how the insurer handles treatment, used instead of behavioralHealth. */
+  note?: string;
   medicaidBrands?: Readonly<Record<string, string>>;
   sources: readonly string[];
 }

@@ -2,6 +2,10 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { usStates } from "@/data/usStates";
 import { LucideIcon } from "lucide-react";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
+
+/** States whose page under basePath exists (e.g. an insurer's states, src/data/insurerFootprints.mjs). */
+const statesWithPage = (basePath: string) => usStates.filter((s) => !isRetiredPath(`${basePath}/${s.slug}`));
 
 interface StateLinksSectionProps {
   title: string;
@@ -32,7 +36,7 @@ export const StateLinksSection = ({
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-3">
-          {usStates.map((state) => (
+          {statesWithPage(basePath).map((state) => (
             <Link key={state.slug} to={`${basePath}/${state.slug}`}>
               <Button variant="outline" size="sm">
                 {buttonPrefix ? `${buttonPrefix} ${state.name}` : state.name}
@@ -66,7 +70,7 @@ export const StateLinksGroup = ({
         {title}
       </h3>
       <div className="flex flex-wrap gap-2">
-        {usStates.map((state) => (
+        {statesWithPage(basePath).map((state) => (
           <Link key={state.slug} to={`${basePath}/${state.slug}`}>
             <Button variant="outline" size="sm">
               {state.name}

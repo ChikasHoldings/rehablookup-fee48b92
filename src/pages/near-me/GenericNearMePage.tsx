@@ -14,6 +14,7 @@ import { LandingFeaturedSection } from "@/components/featured/LandingFeaturedSec
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { consolidatedHref } from "@/lib/seo/consolidatedLinks";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import {
   InternalLinkingSection,
   treatmentTypeLinks,
@@ -504,7 +505,10 @@ export default function GenericNearMePage({ configSlug }: GenericNearMePageProps
               </Link>
             </div>
             <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-              {statesData.slice(0, 20).map((state) => (
+              {statesData
+                .filter((state) => !isRetiredPath(consolidatedHref(`/${config.slug}/${state.slug}`)))
+                .slice(0, 20)
+                .map((state) => (
                 <Link
                   key={state.slug}
                   to={consolidatedHref(`/${config.slug}/${state.slug}`)}
