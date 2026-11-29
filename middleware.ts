@@ -65,6 +65,7 @@ import { rewrite, next } from "@vercel/edge";
 // extensions in ESM imports. TypeScript resolves the .js back to
 // prerender-manifest.ts at build time.
 import { PRERENDERED_PATHS } from "./prerender-manifest.js";
+import { SPA_CATCHALL_PREFIXES, SPA_ROUTE_PATTERNS } from "./spa-routes.js";
 import { CRAWLER_REDIRECTS } from "./crawler-redirects.js";
 import { createRetiredMatcher } from "./src/lib/seo/retired.mjs";
 import { topCities } from "./src/data/seoPageConfig.js";
@@ -77,6 +78,15 @@ export const config = {
 };
 
 const PRERENDERED = new Set(PRERENDERED_PATHS);
+
+// What the React app can render (generated from src/App.tsx and SmartCatchAll
+// by scripts/generate-spa-routes.mjs). A crawler request that is neither
+// prerendered nor renderable is a URL that does not exist.
+const SPA_ROUTES = SPA_ROUTE_PATTERNS.map((source) => new RegExp(source));
+function appCanRender(pathname: string): boolean {
+  const p = pathname.replace(/\/+$/, "") || "/";
+  return SPA_ROUTES.some((re) => re.test(p)) || SPA_CATCHALL_PREFIXES.some((prefix) => p.startsWith(prefix));
+}
 
 // Deleted pages (owner decision 2026-11-28: "build them correctly or delete
 // them" - no redirect, no noindex). Every path in a deleted family answers 410
@@ -383,6 +393,14 @@ export default function middleware(request: Request) {
     // that are NOT in the prerender manifest → these are non-existent slugs.
     // Return a proper 404 to Googlebot to prevent soft 404s and crawl budget waste.
     if (isDynamicSoftRoute(pathname)) {
+      return notFoundResponse(pathname);
+    }
+
+    // A URL the app has no route for (a typo, a link to a page that never
+    // existed): 404, not the SPA shell. The shell answered 200 with the
+    // homepage <title> and "index, follow", a soft 404 that read as a copy of
+    // the homepage.
+    if (!appCanRender(pathname)) {
       return notFoundResponse(pathname);
     }
 
