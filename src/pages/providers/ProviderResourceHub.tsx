@@ -201,14 +201,14 @@ export default function ProviderResourceHub() {
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {[
-                { href: "/provider-guides/get-more-rehab-patients", label: "Get More Patients" },
                 { href: "/provider-guides/rehab-admissions-growth", label: "Grow Admissions" },
                 { href: "/provider-guides/rehab-marketing-strategies", label: "Marketing Strategies" },
                 { href: "/provider-guides/addiction-treatment-lead-generation", label: "Lead Generation" },
-                { href: "/provider-guides/increase-rehab-admissions", label: "Increase Admissions" },
-                { href: "/provider-guides/rehab-center-marketing-ideas", label: "Marketing Ideas" },
-                { href: "/provider-guides/treatment-center-patient-acquisition", label: "Patient Acquisition" },
-                { href: "/provider-guides/behavioral-health-lead-generation", label: "Behavioral Health Leads" },
+                { href: "/provider-guides/treatment-center-referral-sources", label: "Referral Sources" },
+                { href: "/provider-guides/rehab-insurance-verification", label: "Insurance Verification" },
+                { href: "/provider-guides/legitscript-certification-rehab", label: "LegitScript Certification" },
+                { href: "/provider-guides/state-licensing-requirements-rehab-center", label: "State Licensing" },
+                { href: "/provider-guides/rehab-revenue-cycle-management", label: "Revenue Cycle" },
               ].map((guide) => (
                 <Link
                   key={guide.href}

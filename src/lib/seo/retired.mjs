@@ -17,6 +17,7 @@
  *     /treatment-types/ and their legacy aliases (/detox/{state}/{city}, /treatment/iop/{state}, ...);
  *   - resource URLs with no article of their own (doorway stubs, and old
  *     slugs that pointed at a different article);
+ *   - provider guides deleted as weak or duplicate (src/data/deletedProviderGuides.mjs);
  *   - single retired pages.
  * A page is built again by removing its family here and generating it with
  * original content (see SEO_IMPLEMENTATION_LOG.md).
@@ -26,9 +27,12 @@
  */
 import { createConsolidator } from "./consolidation.mjs";
 import { TREATMENT_CITY_PAGES } from "../../data/treatmentCityPages.mjs";
+import { DELETED_PROVIDER_GUIDES } from "../../data/deletedProviderGuides.mjs";
 
 /** Treatment x city pages built because they are distinct (src/lib/seo/treatmentCity.mjs). */
 const BUILT_TREATMENT_CITY = new Set(TREATMENT_CITY_PAGES);
+/** Provider guides deleted as weak or duplicate (src/data/deletedProviderGuides.mjs). */
+const DELETED_GUIDES = new Set(DELETED_PROVIDER_GUIDES);
 
 export function createRetiredMatcher(opts = {}) {
   const consolidator = createConsolidator({ comboCities: opts.comboCities });
@@ -41,6 +45,7 @@ export function createRetiredMatcher(opts = {}) {
     if (BUILT_TREATMENT_CITY.has(p)) return false;
     if (consolidator.matches(p)) return true;
     if (RETIRED_LITERALS.has(p)) return true;
+    if (p.startsWith("/provider-guides/") && DELETED_GUIDES.has(p.slice(17))) return true;
     if (p.startsWith("/resources/") && RETIRED_RESOURCES.has(p.slice(11))) return true;
     let m;
     // /treatment-types/{type}/{state}/{city}: treatment x city, specialty x city

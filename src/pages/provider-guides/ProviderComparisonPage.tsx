@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { ProviderConversionPage } from "@/components/provider-guides/ProviderConversionPage";
 import { comparisonPageConfigs } from "@/data/providerPageConfigs";
 import { additionalComparisonConfigs } from "@/data/providerPersonaConfigs";
@@ -39,7 +40,7 @@ export default function ProviderComparisonPage() {
       relatedLinks={[
         { href: "/providers/resources", label: "Provider Resource Hub" },
         ...allComparisons
-          .filter(c => c.slug !== config.slug)
+          .filter(c => c.slug !== config.slug && !isRetiredPath(`/provider-guides/${c.slug}`))
           .slice(0, 4)
           .map(c => ({ href: `/provider-guides/${c.slug}`, label: c.title })),
       ]}

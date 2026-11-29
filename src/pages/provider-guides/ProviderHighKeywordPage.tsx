@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { ProviderConversionPage } from "@/components/provider-guides/ProviderConversionPage";
 import { highKeywordConfigs } from "@/data/providerHighKeywordConfigs";
 import NotFound from "@/pages/NotFound";
@@ -34,7 +35,7 @@ export default function ProviderHighKeywordPage() {
         { href: "/provider-roi-calculator", label: "Calculate Your ROI" },
         { href: "/provider-guides/rehab-local-seo-domination", label: "Local SEO Guide" },
         ...highKeywordConfigs
-          .filter(c => c.slug !== config.slug)
+          .filter(c => c.slug !== config.slug && !isRetiredPath(`/provider-guides/${c.slug}`))
           .slice(0, 3)
           .map(c => ({ href: `/provider-guides/${c.slug}`, label: c.label })),
       ]}

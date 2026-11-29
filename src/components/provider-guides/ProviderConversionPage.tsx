@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { fitTitle } from "@/lib/seo/pageTitle";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { Helmet } from "react-helmet-async";
 import { BreadcrumbNav, BreadcrumbItem } from "@/components/seo/BreadcrumbNav";
 import { Header } from "@/components/layout/Header";
@@ -241,12 +242,12 @@ export function ProviderConversionPage({
         </section>
 
         {/* INTERNAL LINKS */}
-        {relatedLinks.length > 0 && (
+        {relatedLinks.filter((l) => !isRetiredPath(l.href)).length > 0 && (
           <section className="py-12 bg-muted/20">
             <div className="container mx-auto px-4 max-w-5xl">
               <h2 className="text-xl font-semibold text-foreground mb-6">Related Provider Resources</h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {relatedLinks.map((link, i) => (
+                {relatedLinks.filter((l) => !isRetiredPath(l.href)).map((link, i) => (
                   <Link key={i} to={link.href} className="flex items-center gap-2 p-3 rounded-lg border bg-background hover:bg-muted/50 transition-colors text-sm text-foreground hover:text-primary">
                     <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
                     {link.label}

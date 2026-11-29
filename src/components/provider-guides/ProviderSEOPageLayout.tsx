@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { BreadcrumbNav } from "@/components/seo/BreadcrumbNav";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/SEO";
@@ -87,7 +88,7 @@ function getRelatedGuides(currentCanonical: string, keywords: string[], maxResul
   ]);
 
   return relatedPages
-    .filter(p => p.href !== currentCanonical)
+    .filter(p => p.href !== currentCanonical && !isRetiredPath(p.href))
     .map(page => {
       const score = page.tags.reduce((acc, tag) => acc + (relevanceTerms.has(tag) ? 1 : 0), 0);
       return { ...page, score };

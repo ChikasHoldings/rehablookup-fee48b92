@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { ProviderConversionPage } from "@/components/provider-guides/ProviderConversionPage";
 import { treatmentProviderConfigs } from "@/data/providerPageConfigs";
 import { providerCities, ProviderCityInfo } from "@/data/providerCityData";
@@ -81,7 +82,7 @@ export default function CityTreatmentProviderPage() {
         { href: `/for-providers-in-${city.stateSlug}`, label: `Providers in ${stateName}` },
         { href: "/rehab-marketing", label: "Rehab Marketing Hub" },
         ...treatmentProviderConfigs
-          .filter(c => c.slug !== config.slug)
+          .filter(c => c.slug !== config.slug && !isRetiredPath(`/provider-guides/${c.slug}`))
           .slice(0, 2)
           .map(c => ({ href: `/get-more-${c.slug}-patients-in-${city.citySlug}-${city.stateSlug}`, label: `${c.label} in ${city.city}` })),
       ]}

@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { ProviderConversionPage } from "@/components/provider-guides/ProviderConversionPage";
 import { providerFinanceConfigs } from "@/data/providerDigitalConfigs";
 import NotFound from "@/pages/NotFound";
@@ -33,7 +34,7 @@ export default function ProviderFinancePage() {
         { href: "/providers/resources", label: "Provider Resource Hub" },
         { href: "/provider-guides/rehab-revenue-diversification", label: "Revenue Diversification" },
         ...providerFinanceConfigs
-          .filter(c => c.slug !== config.slug)
+          .filter(c => c.slug !== config.slug && !isRetiredPath(`/provider-guides/${c.slug}`))
           .slice(0, 2)
           .map(c => ({ href: `/provider-guides/${c.slug}`, label: c.label })),
       ]}
