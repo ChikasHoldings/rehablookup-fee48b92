@@ -326,6 +326,7 @@ const CityPage = () => {
                 { label: "Dual Diagnosis", href: `/treatment-types/dual-diagnosis-treatment/${stateData.slug}` },
                 { label: "Alcohol Rehab", href: `/treatment-types/alcohol-rehabilitation/${stateData.slug}` },
                 { label: "Drug Rehab", href: `/treatment-types/drug-addiction/${stateData.slug}` },
+                { label: "MAT", href: `/treatment-types/medication-assisted-treatment/${stateData.slug}` },
               ].map((chip) => (
                 <Link
                   key={chip.label}

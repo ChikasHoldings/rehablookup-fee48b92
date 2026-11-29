@@ -135,7 +135,9 @@ export const TREATMENT_FILTERS: readonly TreatmentFilterOption[] = [
     serviceMatches: [
       "Medication-Assisted Treatment (MAT)",
       "Medication Assisted",
-      "MAT",
+      // "(MAT)", not "MAT": matching is on text with the spaces removed, so a
+      // bare "mat" also matched "Trauma Therapy" ("traumatherapy").
+      "(MAT)",
       "Suboxone",
       "Methadone",
       "Vivitrol",

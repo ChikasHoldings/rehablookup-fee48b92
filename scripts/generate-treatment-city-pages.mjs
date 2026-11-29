@@ -21,7 +21,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchAllFacilities, fetchAllServices, renderFacilityList } from "./_facility-data.mjs";
 import { seoStyles, seoHeader, seoCtaStrip, seoFooter } from "./_seo-page-shell.mjs";
-import { CITY_CARE, isDistinct, offersCityCare, treatmentCityPath } from "../src/lib/seo/treatmentCity.mjs";
+import { CITY_CARE, careNationalUrl, isDistinct, offersCityCare, treatmentCityPath } from "../src/lib/seo/treatmentCity.mjs";
 import { citiesMatch, statesMatch } from "../src/lib/location/core.mjs";
 import { stateResourcesHtml } from "./inject-state-resources.mjs";
 
@@ -62,7 +62,7 @@ function pageHtml({ care, state, city, matching, total }) {
   const desc = `${matching.length} of the ${total} treatment programs listed in ${city.name}, ${state.name} list ${care.careLabel} in their records. Compare them and contact each program directly.`;
   const crumbs = [
     { name: "Home", url: "/" },
-    { name: care.title, url: `/treatment-types/${care.typeSlug}` },
+    { name: care.title, url: careNationalUrl(care) },
     { name: state.name, url: `/treatment-types/${care.typeSlug}/${state.slug}` },
     { name: city.name, url: urlPath },
   ];

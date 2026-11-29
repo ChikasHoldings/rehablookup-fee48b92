@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { statesData } from "@/data/locationSeoData";
 import { InlineNotFound } from "@/components/InlineNotFound";
 import { SEOLandingTemplate } from "@/components/seo/SEOLandingTemplate";
 import { useStaticFacilities } from "@/hooks/useStaticFacilities";
@@ -97,6 +98,23 @@ export default function TreatmentHubPage() {
       showNearMeLinks
       ctaTitle={`Find ${config.title} Today`}
       ctaSubtitle={`Filter accredited ${config.title.toLowerCase()} by insurance accepted, level of care, and location, then contact them directly.`}
-    />
+    >
+      {config.slug === "mat-programs" && (
+        <section className="border-t py-10">
+          <div className="container max-w-5xl">
+            <h2 className="font-display text-xl font-bold text-foreground md:text-2xl">MAT programs by state</h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm sm:grid-cols-3 md:grid-cols-5">
+              {statesData.map((s) => (
+                <li key={s.slug}>
+                  <Link to={`/treatment-types/medication-assisted-treatment/${s.slug}`} className="text-primary hover:underline">
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+    </SEOLandingTemplate>
   );
 }

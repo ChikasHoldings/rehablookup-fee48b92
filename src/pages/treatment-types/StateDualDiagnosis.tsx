@@ -262,6 +262,7 @@ const StateDualDiagnosis = () => {
 
       <RelatedLinksSection
         treatmentLinks={[
+          { title: "Medication-Assisted Treatment", href: `/treatment-types/medication-assisted-treatment/${stateSlug}` },
           { title: "Detox Programs", href: `/treatment-types/detox-programs/${stateSlug}` },
           { title: "Inpatient Rehab", href: `/treatment-types/residential-inpatient/${stateSlug}` },
           { title: "Outpatient Programs", href: `/treatment-types/outpatient-programs/${stateSlug}` },

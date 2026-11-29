@@ -667,12 +667,17 @@ async function ensureCityHubsInSitemap(prerenderedPaths) {
  * does not know them yet.
  */
 async function ensureTreatmentCityPagesInSitemap(prerenderedPaths) {
-  const { TREATMENT_CITY_PAGES } = await import("../src/data/treatmentCityPages.mjs");
+  const { TREATMENT_CITY_PAGES: cityPages } = await import("../src/data/treatmentCityPages.mjs");
+  // The state MAT pages (2026-11-29) are new too.
+  const TREATMENT_CITY_PAGES = [
+    ...cityPages,
+    ...[...prerenderedPaths].filter((p) => /^\/treatment-types\/medication-assisted-treatment\/[a-z-]+$/.test(p)).sort(),
+  ];
   const mainPath = path.join(publicDir, "sitemap.xml");
   let xml = await readFile(mainPath, "utf8");
   const listed = new Set([...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => (urlPath(m[1]) || "").replace(/\/$/, "")));
   const add = [...new Set(TREATMENT_CITY_PAGES)].filter((p) => prerenderedPaths.has(p) && !listed.has(p) && !pathIsRobotsBlocked(p));
-  console.log(`[sitemap] treatment x city pages: ${TREATMENT_CITY_PAGES.length} built; adding ${add.length} missing from sitemap.xml`);
+  console.log(`[sitemap] treatment x city + state MAT pages: ${TREATMENT_CITY_PAGES.length} built; adding ${add.length} missing from sitemap.xml`);
   if (add.length === 0) return;
   const lastmod = new Date().toISOString().slice(0, 10);
   const blocks = add

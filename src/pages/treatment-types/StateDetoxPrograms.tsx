@@ -277,6 +277,7 @@ const StateDetoxPrograms = () => {
       {/* Related Links */}
       <RelatedLinksSection
         treatmentLinks={[
+          { title: "Medication-Assisted Treatment", href: `/treatment-types/medication-assisted-treatment/${stateSlug}` },
           { title: "Alcohol Rehab", href: `/treatment-types/alcohol-rehabilitation/${stateSlug}` },
           { title: "Drug Addiction", href: `/treatment-types/drug-addiction/${stateSlug}` },
           { title: "Inpatient Rehab", href: `/treatment-types/residential-inpatient/${stateSlug}` },

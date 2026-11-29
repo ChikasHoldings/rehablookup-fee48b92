@@ -742,6 +742,10 @@ async function generateStateTreatmentPages() {
     { routePrefix: "residential-inpatient", label: "Residential Inpatient Rehab" },
     { routePrefix: "outpatient-programs", label: "Outpatient Programs" },
     { routePrefix: "dual-diagnosis-treatment", label: "Dual Diagnosis Treatment" },
+    // Built 2026-11-29 (src/pages/treatment-types/StateMATPrograms.tsx). The
+    // national page is /mat-programs. The crawler snapshot replaces this HTML
+    // with the app's render (listings, counts, agency).
+    { routePrefix: "medication-assisted-treatment", label: "Medication-Assisted Treatment (MAT)", hubUrl: "/mat-programs", hubLabel: "MAT Programs" },
   ];
   for (const tt of treatmentRoutes) {
     for (const state of usStates) {
@@ -760,8 +764,9 @@ async function generateStateTreatmentPages() {
           <p>Most insurance plans cover ${tt.label.toLowerCase()} in ${state}. Call the member services number on your insurance card to confirm your benefits and ask which facilities are in network.</p>`,
         breadcrumbs: [
           { name: "Home", url: "/" },
-          { name: "Treatment Types", url: "/treatment-types" },
-          { name: tt.label, url: `/treatment-types/${tt.routePrefix}` },
+          ...(tt.hubUrl
+            ? [{ name: tt.hubLabel, url: tt.hubUrl }]
+            : [{ name: "Treatment Types", url: "/treatment-types" }, { name: tt.label, url: `/treatment-types/${tt.routePrefix}` }]),
           { name: state, url: `/treatment-types/${tt.routePrefix}/${slug}` },
         ],
         structuredData: [{

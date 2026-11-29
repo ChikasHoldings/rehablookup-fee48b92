@@ -407,6 +407,7 @@ export default function CountyPage() {
               { icon: Brain, title: "Dual Diagnosis", desc: "Integrated mental health + addiction", href: `/treatment-types/dual-diagnosis-treatment/${stateData.slug}` },
               { icon: Activity, title: "Alcohol Rehab", desc: "AUD programs across the state", href: `/treatment-types/alcohol-rehabilitation/${stateData.slug}` },
               { icon: Pill, title: "Drug Rehab", desc: "Opioid, stimulant, polysubstance", href: `/treatment-types/drug-addiction/${stateData.slug}` },
+              { icon: Pill, title: "MAT", desc: "Medication with counseling", href: `/treatment-types/medication-assisted-treatment/${stateData.slug}` },
             ].map((c) => (
               <Link
                 key={c.title}

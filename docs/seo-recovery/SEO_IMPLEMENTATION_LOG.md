@@ -4,6 +4,35 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-29 · MAT pages: 50 state pages and 66 city pages
+
+Owner decision 2026-11-29 ("YES"): build medication-assisted treatment pages for the states and for cities where they are distinct.
+
+**State pages: `/treatment-types/medication-assisted-treatment/{state}`, all 50 states** (`src/pages/treatment-types/StateMATPrograms.tsx`).
+* Content:
+  * the programs whose records list MAT, with the real count;
+  * where they are, linking each city's MAT page where one is built, else the city hub;
+  * what those programs offer and accept, counted over their own records (`LocationFacts`, e.g. "54 of 74 accept Medicaid" in Texas);
+  * the state's substance use agency;
+  * how the three medications for opioid use disorder differ in where you can get them, and questions to ask a program.
+* States with no MAT listing yet show an honest empty state and neighbouring states. Every page fills in as programs join.
+* The national page stays `/mat-programs`. It now lists all 50 state pages.
+* State, city and county hubs link the state's MAT page, as do the other state treatment pages.
+
+**City pages: `/treatment-types/medication-assisted-treatment/{state}/{city}`.** MAT was added to `CITY_CARE` (`src/lib/seo/treatmentCity.mjs`) under the same distinct rule: at least 3 programs, and no more than 80% of the city's listings. That gives 66 pages today; the rule is re-applied from live listings on every build. Every other MAT city combination answers 410.
+
+**Bug fixed: the MAT search filter matched Trauma Therapy.** The filter matches text with spaces removed, so the bare pattern "MAT" also matched "traumatherapy". It affected `/search-results?treatment=mat` and would have inflated these pages. The pattern is now "(MAT)". Live data has exactly one MAT service, "Medication-Assisted Treatment (MAT)", on 1,953 approved listings.
+
+**Article category pages were thin for crawlers.**
+* The 8 `/resources/category/{slug}` pages are in the sitemap, but crawlers got an old stub of about 200 words titled "Category in Treatment".
+* They are now in the crawler snapshot family, so crawlers get the app's render: the real title and the article lists, about 1,500 words.
+
+**Indexability check on production before this change (all live sitemap URLs in these families, as Googlebot):**
+* 116 articles, 585 state and city hubs and 93 treatment x city pages: 786 of 794 return 200, `index, follow` and a self canonical, with an `<h1>` and at least 250 words (median 1,636).
+* The 8 exceptions were the category pages above.
+
+---
+
 ## 2026-11-29 · Crawlers get 404 for URLs the app cannot render (PR #103)
 
 **Problem.** A crawler request that was neither prerendered nor in a 404 family (`/rehab-centers`, `/center`, `/treatment-types`, …) got the SPA shell: HTTP 200, the homepage `<title>` and `index, follow`. Any URL the app has no route for was therefore a soft 404 that read as a copy of the homepage, for example `/this-page-does-not-exist-xyz` and `/mat-programs/texas`. Any stray inbound link created one.
