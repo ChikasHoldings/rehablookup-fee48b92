@@ -27,6 +27,15 @@ Owner decision 2026-11-29 ("YES"): build medication-assisted treatment pages for
 * The 8 `/resources/category/{slug}` pages are in the sitemap, but crawlers got an old stub of about 200 words titled "Category in Treatment".
 * They are now in the crawler snapshot family, so crawlers get the app's render: the real title and the article lists, about 1,500 words.
 
+**Deployment record.** PR #105 squash-merged as `d763a9a`; live on production 2026-11-29. Verified on production as Googlebot:
+* Every live sitemap URL in these families passes: 1,211 of 1,211.
+  * They are 116 articles, 8 category pages, 585 state and city hubs, 50 state MAT pages, and 159 treatment x city pages (93 detox and dual diagnosis, 66 MAT), plus the other state treatment pages and `/mat-programs`.
+  * Each returns 200, `index, follow`, a self canonical and an `<h1>`.
+  * The smallest has 780 words; the median is 1,853.
+* The sitemap has 7,158 URLs and no duplicates.
+* MAT city combinations that are not built return 410. `/treatment-types/medication-assisted-treatment` returns 301 to `/mat-programs`, which links all 50 state pages. The Texas state hub links its MAT page.
+* No runtime errors after deploy.
+
 **Indexability check on production before this change (all live sitemap URLs in these families, as Googlebot):**
 * 116 articles, 585 state and city hubs and 93 treatment x city pages: 786 of 794 return 200, `index, follow` and a self canonical, with an `<h1>` and at least 250 words (median 1,636).
 * The 8 exceptions were the category pages above.
