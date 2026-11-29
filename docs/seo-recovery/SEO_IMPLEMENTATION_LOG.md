@@ -4,6 +4,48 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-29 · Titles that fit, and the remaining "top-rated" and verification claims removed
+
+The trigger was the Bing Webmaster Tools SEO analysis (`data/bing-2026-11-29/SEOAnalysisSummary.csv`): "Title too long" (high severity), "<h1> missing" (high), and 30 URLs "cannot appear in Copilot".
+
+**Measured on production first, for all 7,158 sitemap URLs:**
+* 5,402 titles were longer than 70 characters:
+  * 3,665 facility pages ("{name} - Addiction Treatment in {City}, {State} | RehabLookup", up to 165 characters);
+  * 741 city hubs ("… | Find Treatment | RehabLookup");
+  * 526 insurance-by-state pages ("… — Find In-Network Treatment | RehabLookup").
+* Every page has an `<h1>`. The 3 Bing flagged were old URLs.
+* No page carries noarchive, nocache or nosnippet.
+
+**Titles (`src/lib/seo/pageTitle.ts`):**
+* `fitTitle` is applied in `SEO.tsx` and in the provider-guide layout. It keeps "{title} | RehabLookup" when that is at most 65 characters. Otherwise it drops trailing filler segments ("| Find Treatment", "— …"), then the suffix, then cuts at a word boundary. Every title ends up at most 70 characters.
+* Facility pages use `facilityTitle`: "{name} – {City}, {ST}". The name is shortened, never the location.
+* Generator pages served without a snapshot are shortened at the source:
+  * insurance × state: "{Insurer} Rehab Coverage in {State} | RehabLookup";
+  * best-in-state: "Best Rehab Centers in {State} 2026 | RehabLookup".
+* Simulated on the live titles: 0 of 3,362 non-facility pages remain over 70 characters (67 are cut with "…").
+
+**Claims removed:**
+* **"Top-rated":** RehabLookup has no rating data behind it.
+  * Removed from the best-in-state pages: titles, descriptions, the hero badge "Top-Rated & Verified" and the CTA.
+  * Removed from the USA best-rehab and top-detox pages, which also said "proven outcomes" and "curated network includes only accredited…".
+  * Removed from the Locations page, the Arizona hub, state articles and the homepage grid label.
+  * `/rehab-centers` "Top Rated Programs" put **paid featured listings first**. It is now "Featured and Listed Programs".
+* **"Verified listings":** removed from best-in-state descriptions. Listings are not independently verified.
+* **"RehabLookup helps you verify your behavioral health benefits":** removed from 640 insurance-by-state pages. Insurance verification is a retired service.
+* **Article `best-rehab-bcbs-2026`:** "top-rated" removed from its excerpt and meta description. Migration `20261129000100_bcbs_article_remove_top_rated.sql`; the backup is in `seo_recovery_backup.blog_articles_top_rated_20261129` and `updated_at` was kept.
+* **`check-trust-claims`** now also rejects:
+  * "top-rated {facilities|programs|…}";
+  * "Top-Rated & Verified", "Top-Rated Centers" and "Top Rated Programs";
+  * "Verified listings";
+  * "proven outcomes" and "curated network includes only";
+  * "RehabLookup helps you verify … benefits".
+
+**Not changed:**
+* The review-based "Top Rated" badge (4.5+ stars with 10+ reviews), which is backed by data.
+* The CEO article's "most trusted" claim. That is the owner's content to edit.
+
+---
+
 ## 2026-11-29 · Launch: search engine submission and AI crawler access
 
 **AI crawler access, verified on production:**

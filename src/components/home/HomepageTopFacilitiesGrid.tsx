@@ -102,7 +102,7 @@ export function HomepageTopFacilitiesGrid() {
             <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 mb-2">
               <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden />
               <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-                Top-Rated Centers
+                From the directory
               </span>
             </div>
             <h2

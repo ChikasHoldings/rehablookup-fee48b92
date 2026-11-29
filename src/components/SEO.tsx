@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { fitTitle } from "@/lib/seo/pageTitle";
 import { resolveFacilitySlug, buildFacilityPath } from "@/lib/slugUtils";
 
 interface SEOProps {
@@ -117,7 +118,8 @@ export function SEO({
   prevUrl,
   nextUrl,
 }: SEOProps) {
-  const fullTitle = title === SITE_NAME || title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  // Fits search results (src/lib/seo/pageTitle.ts): filler, then the suffix, are dropped first.
+  const fullTitle = fitTitle(title);
   
   // Auto-generate canonical from current path if not provided, always normalize
   const normalizedCanonical = canonical 

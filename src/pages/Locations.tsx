@@ -210,7 +210,7 @@ const Locations = () => {
           centers" entry point before they pick a state/region/city. */}
       <FeaturedCentersSection
         title="Featured Treatment Centers"
-        description="Top-rated facilities across the country"
+        description="Listed facilities across the country"
         limit={8}
         className="border-b border-border"
       />

@@ -17,7 +17,7 @@ const TopDetoxCentersUSA = () => {
     <Layout>
       <SEO
         title="Top Detox Centers USA | Best Medical Detox Facilities America"
-        description="Discover the top-rated medical detox centers in the USA. Accredited facilities with 24/7 medical staff, FDA-approved protocols, and proven outcomes."
+        description="Compare medical detox programs listed in the USA, and learn what to check before you choose one: accreditation, state licensing, medical staffing and withdrawal protocols."
         canonical="/top-detox-centers-usa"
         keywords={["top detox centers USA", "best detox facilities America", "medical detox centers USA", "highest rated detox USA", "best drug detox America"]}
         structuredData={{
@@ -78,7 +78,7 @@ const TopDetoxCentersUSA = () => {
       </section>
 
       <WhyUSATreatment />
-      <StateDestinations title="Top States for Medical Detox" subtitle="These states have the highest concentration of accredited, top-rated detox facilities." />
+      <StateDestinations title="Top States for Medical Detox" subtitle="States with many listed detox programs." />
       <CountriesServed />
       <InternationalFAQ title="Top Detox Center FAQs" subtitle="Common questions about America's highest-rated detoxification facilities." faqs={faqs} schemaId="top-detox-usa-faq" />
       <DirectorySearchCTA title="Access America's Top Detox Centers" description="Filter detox listings by location, medical detox capability, and accepted insurance, then contact facilities directly." />

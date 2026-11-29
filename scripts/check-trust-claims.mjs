@@ -33,6 +33,7 @@ export const BANNED = [
   [/free insurance verification tool/i, "retired insurance-verification tool"],
   [/use our free insurance verification/i, "retired insurance-verification tool"],
   [/Medical Advisory Board/i, "no medical advisory board exists"],
+  [/RehabLookup (?:helps you|will) verify (?:your )?(?:insurance|behavioral health benefits|benefits)/i, "retired insurance-verification service"],
   [/Free Concierge Placement|Hand-matched placement|concierge placement/i, "retired concierge / placement service", { publicOnly: true }],
   [/Create a free account/i, "consumer accounts were retired"],
   [/Sign in to leave a review/i, "consumer accounts were retired"],
@@ -53,6 +54,11 @@ export const BANNED = [
   // 2026-11-28: hero badges and subtitles ("Verified Programs", "verified, accredited programs").
   [/\bVerified Programs\b/, "listings are not verified", { publicOnly: true }],
   [/\bbrowse verified\b/i, "listings are not verified", { publicOnly: true }],
+  // 2026-11-29: no rating data backs a "top-rated" label, and paid placements sorted first must not be called top rated.
+  [/\btop[- ]rated (?:facilit|programs|addiction|rehab|treatment|detox|centers|programs)/i, "no ratings back a top-rated claim", { publicOnly: true }],
+  [/Top-Rated (?:&|and) Verified|Top-Rated Centers|Top Rated Programs/, "no ratings back a top-rated claim", { publicOnly: true }],
+  [/\bVerified listings\b/, "listings are not independently verified", { publicOnly: true }],
+  [/proven (?:outcomes|track records)|curated network includes only/i, "unsupported outcome / curation claim", { publicOnly: true }],
   [/verified,\s+accredited programs/i, "listings are not independently verified", { publicOnly: true }],
   [/Verified facilities receive \d/i, "unsupported verified-listing statistic"],
   [/Each accreditation is independently reviewed by our team/i, "accreditations are not independently reviewed"],

@@ -105,3 +105,29 @@ The firewall **denies Applebot** (Apple Search, Spotlight and Siri), **GoogleOth
 * The directory now has an indexable hub (`/locations`, which `/rehab-centers` now 301s to).
 * The programmatic families are **not** removed yet. They await owner approval (`SEO_REMOVAL_PLAN.md`).
 * No recovery timeline is implied. If Incident 1 was algorithmic, improvement is normally seen only after Google re-crawls and re-evaluates the site, often around a later core update.
+
+## New evidence (2026-11-29): Bing Webmaster Tools
+
+Exports are in `data/bing-2026-11-29/`.
+
+* **Bing collapsed on the same days as Google.** Bing impressions were 469 on 2026-05-26, 15 on 05-27 and **0 from 05-28 to 08-26**. Google fell from 1,253 on 05-28 to 38 on 05-29.
+  * Two independent engines dropping within a day of each other points to a **site-side cause** around 2026-05-26 to 05-28, not a Google algorithm update.
+  * Repository changes in that window touched canonicals and crawler routing:
+    * 05-25: humans always get the SPA, never the prerendered shell (`81a98582b6`);
+    * 05-29: per-page canonical via Helmet, hardcoded duplicates dropped (`42bf41cf73`);
+    * 05-29: robots.txt `/search-results` disallows dropped.
+  * Vercel's deployment list starts 2026-06-24, so it cannot show which build was live on 05-27. **The cause is still unconfirmed.**
+* **Bing recovered on 2026-08-27; Google did not.**
+  * Bing showed 185 impressions on 08-27 and peaked on 09-19 to 09-23 at 1,000 to 1,150 impressions and 70 to 92 clicks a day.
+  * This explains the GA4 organic visits in late August and September while GSC showed 0 clicks (§8 of SEO_PERFORMANCE_BASELINE.md).
+* **Bing traffic is almost all the homepage.** In Site Explorer the homepage has 18,214 of 18,423 impressions and 658 of 668 clicks. The other URLs Bing reports are mostly `/{x}-in-{city}` combos: 401 of them now answer 410.
+* **Copilot cites the site:** 13,965 citations since 08-27 (6,044 in September; 3,503 from November 1 to 27), across 5 to 29 pages a day.
+* Monthly Bing totals:
+
+| Month | Clicks | Impressions | Copilot citations |
+|---|---|---|---|
+| May | 79 | 2,062 | 0 |
+| Sep | 703 | 19,077 | 6,044 |
+| Oct | 286 | 9,178 | 4,009 |
+| Nov 1–27 | 105 | 4,748 | 3,503 |
+

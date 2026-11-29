@@ -335,11 +335,11 @@ function insuranceStatePage(urlPath) {
   const title = `${providerName} Rehab Coverage in ${stateName}`;
   return {
     title,
-    metaTitle: `${title} — Find In-Network Treatment | RehabLookup`,
+    metaTitle: `${title} | RehabLookup`,
     metaDesc: `Find rehab centers in ${stateName} that accept ${providerName} insurance. Verify your behavioral health benefits and find in-network addiction treatment facilities.`,
     h1: title,
     content: `
-      <p>Find addiction treatment centers in ${stateName} that accept ${providerName} insurance. RehabLookup helps you verify your behavioral health benefits and locate in-network facilities for detox, inpatient, and outpatient treatment.</p>
+      <p>Find addiction treatment centers in ${stateName} that accept ${providerName} insurance. Check your behavioral health benefits with your plan and ask each facility whether it is in network for detox, inpatient, or outpatient treatment.</p>
       <h2>${providerName} Coverage for Addiction Treatment in ${stateName}</h2>
       <p>Under the Mental Health Parity and Addiction Equity Act (MHPAEA), ${providerName} is required to cover substance use disorder treatment at the same level as medical and surgical benefits. This includes medical detox, residential treatment, PHP, IOP, and outpatient services.</p>
       <h2>How to Verify Your ${providerName} Benefits</h2>

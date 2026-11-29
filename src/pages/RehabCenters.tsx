@@ -455,14 +455,14 @@ const RehabCenters = () => {
           visitor's state / nearby / national pools are all empty. */}
       <HomepageGeoFeaturedRail />
 
-      {/* Top Rated Programs */}
+      {/* Featured (paid) first, then by rating: not a "top rated" ranking */}
       <section className="bg-background py-10 md:py-14">
         <div className="container">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="font-display text-xl md:text-2xl font-bold text-foreground flex items-center gap-2">
                 <Award className="h-5 w-5 md:h-6 md:w-6 text-primary" />
-                Top Rated Programs
+                Featured and Listed Programs
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
                 Highly rated treatment centers trusted by thousands

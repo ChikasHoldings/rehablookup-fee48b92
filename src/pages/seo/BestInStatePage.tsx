@@ -131,7 +131,7 @@ export default function BestInStatePage() {
       heroSubtitle={stateConfig.heroSubtitle}
       heroLocation={stateConfig.state}
       heroImage={getStateImage(stateConfig.slug)}
-      heroBadge="Top-Rated & Verified"
+      heroBadge="Directory listings"
       introContent={stateConfig.introContent}
       sections={stateConfig.sections}
       whatToExpect={stateConfig.whatToExpect}
@@ -149,7 +149,7 @@ export default function BestInStatePage() {
       showInsuranceLinks
       showNearMeLinks
       ctaTitle={`Find the Best Treatment in ${stateConfig.state}`}
-      ctaSubtitle={`Compare top-rated programs in ${stateConfig.state} side by side, then contact them directly. Free to search, no obligation.`}
+      ctaSubtitle={`Compare listed programs in ${stateConfig.state} side by side, then contact them directly. Free to search, no obligation.`}
     />
   );
 }
