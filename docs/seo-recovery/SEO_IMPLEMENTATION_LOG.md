@@ -4,6 +4,29 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-29 · Duplicate pages: insurer × state pages deleted where the insurer sells no plan (225, 410); exact duplicates 301 (PR #116)
+
+Owner decisions 2026-11-29: "fix the duplicate pages"; for insurer × state near-duplicates, "Delete where not offered".
+
+### Exact duplicates (PR [ChikasHoldings/rehablookup-fee48b92#116](https://github.com/ChikasHoldings/rehablookup-fee48b92/pull/116))
+* `/rehab-centers/{mississippi/county/jackson, mississippi/county/madison, ohio/county/hamilton, rhode-island/county/bristol}` 301 to their `-xx-co` canonical slugs (county alias rule now also strips `-xx-co`).
+* `/how-to-pay-for-rehab-without-insurance` 301 to `/rehab-without-insurance` (same topic and H1).
+
+### Insurer × state pages
+* `src/data/insurerFootprints.mjs`: each commercial insurer's 2026 states by plan line (employer, marketplace, Medicare Advantage, Medicaid), with sources (CMS 2026 marketplace plan files, CMS Medicare Advantage contract service area file Nov 2026, insurers' own pages).
+* `src/lib/seo/retired.mjs`: `/insurance/{insurer}/{state}` answers 410 Gone where the insurer sells no plan in the state; the page leaves the sitemap, the build and every link list. 225 pages: Highmark 46, Kaiser Permanente 41, Anthem 36, Oscar 30, Molina 29, Ambetter 21, WellCare 18, Humana 4. In the 2026-11-22 Search Console export they had 0 clicks and 117 impressions (all `/insurance/molina-rehab/colorado`; Molina sells no plan in Colorado).
+* Kept: every state for Aetna, Blue Cross Blue Shield, Cigna and UnitedHealthcare (employer plans in all states), and for Medicare, Medicaid, TRICARE and Magellan Health (no footprint record).
+* Kept pages gain "How {insurer} works in {state}" (`src/lib/seo/insurerInState.ts`): the plan lines sold there in 2026, the Medicaid brand where it differs, the behavioral health administrator where the insurer names one, and for each line who regulates it and where appeals go.
+* Choices: Part D drug-only plans do not count; BCBS has no Medicaid line (the compiled list was incomplete); Kaiser Nevada counts Medicare Advantage only (2026 employer and marketplace plans there are still Hometown Health); no "does not sell" statements, since lists may be incomplete.
+* Committed build files edited by filter, not regenerated from a partial local build: `public/sitemap.xml` (3,233 → 3,008 URLs, exactly the 225 removed), `public/prerender-manifest.json`, `prerender-manifest.ts`. `scripts/baselines/sitemap-coverage-baseline.json` total floor 3,140 → 2,830 (production sitemap 3,055 − 225).
+* Review each plan year: Cigna ends individual plans on 2027-01-01; several marketplace footprints change for 2027.
+
+### Tested
+* vitest 1,286/1,286, including `insurerFootprints.test.ts` (records use real states and have sources; a page is deleted exactly where the insurer sells no plan; public programs keep every state; drug-only plans do not count; sitemap has no deleted page; section content per state).
+* `remove-retired-pages --check --links`: no deleted page has an HTML file and no page links to one.
+
+---
+
 ## 2026-11-29 · Full technical audit and fixes (PR #114)
 
 PR: [ChikasHoldings/rehablookup-fee48b92#114](https://github.com/ChikasHoldings/rehablookup-fee48b92/pull/114). Full report: `SEO_TECHNICAL_AUDIT_2026-11-29.md`.

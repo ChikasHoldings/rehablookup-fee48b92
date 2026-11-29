@@ -2,7 +2,7 @@ import { INSURER_FOOTPRINTS, insurerLinesIn, type PlanLine } from "@/data/insure
 
 /**
  * "How {insurer} works in {state}": the plan lines the insurer sells in the
- * state and who administers their substance use benefits, from
+ * state (2026) and, where the insurer names one, who administers its substance use benefits, from
  * src/data/insurerFootprints.mjs (sourced from the insurers' own pages and
  * CMS). Each line adds the rule that actually differs for it: who regulates
  * the plan and where an appeal goes. Returns null for an insurer with no
@@ -46,20 +46,16 @@ export function insurerInStateSection(
   if (!fp) return null;
   const lines = ORDER.filter((l) => insurerLinesIn(insurerSlug, stateSlug).includes(l));
   if (lines.length === 0) return null;
-  const notOffered = ORDER.filter((l) => fp.lines[l] && !lines.includes(l));
-
   const parts = [
-    `In ${stateName}, ${insurerName} offers ${list(lines.map((l) => LINE_TEXT[l].label))}.`,
+    `For 2026, ${insurerName} sells ${list(lines.map((l) => LINE_TEXT[l].label))} in ${stateName}${lines.includes("medicare_advantage") ? " (Medicare Advantage plans may cover only some counties)" : ""}.`,
   ];
-  const brand = fp.stateBrands?.[stateSlug];
-  if (brand) parts.push(`Plans here are sold as ${brand}.`);
+  const stateNote = fp.stateNotes?.[stateSlug];
+  if (stateNote) parts.push(stateNote);
   const medicaidBrand = fp.medicaidBrands?.[stateSlug];
   if (medicaidBrand && lines.includes("medicaid")) parts.push(`Its Medicaid plan here is ${medicaidBrand}.`);
-  if (notOffered.length > 0) {
-    parts.push(`It does not sell ${list(notOffered.map((l) => LINE_TEXT[l].label))} in ${stateName}.`);
-  }
   const bh = fp.behavioralHealthByState?.[stateSlug] ?? fp.behavioralHealth;
-  if (bh) parts.push(`Substance use and mental health benefits are managed by ${bh}, which handles prior authorization and keeps the list of in-network programs.`);
+  if (fp.note) parts.push(fp.note);
+  else if (bh) parts.push(`Substance use and mental health benefits are managed by ${bh}, which handles prior authorization and keeps the list of in-network programs.`);
   parts.push(...lines.map((l) => LINE_TEXT[l].detail));
 
   return { heading: `How ${insurerName} Works in ${stateName}`, content: parts.join(" ") };
