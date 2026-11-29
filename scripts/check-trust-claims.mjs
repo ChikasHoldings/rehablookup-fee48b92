@@ -51,6 +51,7 @@ export const BANNED = [
   // screens about the verification badge are not public pages).
   [/\b(?:compare|browse|find|search|with|of|to) (?:our )?verified (?:treatment |rehab )?(?:programs|facilit|centers|providers)/i, "listings are not verified", { publicOnly: true }],
   [/largest verified rehab directory/i, "unsupported directory-size / verification claim"],
+  [/most trusted (?:rehab|name|platform|directory|source)/i, "unsupported superlative"],
   // 2026-11-28: hero badges and subtitles ("Verified Programs", "verified, accredited programs").
   [/\bVerified Programs\b/, "listings are not verified", { publicOnly: true }],
   [/\bbrowse verified\b/i, "listings are not verified", { publicOnly: true }],

@@ -40,6 +40,26 @@ The trigger was the Bing Webmaster Tools SEO analysis (`data/bing-2026-11-29/SEO
   * "proven outcomes" and "curated network includes only";
   * "RehabLookup helps you verify … benefits".
 
+**Dead facility websites (from the first nightly link check, 2026-11-29):**
+* 182 external links were flagged. I rechecked them with a browser user agent:
+  * 15 return 404;
+  * 24 domains no longer resolve in DNS.
+* Those 39 URLs were on 45 listings, all SAMHSA-imported and unclaimed. `website` is now NULL on those 45 rows.
+  * Migration `20261129000200_remove_dead_facility_websites.sql`; the backup is in `seo_recovery_backup.facilities_dead_website_20261129`.
+  * A facility can add a working website by claiming its listing.
+  * Re-running a SAMHSA import with the same data would restore these URLs; the nightly link check would flag them again.
+* The other failures were left alone because they cannot be confirmed dead: bot blocking (403), timeouts, and domains that still resolve.
+
+**CEO note excerpt:**
+* The body and meta description were already rewritten at render time (`directoryArticleOverride.ts`). The excerpt, used in Article JSON-LD and on cards, still said "the most trusted rehab discovery platform in America".
+* Fixed by migration `20261129000300_ceo_note_excerpt_without_most_trusted.sql`; the backup is in `seo_recovery_backup.blog_articles_ceo_excerpt_20261129` and `updated_at` was kept.
+* `check-trust-claims` now rejects "most trusted {rehab|name|platform|…}".
+
+**Found, not fixed here (owner decision): unsourced statistics on `/provider-guides/`.** There are about 1,146 percentage figures in 74 provider-guide source files, mostly written as fact with no source. Examples:
+* "78% of treatment admissions go to the facility that responds first";
+* "45% of new treatment centers close within 3 years";
+* "Interventionist referrals convert at 70-90%".
+
 **Not changed:**
 * The review-based "Top Rated" badge (4.5+ stars with 10+ reviews), which is backed by data.
 * The CEO article's "most trusted" claim. That is the owner's content to edit.
