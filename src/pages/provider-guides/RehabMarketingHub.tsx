@@ -27,7 +27,8 @@ export default function RehabMarketingHub() {
   return (
     <>
       <Helmet>
-        <title>Rehab Marketing Hub: Get More Patients for Your Treatment Center | RehabLookup</title>
+        <title>Rehab Marketing Hub for Treatment Centers | RehabLookup</title>
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="description" content="Complete rehab marketing resource center. Explore city-level guides, treatment marketing strategies, insurance patient acquisition, and industry comparisons." />
         <link rel="canonical" href="https://rehablookup.com/rehab-marketing" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>

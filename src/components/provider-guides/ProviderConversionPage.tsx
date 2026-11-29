@@ -58,6 +58,7 @@ export function ProviderConversionPage({
       <Helmet>
         <title>{fitTitle(metaTitle)}</title>
         <meta name="description" content={metaDescription} />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="keywords" content={keywords.join(", ")} />
         <link rel="canonical" href={`https://rehablookup.com${canonical}`} />
         <meta property="og:title" content={metaTitle} />
