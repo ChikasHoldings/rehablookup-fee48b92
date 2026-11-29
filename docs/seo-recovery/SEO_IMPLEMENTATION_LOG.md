@@ -22,6 +22,15 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
   * humans always get the SPA;
   * social crawlers still get the share card.
 
+**Deployment record.** PR #107 squash-merged as `e0f3224`; live on production 2026-11-29. Verified on production as Googlebot:
+* Made-up `/resources/...` and `/providers/resources/...` addresses return 404 with `noindex, nofollow`.
+* All 108 live sitemap articles still return 200 and pass the indexability check (smallest 1,410 words, median 1,553).
+* Old slugs still 301 (`/resources/php-vs-iop`). A real provider guide returns 200.
+* Humans get the app for an unknown slug. Facebook's crawler still gets articles.
+* No runtime errors after deploy.
+
+**Owner decision (2026-11-29): rebuild the 23 provider guides.** Drafts for review are in `docs/seo-recovery/provider-guide-drafts/` (PR #108). They ship only after approval.
+
 **Open, owner decision needed: the 23 provider guides (`/providers/resources/{slug}`).**
 * They have no prerendered page and are not in the sitemap. Crawlers get the SPA shell, with the homepage `<title>` until JavaScript runs.
 * They are short (130 to 450 words, B2B marketing) and overlap the 254 `/provider-guides/` pages that are in the sitemap.
