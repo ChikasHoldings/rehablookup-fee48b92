@@ -165,7 +165,9 @@ export function SmartInternalLinks({
   // --- Insurance+State pages: link to other insurers in state, cities ---
   if (pageType === "insurance-state" && stateSlug && insurerSlug) {
     // Other insurers in this state
-    const otherInsurers = insurerConfigs.filter((i) => i.slug !== insurerSlug).slice(0, 6);
+    const otherInsurers = insurerConfigs
+      .filter((i) => i.slug !== insurerSlug && !isRetiredPath(`/insurance/${i.slug}/${stateSlug}`))
+      .slice(0, 6);
     groups.push({
       title: `Other Insurance in ${stateName}`,
       icon: <Shield className="h-4 w-4 text-accent" />,
