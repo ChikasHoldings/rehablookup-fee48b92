@@ -17,11 +17,10 @@ export default function MATClinicMarketing() {
           heading: "The Growing Demand for MAT Programs",
           content: "With opioid-related overdose deaths remaining at crisis levels, demand for medication-assisted treatment has never been higher. Federal policy changes, insurance parity requirements, and growing evidence supporting MAT effectiveness create unprecedented opportunity for program expansion.",
           bullets: [
-            "Only 20% of people with opioid use disorder currently receive MAT",
+            "Many people with opioid use disorder still do not receive medication treatment",
             "The removal of the X-waiver requirement has expanded prescribing eligibility",
             "Insurance coverage for MAT has improved significantly under mental health parity laws",
-            "MAT reduces overdose mortality by 50-75% compared to abstinence-only approaches",
-            "Community-based MAT programs can serve 200+ patients per physician",
+            "MAT is associated with lower overdose mortality than abstinence-only approaches",
           ],
         },
         {

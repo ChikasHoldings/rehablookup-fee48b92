@@ -9,17 +9,15 @@ export default function DualDiagnosisTreatmentMarketing() {
       canonical="/provider-guides/dual-diagnosis-treatment-marketing"
       keywords={["dual diagnosis treatment marketing", "co-occurring disorder marketing", "mental health and addiction marketing", "dual diagnosis program growth", "integrated treatment marketing"]}
       heroHeadline="Dual Diagnosis Treatment Marketing: Reach Patients Who Need Integrated Care"
-      heroSubheadline="50% of people with substance use disorders have a co-occurring mental health condition. Dual diagnosis programs command higher reimbursement rates and longer stays — here's how to market yours."
+      heroSubheadline="Many people with substance use disorders also have a co-occurring mental health condition. Integrated programs that treat both need specific, credible marketing — here's how to market yours."
       sections={[
         {
           heading: "The Dual Diagnosis Market Opportunity",
-          content: "Dual diagnosis (co-occurring mental health and substance use disorders) represents the fastest-growing segment of addiction treatment. Nearly 50% of individuals with a substance use disorder also have a diagnosable mental health condition — yet only 7% receive integrated treatment. This massive treatment gap creates an extraordinary opportunity for facilities that can effectively market their dual diagnosis capabilities. Dual diagnosis programs typically command 20-40% higher reimbursement rates and achieve longer average lengths of stay.",
+          content: "Dual diagnosis (co-occurring mental health and substance use disorders) is a large and underserved part of addiction treatment. Many individuals with a substance use disorder also have a diagnosable mental health condition, yet relatively few receive integrated treatment for both. This treatment gap creates an opportunity for facilities that can credibly market their dual diagnosis capabilities.",
           bullets: [
-            "9.2 million US adults have co-occurring SUD and mental health disorders",
-            "Only 7% of individuals with co-occurring disorders receive integrated treatment",
-            "Dual diagnosis programs see 20-40% higher reimbursement rates than SUD-only",
-            "Average length of stay is 40% longer for dual diagnosis patients",
-            "Search volume for 'dual diagnosis treatment' has increased 85% since 2022",
+            "Many people with co-occurring disorders never receive integrated treatment for both conditions",
+            "Integrated care can support higher levels of care when medical necessity is documented",
+            "Check search demand for dual diagnosis terms in your market with a keyword research tool",
           ],
         },
         {
@@ -35,7 +33,7 @@ export default function DualDiagnosisTreatmentMarketing() {
         },
         {
           heading: "SEO and Content Strategy for Dual Diagnosis Keywords",
-          content: "Dual diagnosis keywords are high-intent and less competitive than general addiction treatment terms. Create dedicated landing pages for each condition pair: 'depression and alcohol treatment,' 'PTSD and addiction treatment,' 'anxiety and substance abuse treatment,' and 'bipolar disorder and drug addiction treatment.' These long-tail keywords convert at 2-3x the rate of generic rehab keywords because they describe patients who already understand their needs and are actively seeking specialized care.",
+          content: "Dual diagnosis keywords are high-intent and less competitive than general addiction treatment terms. Create dedicated landing pages for each condition pair: 'depression and alcohol treatment,' 'PTSD and addiction treatment,' 'anxiety and substance abuse treatment,' and 'bipolar disorder and drug addiction treatment.' These long-tail keywords tend to reach patients who already understand their needs and are actively seeking specialized care.",
           bullets: [
             "Create pages for each condition pair: 'depression and alcoholism treatment,' 'PTSD and addiction'",
             "Target long-tail keywords: 'dual diagnosis treatment center near me,' 'co-occurring disorder rehab'",
@@ -46,7 +44,7 @@ export default function DualDiagnosisTreatmentMarketing() {
         },
         {
           heading: "Referral Networks for Dual Diagnosis Programs",
-          content: "Dual diagnosis programs thrive on professional referral relationships. Mental health professionals — psychiatrists, psychologists, therapists — are your #1 referral source. They routinely see patients whose addiction is undermining their mental health treatment. Build relationships with community mental health centers, psychiatric hospitals, emergency departments, and primary care physicians. Offer to serve as their treatment partner: you handle the addiction component while coordinating ongoing psychiatric care.",
+          content: "Dual diagnosis programs thrive on professional referral relationships. Mental health professionals — psychiatrists, psychologists, therapists — are a key referral source. They routinely see patients whose addiction is undermining their mental health treatment. Build relationships with community mental health centers, psychiatric hospitals, emergency departments, and primary care physicians. Offer to serve as their treatment partner: you handle the addiction component while coordinating ongoing psychiatric care.",
           bullets: [
             "Build referral relationships with psychiatrists and psychologists in your region",
             "Partner with community mental health centers for step-down and step-up referrals",
@@ -57,11 +55,11 @@ export default function DualDiagnosisTreatmentMarketing() {
         },
         {
           heading: "Insurance Verification for Dual Diagnosis: Maximizing Coverage",
-          content: "Dual diagnosis treatment is reimbursed at higher rates because it involves concurrent treatment of two distinct conditions. Verify both behavioral health and mental health benefits separately — many plans have different authorization requirements for SUD treatment versus mental health treatment. Use primary diagnoses strategically: in some cases, leading with the mental health diagnosis (Major Depressive Disorder, PTSD) may result in better coverage than a primary SUD diagnosis. Always verify medical necessity criteria for the integrated treatment approach.",
+          content: "Dual diagnosis treatment involves concurrent treatment of two distinct conditions, so coverage depends on both sets of benefits. Verify both behavioral health and mental health benefits separately — many plans have different authorization requirements for SUD treatment versus mental health treatment. Code the primary diagnosis as the clinician documents it, as the condition chiefly responsible for the episode of care, not by which one pays better. Check each plan's medical necessity criteria for integrated treatment before admission.",
           bullets: [
             "Verify both SUD and mental health benefits separately on every policy",
             "Dual diagnosis often qualifies for higher levels of care and longer stays",
-            "Use the primary diagnosis that provides the best coverage pathway",
+            "Code the primary diagnosis your clinical documentation supports",
             "Document medical necessity for integrated treatment to prevent denial",
             "Submit concurrent reviews documenting both SUD and mental health progress",
           ],

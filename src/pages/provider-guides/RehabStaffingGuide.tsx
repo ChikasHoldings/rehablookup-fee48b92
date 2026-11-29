@@ -11,27 +11,27 @@ export default function RehabStaffingGuide() {
       canonical="/provider-guides/treatment-center-staffing-guide"
       keywords={["treatment center staffing", "rehab center staffing ratios", "addiction counselor recruitment", "behavioral health staffing", "rehab staff retention"]}
       heroHeadline="Treatment Center Staffing Guide: Building a Clinical Team That Delivers"
-      heroSubheadline="Your staff is your product. Learn how leading treatment centers recruit, train, and retain clinical talent in the most competitive hiring market in industry history."
+      heroSubheadline="Your staff is your product. Learn how leading treatment centers recruit, train, and retain clinical talent in a highly competitive hiring market."
       sections={[
         {
           heading: "The Staffing Crisis in Behavioral Health",
           content: "The behavioral health industry faces unprecedented staffing challenges. Demand for treatment has surged while the pipeline of licensed clinicians remains constrained. Treatment centers that develop effective recruitment and retention strategies gain a significant competitive advantage.",
           bullets: [
-            "77% of treatment centers report difficulty hiring qualified clinical staff",
-            "Average annual turnover for addiction counselors exceeds 30%",
-            "The cost of replacing a single licensed clinician is $15,000-$25,000",
-            "Burnout is the #1 reason clinical staff leave the treatment industry",
-            "Facilities with strong culture and support systems have 50% lower turnover",
+            "Hiring qualified clinical staff is a common challenge for treatment centers",
+            "Turnover among addiction counselors is a long-standing problem for the field",
+            "Replacing a licensed clinician costs recruiting time, onboarding and lost capacity",
+            "Burnout is a major reason clinical staff leave the treatment industry",
+            "Strong culture and support systems help facilities keep clinical staff",
           ],
         },
         {
           heading: "Essential Staffing Ratios by Level of Care",
-          content: "Proper staffing ratios ensure both regulatory compliance and quality patient care. Understanding the staffing requirements for each level of care helps facilities budget accurately and maintain accreditation standards.",
+          content: "Proper staffing ratios ensure both regulatory compliance and quality patient care. Understanding the staffing requirements for each level of care helps facilities budget accurately and maintain accreditation standards. Requirements vary by state, so confirm them with your licensing agency.",
           bullets: [
-            "Residential detox: 1 nurse per 6-8 patients, 24/7 coverage required",
-            "Residential treatment: 1 clinician per 8-12 patients, plus behavioral health techs",
-            "PHP (Partial Hospitalization): 1 clinician per 10-12 patients during programming hours",
-            "IOP (Intensive Outpatient): 1 clinician per 10-15 patients, group facilitators",
+            "Residential detox: 24/7 nursing coverage, with nurse-to-patient ratios set by state rules and patient acuity",
+            "Residential treatment: clinician caseloads and behavioral health tech coverage that meet state and accreditation standards",
+            "PHP (Partial Hospitalization): clinician coverage for all programming hours",
+            "IOP (Intensive Outpatient): clinicians and group facilitators sized to your group schedule",
             "Medical Director oversight required for all levels of care involving medication",
           ],
         },
@@ -71,7 +71,7 @@ export default function RehabStaffingGuide() {
       ]}
       images={[
         { src: pgGetMorePatients, alt: "Clinical team meeting at a treatment center", caption: "Regular clinical supervision improves retention and patient outcomes." },
-        { src: treatmentFacility, alt: "Treatment center clinical staff providing care", caption: "Facilities that invest in staff culture retain talent 50% longer than industry average." },
+        { src: treatmentFacility, alt: "Treatment center clinical staff providing care", caption: "Facilities that invest in staff culture keep clinical talent longer." },
       ]}
     />
   );

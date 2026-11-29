@@ -15,12 +15,12 @@ export default function AddictionTreatmentLeadGeneration() {
       sections={[
         {
           heading: "The Lead Quality Crisis in Addiction Treatment",
-          content: "The addiction treatment industry has a lead quality problem. Lead aggregators sell the same inquiry to 5-10 facilities simultaneously, creating a race-to-the-bottom where speed matters more than fit. The result: admissions teams burn out chasing leads that were never real, conversion rates plummet, and the cost per actual admission skyrockets. This isn't lead generation — it's lead pollution.",
+          content: "The addiction treatment industry has a lead quality problem. Some lead aggregators sell the same inquiry to several facilities at once, creating a race-to-the-bottom where speed matters more than fit. The result: admissions teams burn out chasing leads that were never real, conversion rates plummet, and the cost per actual admission skyrockets. This isn't lead generation — it's lead pollution.",
           bullets: [
-            "The average treatment facility receives 60-70% unqualified leads from aggregators",
-            "Shared leads convert at 1-3%, compared to 15-25% for exclusive leads",
-            "Lead aggregator costs have risen to $200-$500 per lead in competitive markets",
-            "Many purchased leads are recycled, outdated, or fabricated entirely",
+            "Aggregator leads can include people who aren't seeking treatment, live outside your area, or have coverage you don't accept",
+            "Shared leads put you in a race with other programs for the same family; exclusive inquiries do not",
+            "Judge purchased leads by what they cost per admission, not just per lead",
+            "Some purchased leads are recycled, outdated, or fabricated entirely",
           ],
         },
         {
@@ -36,12 +36,12 @@ export default function AddictionTreatmentLeadGeneration() {
         },
         {
           heading: "Exclusive vs. Shared Leads: The Math That Matters",
-          content: "When you purchase a shared lead from an aggregator, you're competing with 5-10 other facilities to reach that person first. Even if you respond instantly, your odds of converting that lead are dramatically lower. Exclusive leads — where your facility is the only one receiving the inquiry — convert at 5-8x the rate of shared leads. The math is simple: fewer, better leads beat more, worse leads every time.",
+          content: "When you purchase a shared lead from an aggregator, you're competing with other facilities to reach that person first. Even if you respond instantly, your odds of converting that lead are lower. Exclusive leads — where your facility is the only one receiving the inquiry — don't carry that handicap. The principle is simple: fewer, better leads usually beat more, worse leads.",
           bullets: [
-            "Exclusive leads: 15-25% conversion rate at $50-$150 per lead",
-            "Shared leads: 1-3% conversion rate at $200-$500 per lead",
-            "Cost per admission from exclusive leads: $400-$1,000",
-            "Cost per admission from shared leads: $7,000-$50,000",
+            "Calculate cost per admission for each lead source: total spend on the source divided by admissions from it",
+            "Compare exclusive and shared sources on cost per admission, not cost per lead",
+            "Track how many leads from each source were reachable, qualified and admitted",
+            "Drop sources whose leads rarely reach an assessment, however cheap they look",
           ],
         },
         {
@@ -57,14 +57,14 @@ export default function AddictionTreatmentLeadGeneration() {
         },
         {
           heading: "How RehabLookup Delivers Better Leads",
-          content: "RehabLookup takes a fundamentally different approach to lead generation. We don't buy or sell leads. Instead, we build organic search visibility that attracts families who are genuinely seeking treatment. When they find your facility on our platform and submit an inquiry, that lead goes exclusively to you — with verified contact details and detailed intake information. No sharing, no recycling, no games.",
+          content: "RehabLookup takes a fundamentally different approach to lead generation. We don't buy or sell leads. Instead, we build organic search visibility that attracts families who are genuinely seeking treatment. When they find your listing, they call you, visit your website or send an inquiry straight to your facility. We don't resell their details to other facilities.",
         },
       ]}
       ctaHeadline="Get Leads Worth Your Admissions Team's Time"
-      ctaSubheadline="List your facility and start receiving exclusive, verified patient inquiries."
+      ctaSubheadline="List your facility so families searching for treatment can contact you directly."
       images={[
-        { src: pgLeadGeneration, alt: "Lead generation funnel for treatment center patient acquisition", caption: "Quality leads convert at 3-5x the rate of purchased lead lists." },
-        { src: pgGetMorePatients, alt: "Admissions coordinator responding to patient inquiry", caption: "Exclusive, verified leads mean your team spends time on real opportunities." },
+        { src: pgLeadGeneration, alt: "Lead generation funnel for treatment center patient acquisition", caption: "Qualified, exclusive inquiries are worth more of your team's time than purchased lead lists." },
+        { src: pgGetMorePatients, alt: "Admissions coordinator responding to patient inquiry", caption: "Inquiries that come straight to your team, from families who found your listing." },
       ]}
     />
   );

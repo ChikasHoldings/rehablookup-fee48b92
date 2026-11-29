@@ -15,13 +15,13 @@ export default function RehabInsuranceVerification() {
       sections={[
         {
           heading: "Why Insurance Verification Makes or Breaks Admissions",
-          content: "The speed and accuracy of your insurance verification process directly impacts your admission rate, revenue per patient, and overall financial health. Facilities that verify benefits within 30 minutes of inquiry contact convert 40% more admissions than those taking 24+ hours.",
+          content: "The speed and accuracy of your insurance verification process directly impacts your admission rate, revenue per patient, and overall financial health. Families want to know quickly whether their coverage will work, and a slow answer gives them time to call another program.",
           bullets: [
-            "Speed-to-VOB is the #2 predictor of admission conversion after speed-to-lead",
-            "Inaccurate verification leads to surprise denials, costing $5,000-$20,000 per case",
-            "70% of families will choose the first facility that confirms their coverage",
-            "Pre-authorization delays are the #1 reason families choose a competitor",
-            "Automated VOB tools can reduce verification time from hours to minutes",
+            "Fast verification keeps families engaged while they're ready to act",
+            "Inaccurate verification leads to surprise denials and unpaid claims",
+            "Families often choose a program that can confirm their coverage quickly",
+            "Pre-authorization delays can send families to a competitor",
+            "Electronic eligibility tools can shorten verification time",
           ],
         },
         {
@@ -50,7 +50,7 @@ export default function RehabInsuranceVerification() {
           heading: "Insurance Contracting Strategy",
           content: "Your insurance contracting strategy determines which patients you can serve and at what reimbursement rate. Strategic payer contracting — balancing in-network volume with out-of-network premium rates — is essential for financial sustainability.",
           bullets: [
-            "Contract with the top 5-7 insurance carriers in your service area for volume",
+            "Contract with the largest insurance carriers in your service area for volume",
             "Maintain out-of-network capability for carriers with strong OON benefits",
             "Negotiate rates annually — don't accept initial offers without counter-proposing",
             "Track your payer mix monthly to identify contracting gaps and opportunities",
@@ -65,7 +65,7 @@ export default function RehabInsuranceVerification() {
             "Pre-qualified leads reduce wasted VOB time on non-covered patients",
             "Insurance verification is streamlined when inquiries already match your payer contracts",
             "Free to list with full insurance display on your facility profile",
-            "Concierge service handles initial insurance screening before connecting patients",
+            "List the insurance plans you accept on your RehabLookup profile so families can check before they call",
           ],
         },
       ]}

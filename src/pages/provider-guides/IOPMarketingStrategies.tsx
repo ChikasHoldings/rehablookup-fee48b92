@@ -7,11 +7,11 @@ export default function IOPMarketingStrategies() {
     <ProviderSEOPageLayout
       title="IOP Marketing Strategies"
       metaTitle="IOP Marketing Strategies: Grow Your Intensive Outpatient Program | RehabLookup"
-      metaDescription="Proven marketing strategies for IOP programs. Learn how to attract patients, build referral networks, and maintain full groups in your intensive outpatient program."
+      metaDescription="Marketing strategies for IOP programs. Learn how to attract patients, build referral networks, and maintain full groups in your intensive outpatient program."
       canonical="/provider-guides/iop-marketing-strategies"
       keywords={["IOP marketing", "intensive outpatient marketing", "IOP patient acquisition", "outpatient rehab marketing", "IOP program growth"]}
       heroHeadline="IOP Marketing Strategies: Fill Your Groups and Grow Revenue"
-      heroSubheadline="Intensive outpatient programs face unique marketing challenges. Learn the strategies that keep top IOPs running at full capacity with waiting lists."
+      heroSubheadline="Intensive outpatient programs face unique marketing challenges. Learn strategies that help IOPs keep groups full and enrollment steady."
       sections={[
         {
           heading: "Why IOP Marketing Requires a Different Approach",
@@ -20,7 +20,7 @@ export default function IOPMarketingStrategies() {
             "IOPs compete against the patient's ability to 'manage on their own'",
             "Evening and weekend scheduling is a key differentiator — market it prominently",
             "Local SEO is even more critical for IOPs — patients commute to sessions daily",
-            "Step-down referrals from residential programs can fill 30-50% of IOP capacity",
+            "Step-down referrals from residential programs can be a steady source of IOP admissions",
             "Insurance coverage for IOP is often stronger than residential — highlight this advantage",
           ],
         },
