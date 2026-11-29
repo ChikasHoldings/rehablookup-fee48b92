@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { discoverPrerenderedPaths } from "./lib/prerender-discovery.mjs";
 import { readFacilityManifest } from "./_facility-data.mjs";
+import { legacyTreatmentStateTarget } from "../src/lib/seo/legacyTreatmentState.mjs";
 import { createRetiredMatcher } from "../src/lib/seo/retired.mjs";
 import { COUNTY_SLUG_ALIASES } from "../src/data/countySlugAliases.mjs";
 import { topCities } from "../src/data/seoPageConfig.ts";
@@ -60,6 +61,8 @@ const isCountyAlias = (normPath) => {
 };
 const isRedirectSource = (normPath) =>
   isCountyAlias(normPath) ||
+  // Legacy /{type}-{state} treatment URLs: middleware 301 (src/lib/seo/legacyTreatmentState.mjs).
+  legacyTreatmentStateTarget(normPath) !== null ||
   REDIRECT_SOURCES.has(normPath) ||
   REDIRECT_SOURCE_PATTERNS.some((rx) => rx.test(normPath)) ||
   isRetired(normPath);
