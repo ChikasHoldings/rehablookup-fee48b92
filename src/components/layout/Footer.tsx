@@ -423,13 +423,12 @@ export const Footer = memo(function Footer() {
                     {l.label}
                   </Link>
                 ))}
+                {/* Plain <a>: /site-index is a static page (no React route). */}
                 <a
-                  href="/sitemap.xml"
+                  href="/site-index"
                   className="text-xs text-primary-foreground/70 hover:text-primary-foreground/90 transition-colors"
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
-                  Sitemap
+                  Site Index
                 </a>
               </nav>
             </div>

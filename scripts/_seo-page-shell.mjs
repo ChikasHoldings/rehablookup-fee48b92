@@ -159,6 +159,7 @@ export function seoFooter() {
           <li><a href="/for-providers">For Providers</a></li>
           <li><a href="/editorial-policy">Editorial Policy</a></li>
           <li><a href="/medical-disclaimer">Medical Disclaimer</a></li>
+          <li><a href="/site-index">Site Index</a></li>
         </ul></div>
       </div>
       <p class="rl-disclaimer">RehabLookup is a directory service connecting individuals with addiction treatment facilities. We are not a treatment provider and do not provide medical advice. If you are experiencing a medical emergency, call 911. If you are in crisis, call or text 988 (Suicide &amp; Crisis Lifeline) or call SAMHSA's National Helpline at 1-800-662-4357.</p>
