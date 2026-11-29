@@ -17,11 +17,28 @@ import { cn } from "@/lib/utils";
 import {
   resourceCategories,
   getFeaturedArticles,
+  isPublishedResource,
   type ResourceArticle,
   type ResourceCategory,
 } from "@/data/providerResourcesData";
 
 function ArticleCard({ article, category }: { article: ResourceArticle; category: ResourceCategory }) {
+  // Unpublished guides (src/data/publishedProviderResources.mjs) are being
+  // rewritten: no link to a page that answers 404, and no description.
+  if (!isPublishedResource(article.slug)) {
+    return (
+      <div className="block rounded-xl border border-dashed border-border bg-muted/30 p-5">
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium border", category.color)}>
+            <category.icon className="h-3 w-3" />
+            {category.label}
+          </div>
+          <span className="text-xs font-medium text-muted-foreground shrink-0">Being updated</span>
+        </div>
+        <h3 className="font-display text-base font-bold text-muted-foreground leading-snug">{article.title}</h3>
+      </div>
+    );
+  }
   return (
     <Link
       to={`/providers/resources/${article.slug}`}
@@ -106,7 +123,7 @@ export default function ProviderResourceHub() {
               No-fluff resources for facility owners and admissions directors — fill beds, reduce costs, grow sustainably.
             </p>
             <div className="flex flex-col sm:flex-row gap-2.5 justify-center">
-              <Link to="/provider-signup">
+              <Link to="/provider/onboarding">
                 <Button size="default" className="bg-[#CDA223] text-[#1B365D] hover:bg-[#B38C1C] font-semibold gap-2 shadow-lg">
                   List Your Facility Free
                   <ArrowRight className="h-4 w-4" />
@@ -245,7 +262,7 @@ export default function ProviderResourceHub() {
                   List your facility on RehabLookup and start receiving verified patient inquiries. Free to get started.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center mb-5">
-                  <Link to="/provider-signup">
+                  <Link to="/provider/onboarding">
                     <Button size="lg" className="gap-2 text-base font-semibold px-10 h-14 shadow-lg hover:shadow-xl transition-all">
                       List Your Facility Free
                       <ArrowRight className="h-5 w-5" />

@@ -2,3 +2,5 @@
 export function createRetiredMatcher(opts?: {
   comboCities?: ReadonlyMap<string, { stateSlug: string }>;
 }): (path: string) => boolean;
+/** The 50 state slugs. */
+export const STATES: ReadonlySet<string>;

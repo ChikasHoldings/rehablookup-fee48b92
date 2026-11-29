@@ -1,4 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from "react";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { useParams, Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
@@ -141,10 +142,12 @@ const StatePage = () => {
   }, [approvedFacilities, stateData]);
 
   const nearbyStates = stateData ? getNearbyStates(stateData.slug, 4) : [];
-  const counties = stateData ? getCountiesForState(stateData.slug) : [];
+  const counties = stateData ? getCountiesForState(stateData.slug).filter((c) => !isRetiredPath(`/rehab-centers/${stateData.slug}/county/${c.slug}`)) : [];
+  // City hubs with no listing are deleted (src/data/deletedLocationHubs.mjs).
+  const cityHubs = stateData ? stateData.cities.filter((c) => !isRetiredPath(`/rehab-centers/${stateData.slug}/${c.slug}`)) : [];
   const capitalImage = stateSlug ? stateCapitalImages[stateSlug] : undefined;
   const stateFAQs = stateData ? getStateFAQs(stateData.name, stateData.abbreviation, stateData.cities.length, stateCenters.length) : [];
-  const displayedCities = showAllCities ? stateData?.cities : stateData?.cities.slice(0, 12);
+  const displayedCities = showAllCities ? cityHubs : cityHubs.slice(0, 12);
 
   // UUID in the slot → delegate to the legacy resolver (DB-backed redirect).
   if (isUuidParam) {
@@ -278,7 +281,7 @@ const StatePage = () => {
                 Rehab Centers in {stateData.name}
               </h1>
               <p className="mt-3 text-base text-white/80 md:text-lg max-w-xl">
-                Compare verified addiction treatment programs across {stateData.cities.length} {stateData.name} cities. Filter by care level, insurance, and city.
+                Compare verified addiction treatment programs across {cityHubs.length} {stateData.name} cities. Filter by care level, insurance, and city.
               </p>
               <div className="mt-6 flex flex-col sm:flex-row gap-3">
                 <Link to="/search-results">
@@ -311,7 +314,7 @@ const StatePage = () => {
               />
               <StatTile
                 label="Cities Covered"
-                value={stateData.cities.length.toLocaleString()}
+                value={cityHubs.length.toLocaleString()}
                 icon={MapPin}
               />
               {(() => {
@@ -379,7 +382,7 @@ const StatePage = () => {
             />
             <StatTile
               label="Cities"
-              value={stateData.cities.length.toLocaleString()}
+              value={cityHubs.length.toLocaleString()}
               icon={MapPin}
               compact
             />
@@ -507,7 +510,7 @@ const StatePage = () => {
                 Treatment by City
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                {stateData.cities.length} {stateData.name} cities with listed centers
+                {cityHubs.length} {stateData.name} cities with listed centers
               </p>
             </div>
           </div>
@@ -542,14 +545,14 @@ const StatePage = () => {
             })}
           </div>
 
-          {stateData.cities.length > 12 && (
+          {cityHubs.length > 12 && (
             <div className="mt-6 text-center">
               <Button
                 variant="outline"
                 onClick={() => setShowAllCities(!showAllCities)}
                 className="gap-2"
               >
-                {showAllCities ? "Show less" : `Show all ${stateData.cities.length} cities`}
+                {showAllCities ? "Show less" : `Show all ${cityHubs.length} cities`}
                 <ChevronDown className={cn("h-4 w-4 transition-transform", showAllCities && "rotate-180")} />
               </Button>
             </div>
@@ -927,7 +930,7 @@ const StatePage = () => {
                   Search Treatment Centers
                 </Button>
               </Link>
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Button variant="outline" size="lg" className="gap-2">
                   Browse All Centers
                   <ArrowRight className="h-4 w-4" />

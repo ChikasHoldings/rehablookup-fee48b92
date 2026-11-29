@@ -84,7 +84,7 @@ const FastAdmissionRehabUSA = () => {
             <p className="text-muted-foreground mb-6 max-w-lg mx-auto">Listings publish admissions phone numbers — call a facility directly to ask about same-day availability.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6">
-                <Link to="/international/apply" className="flex items-center gap-2">Get Admitted Now <ArrowRight className="h-4 w-4" /></Link>
+                <Link to="/search-results" className="flex items-center gap-2">Search Treatment Centers <ArrowRight className="h-4 w-4" /></Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="px-8 py-6">
                 <Link to="/search-results">Browse Treatment Centers</Link>

@@ -510,7 +510,7 @@ export default function Resources() {
                 Search the directory by location, level of care, and insurance to find programs that fit your situation.
               </p>
               <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Link to="/rehab-centers">
+                <Link to="/locations">
                   <Button size="lg" variant="secondary" className="gap-2 bg-white text-primary hover:bg-white/90 shadow-lg">
                     Browse Treatment Centers
                     <ArrowRight className="h-4 w-4" />

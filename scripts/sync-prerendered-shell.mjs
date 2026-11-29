@@ -122,7 +122,7 @@ const REPLACEMENTS = [
     // plus Compare, matching the SPA's primary nav.
     name: "static header primary nav (redirect source + non-hub destinations)",
     from: `<nav class="rl-nav" aria-label="Primary">
-        <a href="/rehab-centers">Find Treatment</a>
+        <a href="/locations">Find Treatment</a>
         <a href="/treatment-types/drug-addiction-treatment">Treatment Types</a>
         <a href="/insurance/aetna-rehab">Insurance</a>
         <a href="/resources">Resources</a>
@@ -141,7 +141,7 @@ const REPLACEMENTS = [
     name: "static footer grid (redirect-source destinations)",
     from: `<div class="rl-footer-grid">
         <div class="rl-footer-col"><h3>Find Treatment</h3><ul>
-          <li><a href="/rehab-centers">Browse Centers</a></li>
+          <li><a href="/locations">Browse Centers</a></li>
           <li><a href="/drug-rehab-near-me">Drug Rehab Near Me</a></li>
           <li><a href="/alcohol-rehab-near-me">Alcohol Rehab Near Me</a></li>
           <li><a href="/detox-near-me">Detox Centers</a></li>

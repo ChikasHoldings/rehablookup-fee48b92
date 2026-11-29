@@ -134,9 +134,9 @@ const faqs = [
 ];
 
 const otherTreatmentTypes = [
-  { title: "Drug Addiction Treatment", link: "/treatment-types/drug-addiction" },
+  { title: "Drug Addiction Treatment", link: "/treatment-types/drug-addiction-treatment" },
   { title: "Alcohol Rehabilitation", link: "/treatment-types/alcohol-rehabilitation" },
-  { title: "Dual Diagnosis Treatment", link: "/treatment-types/dual-diagnosis" },
+  { title: "Dual Diagnosis Treatment", link: "/treatment-types/dual-diagnosis-treatment" },
   { title: "Residential Inpatient", link: "/treatment-types/residential-inpatient" },
   { title: "Outpatient Programs", link: "/treatment-types/outpatient-programs" },
 ];
@@ -349,7 +349,7 @@ const HolisticTherapy = () => {
               {featuredCenters.map((center, index) => (
                 <Link
                   key={center.id}
-                  to={`/rehab-centers`}
+                  to="/locations"
                   className="flex-shrink-0 w-[280px] md:w-auto snap-center group rounded-xl border border-border bg-card p-6 shadow-card transition-all duration-300 hover:shadow-elevated hover:-translate-y-1 animate-fade-in"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
@@ -447,13 +447,13 @@ const HolisticTherapy = () => {
               Our specialists can help you find programs that combine holistic therapies with evidence-based addiction treatment.
             </p>
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Button size="lg" className="gap-2">
                   <Heart className="h-4 w-4" />
                   Find Treatment
                 </Button>
               </Link>
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Button variant="outline" size="lg" className="gap-2">
                   Browse All Centers
                   <ArrowRight className="h-4 w-4" />

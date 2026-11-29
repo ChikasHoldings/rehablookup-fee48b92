@@ -217,7 +217,7 @@ const ResidentialInpatient = () => {
                   Verified inpatient facilities offering 24/7 care
                 </p>
               </div>
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Button variant="outline" size="sm" className="gap-2">
                   View All
                   <ArrowRight className="h-4 w-4" />
@@ -436,7 +436,7 @@ const ResidentialInpatient = () => {
               Our specialists can help you find the right residential program for your recovery needs.
             </p>
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Button size="lg" className="gap-2">
                   <Heart className="h-4 w-4" />
                   Find Treatment

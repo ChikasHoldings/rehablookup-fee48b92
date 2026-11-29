@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { useParams, Link } from "react-router-dom";
 import NotFound from "@/pages/NotFound";
 import { buildCityOverview } from "@/lib/locationDescriptions";
@@ -127,7 +128,7 @@ const CityPage = () => {
     });
   }, [approvedFacilities, stateData, cityData]);
 
-  const otherCities = stateData?.cities.filter(c => c.slug !== citySlug) || [];
+  const otherCities = stateData?.cities.filter(c => c.slug !== citySlug && !isRetiredPath(`/rehab-centers/${stateData.slug}/${c.slug}`)) || [];
   const displayedCities = showAllCities ? otherCities : otherCities.slice(0, 8);
 
   const cityImage = useMemo(() => {

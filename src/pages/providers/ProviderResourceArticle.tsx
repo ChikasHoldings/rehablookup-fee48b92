@@ -20,6 +20,7 @@ import {
   getArticleBySlug,
   getCategoryByArticleSlug,
   allArticles,
+  isPublishedResource,
 } from "@/data/providerResourcesData";
 import { resourceArticleContent } from "@/data/providerResourceArticles";
 import { ArticleShareBar } from "@/components/articles/ArticleShareBar";
@@ -31,7 +32,7 @@ export default function ProviderResourceArticle() {
   const category = slug ? getCategoryByArticleSlug(slug) : undefined;
   const content = slug ? resourceArticleContent[slug] : undefined;
 
-  if (!article || !category || !content) {
+  if (!article || !category || !content || !isPublishedResource(article.slug)) {
     return (
       <NotFoundInPlace
         title="Provider resource not found"
@@ -43,10 +44,10 @@ export default function ProviderResourceArticle() {
   }
 
   // Get related articles (same category, excluding current)
-  const relatedArticles = category.articles.filter((a) => a.slug !== slug);
+  const relatedArticles = category.articles.filter((a) => a.slug !== slug && isPublishedResource(a.slug));
   // Get cross-category articles
   const crossCategoryArticles = allArticles
-    .filter((a) => a.category !== category.id && a.slug !== slug)
+    .filter((a) => a.category !== category.id && a.slug !== slug && isPublishedResource(a.slug))
     .slice(0, 3);
 
   return (
@@ -154,7 +155,7 @@ export default function ProviderResourceArticle() {
                             List your facility on RehabLookup for free and start implementing these strategies with real patient inquiries.
                           </p>
                         </div>
-                        <Link to="/provider-signup" className="shrink-0">
+                        <Link to="/provider/onboarding" className="shrink-0">
                           <Button className="gap-2 h-10 px-5 font-semibold shadow-md whitespace-nowrap">
                             Get Listed Free
                             <ArrowRight className="h-4 w-4" />
@@ -214,7 +215,7 @@ export default function ProviderResourceArticle() {
                   Join 1,000+ treatment centers receiving verified patient inquiries through RehabLookup.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center mb-5">
-                  <Link to="/provider-signup" className="w-full sm:w-auto">
+                  <Link to="/provider/onboarding" className="w-full sm:w-auto">
                     <Button size="xl" className="w-full sm:w-auto min-w-[220px] gap-2.5 text-base font-semibold px-8 h-14 shadow-lg">
                       List Your Facility Free
                       <ArrowRight className="h-5 w-5" />

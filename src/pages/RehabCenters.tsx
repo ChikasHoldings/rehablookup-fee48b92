@@ -373,7 +373,7 @@ const RehabCenters = () => {
         ] : undefined}
         breadcrumbs={[
           { name: "Home", url: "/" },
-          { name: "Find Rehab", url: "/rehab-centers" },
+          { name: "Find Rehab", url: "/locations" },
         ]}
       />
       
@@ -1022,9 +1022,9 @@ const RehabCenters = () => {
               { title: "Detox", icon: Clock, href: "/treatment-types/detox-programs", desc: "Medical detoxification" },
               { title: "Inpatient", icon: Building2, href: "/treatment-types/residential-inpatient", desc: "24/7 residential care" },
               { title: "Outpatient", icon: Users, href: "/treatment-types/outpatient-programs", desc: "Flexible scheduling" },
-              { title: "Dual Diagnosis", icon: Heart, href: "/treatment-types/dual-diagnosis", desc: "Co-occurring disorders" },
+              { title: "Dual Diagnosis", icon: Heart, href: "/treatment-types/dual-diagnosis-treatment", desc: "Co-occurring disorders" },
               { title: "Alcohol Rehab", icon: Shield, href: "/treatment-types/alcohol-rehabilitation", desc: "Alcohol treatment" },
-              { title: "Drug Rehab", icon: Award, href: "/treatment-types/drug-addiction", desc: "Drug addiction care" },
+              { title: "Drug Rehab", icon: Award, href: "/treatment-types/drug-addiction-treatment", desc: "Drug addiction care" },
             ].map((item) => (
               <Link
                 key={item.title}

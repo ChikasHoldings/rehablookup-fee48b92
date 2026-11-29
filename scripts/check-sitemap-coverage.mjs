@@ -39,6 +39,7 @@
  */
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { LEGACY_STATE_SUFFIX_REDIRECTS } from "../src/lib/seo/legacyTreatmentState.mjs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -93,7 +94,8 @@ function loadSmartCatchAllPrefixes() {
     cityTreatment: extractPrefixArray(src, "CITY_TREATMENT_PREFIXES"),
     cityTreatmentProvider: extractPrefixArray(src, "CITY_TREATMENT_PROVIDER_PREFIXES"),
     cityInsuranceProvider: extractPrefixArray(src, "CITY_INSURANCE_PROVIDER_PREFIXES"),
-    legacyStateRedirects: extractPrefixArray(src, "LEGACY_STATE_SUFFIX_REDIRECTS"),
+    // Moved to src/lib/seo/legacyTreatmentState.mjs (shared with middleware.ts).
+    legacyStateRedirects: LEGACY_STATE_SUFFIX_REDIRECTS.map((r) => r.prefix),
   };
 }
 

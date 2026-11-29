@@ -133,7 +133,7 @@ export default function ForProvidersState() {
               <p className="text-sm md:text-base text-white/80 max-w-2xl mx-auto mb-4">
                 {state.searches}+ families search for addiction treatment in {state.name} every month.
               </p>
-              <Link to="/provider-signup">
+              <Link to="/provider/onboarding">
                 <Button size="default" className="bg-[#CDA223] text-[#1B365D] hover:bg-[#B38C1C] gap-2 font-semibold shadow-lg">
                   List Your Facility Free
                   <ArrowRight className="h-4 w-4" />
@@ -382,7 +382,7 @@ export default function ForProvidersState() {
                 <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
                   Join hundreds of treatment centers already receiving qualified family inquiries through RehabLookup.
                 </p>
-                <Link to="/provider-signup">
+                <Link to="/provider/onboarding">
                   <Button size="lg" className="gap-2 h-14 px-10 text-base font-semibold shadow-lg">
                     List Your Facility — It's Free
                     <ArrowRight className="h-5 w-5" />

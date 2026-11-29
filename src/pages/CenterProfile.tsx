@@ -677,7 +677,7 @@ const CenterProfile = () => {
             <p className="mb-8 text-muted-foreground">
               The treatment center you're looking for doesn't exist or is no longer available.
             </p>
-            <Link to="/rehab-centers">
+            <Link to="/locations">
               <Button size="lg" className="gap-2 shadow-md">
                 <ArrowLeft className="h-4 w-4" />
                 Back to Search
@@ -696,7 +696,7 @@ const CenterProfile = () => {
         <div className="bg-gradient-to-b from-muted/50 to-background min-h-screen py-20">
           <div className="container max-w-md text-center">
             <h1 className="mb-3 font-display text-2xl font-bold text-foreground">Center Not Found</h1>
-            <Link to="/rehab-centers">
+            <Link to="/locations">
               <Button size="lg" className="gap-2 shadow-md mt-4">
                 <ArrowLeft className="h-4 w-4" /> Back to Search
               </Button>
@@ -883,7 +883,7 @@ const CenterProfile = () => {
           {/* Back Link */}
           {fromSearch && (
             <Link
-              to="/rehab-centers"
+              to="/locations"
               className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group"
             >
               <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />

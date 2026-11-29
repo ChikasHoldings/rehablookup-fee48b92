@@ -215,7 +215,7 @@ function renderPage(city, allCitiesInState, facilities = []) {
       `Verified ${city.cityName}, ${city.stateAbbr} treatment options — compare programs, insurance accepted, and levels of care.`,
     )}
 
-    <p class="small"><a href="/rehab-centers/${city.stateSlug}">All Rehab Centers in ${escHtml(city.stateName)}</a> &middot; <a href="/rehab-centers">Browse All States</a> &middot; <a href="/resources">Recovery Resources</a></p>
+    <p class="small"><a href="/rehab-centers/${city.stateSlug}">All Rehab Centers in ${escHtml(city.stateName)}</a> &middot; <a href="/locations">Browse All States</a> &middot; <a href="/resources">Recovery Resources</a></p>
   </main>
   ${SHARED_FOOTER_HTML}
 </body>

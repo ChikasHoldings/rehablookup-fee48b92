@@ -89,7 +89,7 @@
     "test:facility-inventory": "vitest run src/__tests__/facility-inventory-pipeline.test.ts",
     "strip:crawler-analytics": "node scripts/strip-crawler-analytics.mjs",
     "check:crawler-analytics": "node scripts/strip-crawler-analytics.mjs --check",
-    "render:crawler-snapshots": "PLAYWRIGHT_BROWSERS_PATH=${PLAYWRIGHT_BROWSERS_PATH:-$PWD/node_modules/.cache/ms-playwright} node scripts/render-crawler-snapshots.mjs",
+    "render:crawler-snapshots": "PLAYWRIGHT_BROWSERS_PATH=${PLAYWRIGHT_BROWSERS_PATH:-$PWD/node_modules/.cache/ms-playwright} node --experimental-strip-types scripts/render-crawler-snapshots.mjs",
     "prepare:snapshot-browser": "bash scripts/prepare-snapshot-browser.sh",
     "check:undefined-identifiers": "node scripts/check-undefined-identifiers.mjs",
     "generate:treatment-city-pages": "node --experimental-strip-types scripts/generate-treatment-city-pages.mjs",

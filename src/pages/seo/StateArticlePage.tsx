@@ -53,7 +53,7 @@ export default function StateArticlePage() {
       <NotFoundInPlace
         title="State article not found"
         message="We don't have that state article available. Browse rehab centers by state instead."
-        backTo="/rehab-centers"
+        backTo="/locations"
         backLabel="Browse by state"
       />
     );
@@ -63,7 +63,7 @@ export default function StateArticlePage() {
   const Icon = articleTypeIcons[article.type] || BookOpen;
 
   const breadcrumbs = [
-    { label: "Rehab Centers", href: "/rehab-centers" },
+    { label: "Rehab Centers", href: "/locations" },
     { label: stateName, href: `/rehab-centers/${stateSlug}` },
     { label: article.title },
   ];
@@ -142,7 +142,7 @@ export default function StateArticlePage() {
                 <Link to="/search-results" className="flex-1">
                   <Button className="w-full" size="lg">Browse Treatment Centers <ArrowRight className="w-4 h-4 ml-1" /></Button>
                 </Link>
-                <Link to="/rehab-centers" className="flex-1">
+                <Link to="/locations" className="flex-1">
                   <Button variant="outline" className="w-full" size="lg">Browse Facilities</Button>
                 </Link>
               </div>
@@ -162,7 +162,7 @@ export default function StateArticlePage() {
                     Browse Treatment Centers <ArrowRight className="w-4 h-4 ml-1" />
                   </Button>
                 </Link>
-                <Link to="/rehab-centers" className="block mt-3">
+                <Link to="/locations" className="block mt-3">
                   <Button variant="outline" className="w-full" size="sm">
                     Browse All Facilities
                   </Button>

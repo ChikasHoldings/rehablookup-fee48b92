@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { PageFAQ } from "@/components/seo/PageFAQ";
 import { locationsFaqs } from "@/data/pageFaqs";
 import { Link } from "react-router-dom";
@@ -284,8 +285,9 @@ const Locations = () => {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredStates.map((state, index) => {
                 const isExpanded = expandedStates.has(state.slug);
-                const displayCities = isExpanded ? state.cities : state.cities.slice(0, 4);
-                const hasMoreCities = state.cities.length > 4;
+                const hubCities = state.cities.filter((c) => !isRetiredPath(`/rehab-centers/${state.slug}/${c.slug}`));
+                const displayCities = isExpanded ? hubCities : hubCities.slice(0, 4);
+                const hasMoreCities = hubCities.length > 4;
 
                 return (
                   <div
@@ -306,7 +308,7 @@ const Locations = () => {
                           {state.name}
                         </h3>
                         <p className="text-xs text-muted-foreground tabular-nums">
-                          {state.cities.length} {state.cities.length === 1 ? "city" : "cities"}
+                          {hubCities.length} {hubCities.length === 1 ? "city" : "cities"}
                         </p>
                       </div>
                       <ChevronRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
@@ -333,7 +335,7 @@ const Locations = () => {
                             }}
                             className="inline-flex items-center gap-1 rounded-md bg-primary/5 px-2.5 py-1.5 text-xs font-medium text-primary transition-all hover:bg-primary/10"
                           >
-                            {isExpanded ? "Show less" : `+${state.cities.length - 4} more`}
+                            {isExpanded ? "Show less" : `+${hubCities.length - 4} more`}
                           </button>
                         )}
                       </div>
@@ -479,7 +481,7 @@ const Locations = () => {
                   Search Treatment Centers
                 </Button>
               </Link>
-              <Link to="/rehab-centers">
+              <Link to="/locations">
                 <Button variant="outline" size="xl" className="gap-2.5 px-8 min-w-[200px]">
                   Browse All Centers
                   <ArrowRight className="h-5 w-5" />

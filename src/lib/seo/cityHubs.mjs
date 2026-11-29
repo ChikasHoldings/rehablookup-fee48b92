@@ -1,3 +1,7 @@
+import { DELETED_LOCATION_HUBS } from "../../data/deletedLocationHubs.mjs";
+
+const DELETED_HUBS = new Set(DELETED_LOCATION_HUBS);
+
 /**
  * Which location hub a facility can link to.
  *
@@ -44,7 +48,9 @@ export function createLocationHubResolver(states) {
       const st = findState(state);
       if (!st) return null;
       const slug = st.cities.get(String(city ?? "").trim().toLowerCase()) ?? st.cities.get(slugify(city));
-      return slug ? `/rehab-centers/${st.slug}/${slug}` : null;
+      const hub = slug ? `/rehab-centers/${st.slug}/${slug}` : null;
+      // Hubs with no listing were deleted (src/data/deletedLocationHubs.mjs).
+      return hub && !DELETED_HUBS.has(hub) ? hub : null;
     },
   };
 }

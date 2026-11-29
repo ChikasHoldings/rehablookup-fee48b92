@@ -1268,7 +1268,7 @@ const SearchResults = () => {
               search form so it doesn't compete for prominence. */}
           <div className="mb-3 flex items-center gap-3">
             <Link
-              to="/rehab-centers"
+              to="/locations"
               className="group inline-flex items-center gap-1 text-xs sm:text-sm text-muted-foreground hover:text-primary transition-colors"
               aria-label="Back to all centers"
             >
@@ -1905,7 +1905,7 @@ const SearchResults = () => {
                       <X className="h-4 w-4" />
                       Clear All Filters
                     </Button>
-                    <Link to="/rehab-centers">
+                    <Link to="/locations">
                       <Button className="gap-2">Browse All Centers</Button>
                     </Link>
                   </div>
@@ -2072,7 +2072,7 @@ const SearchResults = () => {
                       <X className="h-4 w-4" />
                       Clear All Filters
                     </Button>
-                    <Link to="/rehab-centers">
+                    <Link to="/locations">
                       <Button className="gap-2">Browse All Centers</Button>
                     </Link>
                     <Link to="/search-results">

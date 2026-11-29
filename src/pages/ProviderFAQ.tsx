@@ -277,7 +277,7 @@ export default function ProviderFAQ() {
                     <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
                       Join 500+ facilities growing their admissions on RehabLookup.
                     </p>
-                    <Link to="/provider-signup">
+                    <Link to="/provider/onboarding">
                       <Button size="sm" className="w-full gap-1.5 h-9 text-xs font-semibold">
                         List Your Facility <ArrowRight className="h-3.5 w-3.5" />
                       </Button>

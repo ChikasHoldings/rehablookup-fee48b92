@@ -340,7 +340,7 @@ export default function ExpandedTreatmentHubPage() {
       facilities={facilities}
       isLoading={isLoading}
       facilityCount={facilities.length}
-      showMoreLink="/rehab-centers"
+      showMoreLink="/locations"
       faqs={config.faqs}
       faqTreatmentType={config.title}
       relatedCityLinks={stateLinks}

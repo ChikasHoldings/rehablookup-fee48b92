@@ -1,3 +1,4 @@
+import { PUBLISHED_PROVIDER_RESOURCES } from "./publishedProviderResources.mjs";
 import {
   TrendingUp,
   Megaphone,
@@ -244,6 +245,8 @@ export const resourceCategories: ResourceCategory[] = [
   },
 ];
 
+const PUBLISHED = new Set(PUBLISHED_PROVIDER_RESOURCES);
+
 export const allArticles = resourceCategories.flatMap((cat) => cat.articles);
 
 export function getCategoryByArticleSlug(slug: string): ResourceCategory | undefined {
@@ -252,6 +255,11 @@ export function getCategoryByArticleSlug(slug: string): ResourceCategory | undef
 
 export function getArticleBySlug(slug: string): ResourceArticle | undefined {
   return allArticles.find((a) => a.slug === slug);
+}
+
+/** Published guides only (src/data/publishedProviderResources.mjs); the rest answer 404. */
+export function isPublishedResource(slug: string): boolean {
+  return PUBLISHED.has(slug);
 }
 
 export function getFeaturedArticles(): ResourceArticle[] {

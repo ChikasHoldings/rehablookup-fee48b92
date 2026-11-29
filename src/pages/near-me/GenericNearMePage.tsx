@@ -498,7 +498,7 @@ export default function GenericNearMePage({ configSlug }: GenericNearMePageProps
                 </p>
               </div>
               <Link
-                to="/rehab-centers"
+                to="/locations"
                 className="hidden md:inline-flex text-sm font-medium text-primary hover:underline gap-1 items-center"
               >
                 All states <ArrowRight className="h-3.5 w-3.5" />

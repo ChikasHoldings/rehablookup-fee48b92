@@ -160,7 +160,7 @@ describe("crawler: a URL the app cannot render is a 404, not a soft-404 shell", 
     expect(res.headers.get("x-robots-tag")).toMatch(/noindex/);
   });
 
-  it.each(["/compare", "/search-results", "/login", "/detox-programs-texas"])(
+  it.each(["/compare", "/search-results", "/login"])(
     "%s (an app route, not prerendered) still gets the SPA shell for Googlebot",
     (path) => {
       const res = run(path, GOOGLEBOT_UA);
@@ -168,6 +168,14 @@ describe("crawler: a URL the app cannot render is a 404, not a soft-404 shell", 
       expect(rewriteTarget(res)).toBe("/index.html");
     },
   );
+
+  it("legacy /{type}-{state} URLs 301 to the /treatment-types state page for every client", () => {
+    for (const ua of [GOOGLEBOT_UA, CHROME_UA]) {
+      const res = run("/detox-programs-texas", ua);
+      expect(res.status).toBe(301);
+      expect(new URL(res.headers.get("location")!).pathname).toBe("/treatment-types/detox-programs/texas");
+    }
+  });
 
   it("humans still get the SPA for an unknown URL (the app renders its not-found page)", () => {
     expect(rewriteTarget(run("/this-page-does-not-exist-xyz", CHROME_UA))).toBe("/");
@@ -221,9 +229,9 @@ describe("crawler: an article slug with no article is a 404, not a soft-404 shel
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("provider guides: a known slug gets the shell, an unknown one is a 404", async () => {
+  it("provider guides: unpublished and unknown slugs are a 404 (src/data/publishedProviderResources.mjs)", async () => {
     stubDb([]);
-    expect(rewriteTarget(await runAsync("/providers/resources/seo-for-rehab-centers"))).toBe("/index.html");
+    expect((await runAsync("/providers/resources/seo-for-rehab-centers")).status).toBe(404);
     expect((await runAsync("/providers/resources/no-such-guide")).status).toBe(404);
   });
 

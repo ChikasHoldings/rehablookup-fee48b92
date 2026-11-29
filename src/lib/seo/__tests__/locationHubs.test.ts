@@ -26,8 +26,9 @@ describe("locationHubs", () => {
     const missing: string[] = [];
     for (const s of statesData) {
       for (const c of s.cities) {
-        const p = locationHubs.cityPath(s.name, c.name)!;
-        if (!existsSync(path.join(process.cwd(), "public", `${p}.html`))) missing.push(p);
+        // null for hubs deleted as thin (src/data/deletedLocationHubs.mjs)
+        const p = locationHubs.cityPath(s.name, c.name);
+        if (p && !existsSync(path.join(process.cwd(), "public", `${p}.html`))) missing.push(p);
       }
     }
     expect(missing).toEqual([]);

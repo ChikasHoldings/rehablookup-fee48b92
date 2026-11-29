@@ -218,7 +218,7 @@ export default function ProviderClaims() {
               detail page to get started.
             </p>
             <Button asChild variant="outline" size="sm">
-              <Link to="/rehab-centers">Browse facilities</Link>
+              <Link to="/locations">Browse facilities</Link>
             </Button>
           </Card>
         ) : (

@@ -4,7 +4,8 @@
  * correctly or delete them"; src/lib/seo/retired.mjs).
  *
  *   node --experimental-strip-types scripts/remove-retired-pages.mjs
- *       Deletes every public/**.html whose clean URL is in a deleted family.
+ *       Deletes every public/**.html whose clean URL is in a deleted family,
+ *       and removes links to deleted pages from the rest (lib/unlink-retired.mjs).
  *       Runs in build:vercel right after the last HTML generator, so a
  *       generator that still writes such a page cannot ship it.
  *   node --experimental-strip-types scripts/remove-retired-pages.mjs --check [--root dist]
@@ -16,11 +17,12 @@
  *       deleted page (generated HTML and SPA snapshots alike). Used for dist/;
  *       the committed public/ copies are rewritten by the generators.
  */
-import { existsSync, readdirSync, readFileSync, unlinkSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRetiredMatcher } from "../src/lib/seo/retired.mjs";
 import { topCities } from "../src/data/seoPageConfig.ts";
+import { unlinkRetired } from "./lib/unlink-retired.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -47,6 +49,7 @@ function urlPathOf(file) {
 
 const found = [];
 const badLinks = [];
+const kept = [];
 (function walk(d) {
   for (const entry of readdirSync(d, { withFileTypes: true })) {
     const full = path.join(d, entry.name);
@@ -55,6 +58,7 @@ const badLinks = [];
       walk(full);
     } else if (entry.name.endsWith(".html")) {
       if (isRetired(urlPathOf(full))) found.push(full);
+      else if (!CHECK) kept.push(full);
       else if (LINKS) {
         for (const m of readFileSync(full, "utf8").matchAll(/href="(\/[^"#?]*)/g)) {
           if (isRetired(m[1])) badLinks.push(`${path.relative(ROOT, full)} → ${m[1]}`);
@@ -88,5 +92,17 @@ if (CHECK) {
   console.log(`✓ check-retired-pages: no deleted page has an HTML file in ${rootArg}/${LINKS ? ", and no page links to one" : ""}`);
 } else {
   for (const f of found) unlinkSync(f);
-  console.log(`[retired-pages] removed ${found.length} HTML file(s) of deleted pages from ${rootArg}/`);
+  // Links to deleted pages in the pages that ship (lib/unlink-retired.mjs).
+  let links = 0;
+  let files = 0;
+  for (const f of kept) {
+    const before = readFileSync(f, "utf8");
+    const { html, removed } = unlinkRetired(before, isRetired);
+    if (removed > 0) {
+      writeFileSync(f, html);
+      links += removed;
+      files++;
+    }
+  }
+  console.log(`[retired-pages] removed ${found.length} HTML file(s) of deleted pages from ${rootArg}/; removed ${links} link(s) to deleted pages from ${files} page(s)`);
 }

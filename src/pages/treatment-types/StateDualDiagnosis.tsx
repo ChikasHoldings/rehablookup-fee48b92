@@ -252,7 +252,7 @@ const StateDualDiagnosis = () => {
             Our team can help you find integrated mental health and addiction treatment in {stateName} that accepts your insurance.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" variant="secondary"><Link to="/rehab-centers"><Search className="mr-2 h-4 w-4" />Find Treatment</Link></Button>
+            <Button asChild size="lg" variant="secondary"><Link to="/locations"><Search className="mr-2 h-4 w-4" />Find Treatment</Link></Button>
             <Button asChild size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
               <Link to="/search-results"><Search className="mr-2 h-4 w-4" />Browse Treatment Centers</Link>
             </Button>
