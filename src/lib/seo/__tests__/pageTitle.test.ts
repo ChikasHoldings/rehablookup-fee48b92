@@ -47,3 +47,15 @@ describe("facilityTitle", () => {
     expect(facilityTitle("Haven House", "Houston", "TX")).toBe("Haven House – Houston, TX | RehabLookup");
   });
 });
+
+import { fitDescription } from "../pageTitle";
+describe("fitDescription", () => {
+  it("keeps short descriptions and trims long ones at a word", () => {
+    expect(fitDescription("Short text.")).toBe("Short text.");
+    const long = "word ".repeat(60).trim();
+    const out = fitDescription(long);
+    expect(out.length).toBeLessThanOrEqual(160);
+    expect(out.endsWith("…")).toBe(true);
+    expect(out).not.toMatch(/wor…$/);
+  });
+});

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { fitTitle } from "@/lib/seo/pageTitle";
+import { fitDescription, fitTitle } from "@/lib/seo/pageTitle";
 import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { Helmet } from "react-helmet-async";
 import { BreadcrumbNav, BreadcrumbItem } from "@/components/seo/BreadcrumbNav";
@@ -57,12 +57,13 @@ export function ProviderConversionPage({
     <>
       <Helmet>
         <title>{fitTitle(metaTitle)}</title>
-        <meta name="description" content={metaDescription} />
+        <meta name="description" content={fitDescription(metaDescription)} />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="keywords" content={keywords.join(", ")} />
         <link rel="canonical" href={`https://rehablookup.com${canonical}`} />
         <meta property="og:title" content={metaTitle} />
-        <meta property="og:description" content={metaDescription} />
+        <meta property="og:description" content={fitDescription(metaDescription)} />
+        <meta property="og:image" content="https://rehablookup.com/og-image.jpg" />
         <meta property="og:url" content={`https://rehablookup.com${canonical}`} />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
