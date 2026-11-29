@@ -4,7 +4,7 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
-## 2026-11-29 · Duplicate pages: insurer × state pages deleted where the insurer sells no plan (225, 410); exact duplicates 301 (PR #116)
+## 2026-11-29 · Duplicate pages: insurer × state pages deleted where the insurer sells no plan (225, 410); exact duplicates 301 (PRs #116, #117)
 
 Owner decisions 2026-11-29: "fix the duplicate pages"; for insurer × state near-duplicates, "Delete where not offered".
 
@@ -24,6 +24,11 @@ Owner decisions 2026-11-29: "fix the duplicate pages"; for insurer × state near
 ### Tested
 * vitest 1,286/1,286, including `insurerFootprints.test.ts` (records use real states and have sources; a page is deleted exactly where the insurer sells no plan; public programs keep every state; drug-only plans do not count; sitemap has no deleted page; section content per state).
 * `remove-retired-pages --check --links`: no deleted page has an HTML file and no page links to one.
+* First PR #117 preview build failed `check:retired-pages:dist`: 145 links to deleted pages from the "Coverage by State" lists on the Highmark, Oscar, Molina, Ambetter and WellCare hubs (`StateLinksSection`) and one from `/humana-rehab-near-me`. Fixed: state lists and near-me state links show only states whose page exists (`StateLinksSection.test.tsx`).
+
+### Deployed and verified on production (rehablookup.com, as Googlebot)
+* PR #116 (`7d82089`): the 5 duplicate URLs answer 301 to their canonical pages (200); sitemap lists none of them (3,055 URLs). IndexNow: 10 URLs, 200 from api.indexnow.org, Bing, Yandex.
+* PR #117 (`3bc8801`): all 225 deleted pages answer 410; all 591 kept `/insurance/` sitemap URLs answer 200; sampled kept pages (Kaiser Oregon and Nevada, Highmark Pennsylvania, Aetna Ohio) show "How {insurer} works in {state}" and link no deleted page; Highmark hub lists its 4 states; sitemap 2,830 URLs. IndexNow: 817 URLs (225 deleted, 591 kept, `/humana-rehab-near-me`), 200 from all three endpoints.
 
 ---
 
