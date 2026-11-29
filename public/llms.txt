@@ -22,6 +22,7 @@
 - [Outpatient (IOP / PHP)](https://rehablookup.com/treatment-types/outpatient-programs)
 - [Dual diagnosis](https://rehablookup.com/treatment-types/dual-diagnosis-treatment)
 - [Alcohol rehabilitation](https://rehablookup.com/treatment-types/alcohol-rehabilitation)
+- [Medication-assisted treatment (MAT)](https://rehablookup.com/mat-programs): MAT programs by state, with counts of listed programs
 
 ## Paying for treatment
 - [Insurance guides](https://rehablookup.com/insurance)
@@ -44,3 +45,7 @@
 - [Editorial policy](https://rehablookup.com/editorial-policy)
 - [Privacy policy](https://rehablookup.com/privacy-policy)
 - [Contact](mailto:help@rehablookup.com)
+
+## More
+- [Full page index](https://rehablookup.com/llms-full.txt): every state, treatment-by-state page and guide
+- [Sitemap](https://rehablookup.com/sitemap-index.xml)
