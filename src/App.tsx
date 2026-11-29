@@ -870,7 +870,8 @@ const AppInner = () => {
              <Route path="/how-to-help-alcoholic-family-member" element={<PublicRouteGuard><SeekerGuidePage /></PublicRouteGuard>} />
              <Route path="/what-to-expect-loved-one-in-rehab" element={<PublicRouteGuard><SeekerGuidePage /></PublicRouteGuard>} />
              <Route path="/how-to-find-rehab-for-family-member" element={<PublicRouteGuard><SeekerGuidePage /></PublicRouteGuard>} />
-             <Route path="/how-to-pay-for-rehab-without-insurance" element={<PublicRouteGuard><SeekerGuidePage /></PublicRouteGuard>} />
+             {/* Same topic and H1 as /rehab-without-insurance (2026-11-29 duplicate audit): 301 in vercel.json. */}
+            <Route path="/how-to-pay-for-rehab-without-insurance" element={<Navigate to="/rehab-without-insurance" replace />} />
              <Route path="/what-happens-after-rehab" element={<PublicRouteGuard><SeekerGuidePage /></PublicRouteGuard>} />
              <Route path="/how-to-choose-between-inpatient-and-outpatient" element={<PublicRouteGuard><SeekerGuidePage /></PublicRouteGuard>} />
              <Route path="/recovery-support-groups-guide" element={<PublicRouteGuard><SeekerGuidePage /></PublicRouteGuard>} />

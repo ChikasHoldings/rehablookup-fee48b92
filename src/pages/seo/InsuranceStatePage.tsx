@@ -13,6 +13,8 @@ import {
 import { SmartInternalLinks } from "@/components/seo/SmartInternalLinks";
 import { shouldEmitFAQSchema, validatePage } from "@/utils/seoPageValidator";
 import { matchesInsuranceFilter, asSearchableFacility } from "@/lib/searchFilters";
+import { insurerSoldIn } from "@/data/insurerFootprints.mjs";
+import { insurerInStateSection } from "@/lib/seo/insurerInState";
 
 export default function InsuranceStatePage() {
   const { slug, stateSlug } = useParams<{ slug: string; stateSlug: string }>();
@@ -71,6 +73,7 @@ export default function InsuranceStatePage() {
   }
 
   const pageTitle = `${insurer.name} Rehab Coverage in ${stateConfig.state}`;
+  const inState = insurerInStateSection(insurer.slug, insurer.name, stateConfig.slug, stateConfig.state);
 
   const structuredData: object[] = [
     {
@@ -95,8 +98,9 @@ export default function InsuranceStatePage() {
     });
   }
 
+  // Only states and insurers with a published page (src/data/insurerFootprints.mjs).
   const relatedStateLinks = stateInsuranceConfigs
-    .filter((s) => s.slug !== stateSlug)
+    .filter((s) => s.slug !== stateSlug && insurerSoldIn(insurer.slug, s.slug))
     .slice(0, 8)
     .map((s) => ({
       title: `${insurer.name} in ${s.state}`,
@@ -104,7 +108,7 @@ export default function InsuranceStatePage() {
     }));
 
   const relatedInsuranceLinks = insurerConfigs
-    .filter((i) => i.slug !== slug)
+    .filter((i) => i.slug !== slug && insurerSoldIn(i.slug, stateConfig.slug))
     .map((i) => ({
       title: `${i.name} in ${stateConfig.state}`,
       href: `/insurance/${i.slug}/${stateSlug}`,
@@ -131,6 +135,7 @@ export default function InsuranceStatePage() {
       heroBadge="Insurance as Listed"
       introContent={`Looking for rehab centers that accept ${insurer.name} in ${stateConfig.state}? Under the Mental Health Parity and Addiction Equity Act, ${insurer.name} is required to cover substance abuse treatment at the same level as other medical conditions. ${stateConfig.medicaidExpanded ? `${stateConfig.state} has expanded Medicaid, providing additional coverage options for qualifying residents.` : ""} RehabLookup lists facilities in ${stateConfig.state} that report accepting ${insurer.name} so you can compare programs; confirm coverage with ${insurer.name} and the facility before admission.`}
       sections={[
+        ...(inState ? [inState] : []),
         {
           heading: `${insurer.name} Coverage in ${stateConfig.state}`,
           content: `${insurer.name} plans in ${stateConfig.state} generally cover addiction treatment, which can include medical detoxification, inpatient rehabilitation, outpatient programs (IOP/PHP), medication-assisted treatment, and therapy sessions. Coverage specifics depend on your plan type, network status, and whether pre-authorization is obtained. ${stateConfig.state} ${stateConfig.medicaidExpanded ? "has expanded Medicaid under the ACA, providing additional options for individuals who qualify based on income." : "provides state-funded treatment programs for residents without adequate insurance coverage."}`,
