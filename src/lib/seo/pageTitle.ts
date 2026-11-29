@@ -49,5 +49,5 @@ export function facilityTitle(name: string, city: string, stateAbbr: string): st
   const full = `${name.trim()}${tail}`;
   if (`${full} | ${SITE_NAME}`.length <= MAX_WITH_SITE) return `${full} | ${SITE_NAME}`;
   if (full.length <= MAX_TITLE) return full;
-  return `${cut(name.trim(), MAX_TITLE - tail.length)}${tail}`;
+  return `${cut(name.trim(), Math.max(24, MAX_TITLE - tail.length))}${tail}`;
 }

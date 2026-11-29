@@ -34,6 +34,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { seoHeader, seoFooter, seoStyles } from "./_seo-page-shell.mjs";
 import { statesData } from "../src/data/locationSeoData.ts";
+import { facilityTitle } from "../src/lib/seo/pageTitle.ts";
 import { createLocationHubResolver } from "../src/lib/seo/cityHubs.mjs";
 
 // Link only to location hubs that exist (see src/lib/seo/cityHubs.mjs).
@@ -789,6 +790,28 @@ ${rows}
 // HTML template
 // ---------------------------------------------------------------------------
 
+/** "District of Columbia" / "Texas" -> "DC" / "TX". */
+function stateAbbr(state) {
+  const s = String(state ?? "").trim();
+  if (/^district of columbia$/i.test(s)) return "DC";
+  return statesData.find((d) => d.name.toLowerCase() === s.toLowerCase())?.abbreviation ?? s;
+}
+
+/**
+ * Same rule as the SPA (CenterProfile, src/lib/seo/pageTitle.ts):
+ * "{name} – {City}, {ST}" within 70 characters, shortening the name and never
+ * the location. Siblings that share name+city keep their street line (first
+ * address segment, shortened) so each location still has its own title.
+ * `full` skips shortening the name: used when two shortened names collide.
+ */
+function facilityPageTitle(f, { full = false } = {}) {
+  const street = f._metaDisambiguate && f.address ? String(f.address).split(",")[0].trim() : "";
+  const shortStreet = street.length > 32 ? `${street.slice(0, 31).replace(/\s+\S*$/, "")}…` : street;
+  const city = shortStreet ? `${shortStreet}, ${f.city}` : f.city;
+  if (full) return `${f.name.trim()} – ${city}, ${stateAbbr(f.state)}`;
+  return facilityTitle(f.name, city, stateAbbr(f.state));
+}
+
 function renderFacilityHtml(f, kids) {
   const facSvc = kids.services.get(f.id) ?? [];
   const facIns = kids.insurance.get(f.id) ?? [];
@@ -808,7 +831,7 @@ function renderFacilityHtml(f, kids) {
   // <title>/<description> and trip check:unique-meta. The street address is the
   // natural differentiator — each location has its own. (SEO audit fix.)
   const disambig = f._metaDisambiguate && f.address ? ` (${f.address})` : "";
-  const title = `${f.name}${disambig} — Addiction Treatment in ${f.city}, ${f.state} | RehabLookup`;
+  const title = f._title ?? facilityPageTitle(f);
   const listingDescription = presentListingDescription(f.description);
   const baseDesc = listingDescription
     ? truncate((f._metaDisambiguate && f.address ? `${f.address}: ` : "") + listingDescription, 155)
@@ -1241,6 +1264,18 @@ async function main() {
     for (const f of facilities) {
       const k = `${f.name}|${f.city}|${f.state}`.toLowerCase();
       f._metaDisambiguate = (metaKeyCount.get(k) || 0) > 1;
+    }
+    // Titles are shortened to fit search results; where two shortened titles
+    // collide, both keep the full name instead (uniqueness over length).
+    const byTitle = new Map();
+    for (const f of facilities) {
+      if (!f.slug || !f.name || !f.city || !f.state) continue;
+      f._title = facilityPageTitle(f);
+      const k = f._title.toLowerCase();
+      byTitle.set(k, [...(byTitle.get(k) || []), f]);
+    }
+    for (const group of byTitle.values()) {
+      if (group.length > 1) for (const f of group) f._title = facilityPageTitle(f, { full: true });
     }
   }
 
