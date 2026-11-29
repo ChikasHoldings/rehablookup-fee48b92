@@ -9,22 +9,20 @@ export default function RehabPatientRetention() {
       canonical="/provider-guides/rehab-patient-retention"
       keywords={["rehab patient retention", "reduce AMA rates rehab", "treatment center patient engagement", "rehab completion rates", "keep patients in treatment"]}
       heroHeadline="Patient Retention for Rehab Centers: Reduce AMA Rates & Improve Outcomes"
-      heroSubheadline="The average residential treatment center loses 30-40% of patients to AMA discharge. Every patient who leaves early is lost revenue and a worse outcome. Here's how to change that."
+      heroSubheadline="Every patient who leaves against medical advice faces a worse outcome, and your facility loses revenue. Here's how to change that."
       sections={[
         {
           heading: "The True Cost of Against Medical Advice (AMA) Discharges",
-          content: "AMA discharges are the most expensive problem in addiction treatment. Each premature departure costs your facility $15,000-$50,000 in lost revenue, damages your outcomes data, hurts your reputation, and reduces referral confidence. More importantly, patients who leave AMA have a 3x higher relapse rate. Reducing AMA rates by even 10% can add $500,000+ in annual revenue for a 30-bed facility while dramatically improving patient outcomes.",
+          content: "AMA discharges are one of the costliest problems in residential treatment. Each premature departure costs your facility revenue, damages your outcomes data, hurts your reputation, and reduces referral confidence. More importantly, patients who leave AMA are at higher risk of relapse. Even modest reductions in AMA discharges improve both patient outcomes and revenue.",
           bullets: [
-            "Average AMA rate in residential treatment: 30-40% nationally",
-            "Each AMA discharge costs $15,000-$50,000 in lost revenue per patient",
-            "Patients who complete treatment have 2.5x higher long-term sobriety rates",
-            "Facilities with <20% AMA rates have significantly higher referral rates",
-            "A 10% reduction in AMA can add $500K+ annual revenue for a 30-bed facility",
+            "Measure your AMA rate by level of care, day of stay and stated reason for leaving",
+            "Estimate what each AMA discharge costs you in lost days of care",
+            "Patients who complete treatment tend to do better than those who leave early",
           ],
         },
         {
-          heading: "The First 72 Hours: Critical Engagement Window",
-          content: "The vast majority of AMA discharges happen within the first 7 days, with the highest risk in the first 72 hours. This period determines whether a patient commits to treatment or starts planning their exit. Design your first-week experience to maximize connection, reduce anxiety, and build early therapeutic alliance. Assign a peer mentor on day one, ensure the clinical team makes personal contact within 4 hours of arrival, and create structured but welcoming orientation programming.",
+          heading: "The First Days: Critical Engagement Window",
+          content: "Many AMA discharges happen early in a stay. The first days determine whether a patient commits to treatment or starts planning their exit. Design your first-week experience to maximize connection, reduce anxiety, and build early therapeutic alliance. Assign a peer mentor on day one, ensure the clinical team makes personal contact within 4 hours of arrival, and create structured but welcoming orientation programming.",
           bullets: [
             "Assign a peer recovery support specialist or buddy within the first hour of arrival",
             "Clinical team should make personal contact within 4 hours of admission",
@@ -35,18 +33,18 @@ export default function RehabPatientRetention() {
         },
         {
           heading: "Building Therapeutic Alliance That Keeps Patients Engaged",
-          content: "Research consistently shows that the therapeutic relationship is the strongest predictor of treatment completion — stronger than the treatment modality itself. Train your clinical staff to prioritize rapport-building in the first two sessions. Patients who feel genuinely heard and respected by their therapist are 60% more likely to complete treatment. Implement regular satisfaction check-ins and give patients input into their treatment plan.",
+          content: "The therapeutic relationship is closely linked to whether patients stay in treatment. Train your clinical staff to prioritize rapport-building in the first two sessions. Implement regular satisfaction check-ins and give patients input into their treatment plan.",
           bullets: [
             "Train clinicians in motivational interviewing and person-centered approaches",
             "Conduct weekly satisfaction surveys and act on feedback immediately",
             "Give patients meaningful choice in their programming and treatment goals",
             "Create a patient advisory council for continuous improvement feedback",
-            "Address grievances within 24 hours — unresolved complaints predict AMA",
+            "Address grievances within 24 hours — unresolved complaints can push patients toward leaving",
           ],
         },
         {
           heading: "Family Engagement as a Retention Tool",
-          content: "Involving family in treatment isn't just clinically beneficial — it's one of the most powerful retention tools available. Patients with actively engaged family members are 40% less likely to leave AMA. Implement a structured family program with weekly calls, family therapy sessions, and family education workshops. When families understand the treatment process and feel involved, they become allies in keeping their loved one committed to completing the program.",
+          content: "Involving family in treatment isn't just clinically beneficial — it's a powerful retention tool. Implement a structured family program with weekly calls, family therapy sessions, and family education workshops. When families understand the treatment process and feel involved, they become allies in keeping their loved one committed to completing the program.",
           bullets: [
             "Weekly family update calls keep loved ones engaged and informed",
             "Offer family therapy sessions starting in week two of treatment",

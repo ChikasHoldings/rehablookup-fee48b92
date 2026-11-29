@@ -4,6 +4,28 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-29 · Provider guides: 157 deleted (410), unsourced figures stripped from the 97 kept; facility titles; provider FAQ
+
+PR: [ChikasHoldings/rehablookup-fee48b92#112](https://github.com/ChikasHoldings/rehablookup-fee48b92/pull/112). Follows the owner decision "Delete the weakest pages" on the finding recorded in the entry below.
+
+### Changed
+* **157 of 254 `/provider-guides/*` pages deleted, 410.** Thin or near-duplicate template pages: 498 Google impressions and 2 clicks between them. List: `src/data/deletedProviderGuides.mjs`; matched by `src/lib/seo/retired.mjs`, so the middleware returns 410, sitemaps drop them and `isRetiredPath` hides in-app links (layout, conversion page, 43 template pages, resource hub). 157 `public/provider-guides/*.html` removed; `prerender-manifest` filtered (only those paths). Kept guides and their source files: `docs/seo-recovery/provider-guides-kept.md`.
+* **Unsourced figures stripped from the 97 kept guides** (19 standalone pages, 78 config objects in 30 `src/data/provider*Configs.ts` files). No figure named a primary source; each was reworded without the number or removed. Stat cards keep four entries with a fact or term instead of a number. Kept only figures with a named source (statute, regulation, accrediting body's own rule, billing code), counts of items on the page, and worked examples labelled "For example".
+* **Errors corrected in passing:** Mailchimp named as HIPAA-compliant; advice to pick the primary diagnosis for coverage; "permanent" DEA telehealth flexibilities; Part 2 "CARES Act 2024"; TRICARE described as part of VA; IMD exclusion called a Medicare rule; display ads said to work without LegitScript; NADCP said to certify interventionists; an incorrect SBA 504 maximum.
+* **RehabLookup claims that are not true of the product removed** from guides: concierge network, pre-screened or verified patients/leads, outcome badges, Pro call tracking, alumni reviews, traffic figures.
+* **`/provider-faq`** described the retired inquiry-unlock model (credits, 20% Pro discount on unlocks, licensing check in 2-3 days). Now matches `/for-providers`: free claim, inquiries delivered once claimed, no per-lead fees, Pro limits, listing data from SAMHSA and not independently verified.
+* **Facility pages served to crawlers** (`scripts/generate-facility-profiles-html.mjs`) used "{name} — Addiction Treatment in {City}, {State} | RehabLookup": 3,665 of 3,796 over 70 characters. Now `facilityTitle` (the SPA rule): "{name} – {City}, {ST}". Siblings sharing name+city keep their street line; where two shortened titles collide both keep the full name. Simulated on the live inventory: 3,796 unique, 16 over 70.
+
+### Tested
+* vitest 1,265/1,265; eslint on changed files; `tsc` shows no errors in changed files (existing errors elsewhere unchanged); `check-trust-claims` clean.
+* Preview and production checks: see the PR.
+
+### Known issues
+* Figures kept on legal grounds (Part 2 compliance date Feb 16, 2026; MATE Act 8 hours; Medicare IOP from 2024; G2086-G2088; IMD 16 beds / 21-64; CAQH 120 days; 32 CFR 199.6; 45 CFR 96.131) were checked against my knowledge, not re-read from the primary source in this session.
+* "Best Rehab Marketing Platforms in 2026" keeps "Best" in its title because it is the search query; the page now explains how to choose.
+
+---
+
 ## 2026-11-29 · Titles that fit, and the remaining "top-rated" and verification claims removed
 
 The trigger was the Bing Webmaster Tools SEO analysis (`data/bing-2026-11-29/SEOAnalysisSummary.csv`): "Title too long" (high severity), "<h1> missing" (high), and 30 URLs "cannot appear in Copilot".

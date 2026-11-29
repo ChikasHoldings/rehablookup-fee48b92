@@ -17,11 +17,11 @@ export default function TreatmentCenterWebsiteDesign() {
           heading: "Why Your Website Is Your Most Important Marketing Asset",
           content: "Every marketing channel — directories, referrals, ads, and social media — ultimately drives traffic to your website. If your site doesn't build trust quickly and make it easy to take the next step, you're losing patients to competitors with better digital experiences.",
           bullets: [
-            "75% of users judge a healthcare facility's credibility by their website design",
-            "Visitors form first impressions within 50 milliseconds of landing on your site",
-            "Treatment center websites that load in under 3 seconds convert 2x better",
-            "Mobile traffic accounts for 65% of treatment-related searches",
-            "Websites without clear calls-to-action lose 80% of potential inquiries",
+            "Families judge a facility's credibility partly by its website",
+            "Visitors form first impressions quickly — make your purpose clear at the top of the page",
+            "Fast-loading pages keep more visitors on your site",
+            "Many families search for treatment on their phones — design for mobile first",
+            "Without a clear call-to-action, visitors can leave without reaching out",
           ],
         },
         {
@@ -70,7 +70,7 @@ export default function TreatmentCenterWebsiteDesign() {
         },
       ]}
       images={[
-        { src: treatmentFacility, alt: "Modern treatment center website design on multiple devices", caption: "Mobile-responsive design is mandatory — 65% of treatment searches happen on phones." },
+        { src: treatmentFacility, alt: "Modern treatment center website design on multiple devices", caption: "Mobile-responsive design is mandatory — many families search for treatment on their phones." },
         { src: pgGetMorePatients, alt: "Treatment center web designer optimizing for conversions", caption: "Every page should have a clear, compelling call-to-action above the fold." },
       ]}
     />

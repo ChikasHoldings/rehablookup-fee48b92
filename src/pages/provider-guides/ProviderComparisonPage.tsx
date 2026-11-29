@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { ProviderConversionPage } from "@/components/provider-guides/ProviderConversionPage";
 import { comparisonPageConfigs } from "@/data/providerPageConfigs";
 import { additionalComparisonConfigs } from "@/data/providerPersonaConfigs";
@@ -31,7 +32,7 @@ export default function ProviderComparisonPage() {
       problemPoints={[
         "Marketing budgets are stretched thin across too many channels with unclear ROI",
         "Industry-specific advertising restrictions make it harder to reach patients",
-        "Shared leads from aggregators go to 5+ facilities, killing conversion rates",
+        "Leads sold by aggregators are often shared with several facilities, so families hear from many centers at once",
         "Inconsistent lead flow makes census management unpredictable",
       ]}
       insightHeadline={config.sections[0].heading}
@@ -39,7 +40,7 @@ export default function ProviderComparisonPage() {
       relatedLinks={[
         { href: "/providers/resources", label: "Provider Resource Hub" },
         ...allComparisons
-          .filter(c => c.slug !== config.slug)
+          .filter(c => c.slug !== config.slug && !isRetiredPath(`/provider-guides/${c.slug}`))
           .slice(0, 4)
           .map(c => ({ href: `/provider-guides/${c.slug}`, label: c.title })),
       ]}

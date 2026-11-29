@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { ProviderConversionPage } from "@/components/provider-guides/ProviderConversionPage";
 import { providerPersonaConfigs } from "@/data/providerPersonaConfigs";
 import NotFound from "@/pages/NotFound";
@@ -34,7 +35,7 @@ export default function ProviderPersonaPage() {
         { href: "/provider-guides/get-more-rehab-patients", label: "Get More Rehab Patients" },
         { href: "/provider-roi-calculator", label: "ROI Calculator" },
         ...providerPersonaConfigs
-          .filter(c => c.slug !== config.slug)
+          .filter(c => c.slug !== config.slug && !isRetiredPath(`/provider-guides/${c.slug}`))
           .slice(0, 3)
           .map(c => ({ href: `/provider-guides/${c.slug}`, label: c.label })),
       ]}

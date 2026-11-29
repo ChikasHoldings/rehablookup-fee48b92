@@ -17,16 +17,16 @@ export default function SoberLivingMarketing() {
           heading: "The Sober Living Market Opportunity",
           content: "Recovery housing has become an essential component of the treatment continuum, with demand far exceeding supply in most markets. The gap between treatment center discharges and available sober living beds creates significant opportunity for operators who market effectively and maintain quality standards.",
           bullets: [
-            "Only 30% of patients completing residential treatment have structured aftercare housing",
-            "NARR-certified homes command 20-40% premium rates over non-certified properties",
-            "The average sober living stay is 90 days — predictable, recurring revenue",
-            "Well-marketed homes maintain 95%+ occupancy with waiting lists",
-            "Insurance increasingly covers structured sober living as part of treatment plans",
+            "Many patients leaving residential treatment don't have recovery-supportive housing lined up",
+            "NARR-aligned certification helps your homes stand out with referral partners and families",
+            "Multi-month resident stays create predictable, recurring revenue",
+            "Well-marketed homes can keep beds full and maintain waiting lists",
+            "Ask residents' treatment providers how sober living fits their care plan, and be clear that most residents pay rent themselves",
           ],
         },
         {
           heading: "Treatment Center Partnerships",
-          content: "Treatment centers are your most reliable referral source. Discharge planners at residential and IOP programs actively seek quality sober living options for their graduating patients. Building relationships with 10-15 treatment centers in your area can generate consistent, pre-screened referrals.",
+          content: "Treatment centers are your most reliable referral source. Discharge planners at residential and IOP programs actively seek quality sober living options for their graduating patients. Building relationships with treatment centers in your area can generate consistent, pre-screened referrals.",
           bullets: [
             "Visit local treatment centers monthly to maintain visibility with discharge planners",
             "Offer facility tours for treatment center staff to build confidence in your homes",
@@ -59,7 +59,7 @@ export default function SoberLivingMarketing() {
         },
       ]}
       images={[
-        { src: treatmentFacility, alt: "Well-maintained sober living home exterior", caption: "Quality sober living homes with strong online presence maintain 95%+ occupancy." },
+        { src: treatmentFacility, alt: "Well-maintained sober living home exterior", caption: "Quality sober living homes with a strong online presence are easier for families and referral partners to find." },
         { src: pgGetMorePatients, alt: "Sober living operator managing resident referrals", caption: "Treatment center partnerships generate the most reliable sober living referrals." },
       ]}
     />

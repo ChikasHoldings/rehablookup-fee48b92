@@ -15,11 +15,10 @@ export default function HowToOpenRehabCenter() {
       sections={[
         {
           heading: "The Growing Demand for Treatment Facilities",
-          content: "With over 46 million Americans meeting criteria for substance use disorder and treatment capacity consistently falling short of demand, opening a rehab center addresses both a critical public health need and a viable business opportunity. However, success requires careful planning, regulatory compliance, and a genuine commitment to clinical excellence.",
+          content: "With substance use disorder widespread and treatment capacity falling short of demand in many areas, opening a rehab center addresses both a critical public health need and a viable business opportunity. However, success requires careful planning, regulatory compliance, and a genuine commitment to clinical excellence.",
           bullets: [
-            "Only 10% of people with substance use disorders receive treatment annually",
-            "The behavioral health market is projected to reach $280 billion by 2027",
-            "Treatment center profit margins range from 15-35% when operated efficiently",
+            "A large share of people with substance use disorders never receive treatment",
+            "Margins depend heavily on payer mix, census and staffing costs — model them conservatively",
             "States with limited treatment capacity offer the greatest market opportunity",
             "Facilities with CARF or Joint Commission accreditation command premium rates",
           ],
@@ -31,7 +30,7 @@ export default function HowToOpenRehabCenter() {
             "Develop a detailed 3-year financial model including startup costs and revenue projections",
             "Identify your niche: residential, PHP, IOP, detox, MAT, or combination programs",
             "Secure financing through SBA loans, private investors, or healthcare-specific lenders",
-            "Budget $500K-$2M+ for startup costs depending on facility type and size",
+            "Build a realistic startup budget — costs vary widely by facility type, size and location",
             "Research your market thoroughly — analyze competition, demand, and insurance landscapes",
           ],
         },
@@ -41,7 +40,7 @@ export default function HowToOpenRehabCenter() {
           bullets: [
             "Apply for state licensing through your state's Department of Health or DBHDS equivalent",
             "Obtain necessary zoning permits and ensure ADA compliance for your facility",
-            "Pursue CARF or Joint Commission accreditation within your first 12-18 months",
+            "Plan for CARF or Joint Commission accreditation early — preparing for a survey takes months",
             "Develop comprehensive policies and procedures manual meeting state requirements",
             "Establish HIPAA compliance protocols and secure electronic health records (EHR) system",
           ],
@@ -59,13 +58,13 @@ export default function HowToOpenRehabCenter() {
         },
         {
           heading: "Step 4: Marketing and Patient Acquisition",
-          content: "Even the best treatment facility needs patients to serve. Building a marketing engine from day one ensures you're generating inquiries before your doors open. The most cost-effective approach combines directory listings, SEO, and referral network development.",
+          content: "Even the best treatment facility needs patients to serve. Building a marketing engine from day one ensures you're generating inquiries before your doors open. A cost-effective approach combines directory listings, SEO, and referral network development.",
           bullets: [
             "List your facility on RehabLookup for immediate visibility to searching families",
             "Build a professional website optimized for local SEO and treatment-related keywords",
             "Develop referral relationships with local hospitals, physicians, and therapists",
             "Create educational content that positions your facility as a trusted resource",
-            "Join RehabLookup's concierge network for pre-screened patient referrals",
+            "List your new facility on RehabLookup so families searching your area can find and contact you",
           ],
         },
       ]}

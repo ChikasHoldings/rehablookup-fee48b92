@@ -17,7 +17,7 @@ export default function DetoxCenterMarketing() {
           heading: "The Unique Dynamics of Detox Marketing",
           content: "Detox admissions are fundamentally different from other levels of care. They're often urgent, crisis-driven, and time-sensitive. When a family is searching for detox, they need answers immediately — often within hours. Your marketing must ensure you're visible and accessible at these critical moments.",
           bullets: [
-            "80% of detox searches happen during crisis moments — evenings and weekends peak",
+            "Families often search for detox in a crisis, including evenings and weekends",
             "Speed to answer is paramount — families will call the next facility within minutes",
             "24/7 admissions capability is a major competitive advantage for detox programs",
             "Medical credibility and safety messaging outperform generic treatment marketing",
@@ -26,9 +26,9 @@ export default function DetoxCenterMarketing() {
         },
         {
           heading: "Hospital and ER Referral Partnerships",
-          content: "Emergency departments and hospitals are the single most valuable referral source for detox programs. Building relationships with ER social workers and discharge planners creates a direct pipeline of patients who need immediate medical detox and are often pre-screened for medical necessity.",
+          content: "Emergency departments and hospitals are among the most valuable referral sources for detox programs. Building relationships with ER social workers and discharge planners creates a direct pipeline of patients who need immediate medical detox and are often pre-screened for medical necessity.",
           bullets: [
-            "Develop relationships with every ER social worker within 50 miles of your facility",
+            "Develop relationships with ER social workers at the hospitals in your service area",
             "Provide 24/7 bed availability updates to referring hospitals",
             "Create a streamlined, fast-track admission process for hospital referrals",
             "Offer medical records transfer workflows that reduce hospital liability concerns",
@@ -39,7 +39,7 @@ export default function DetoxCenterMarketing() {
           heading: "Digital Visibility for Crisis-Point Searches",
           content: "When families search for detox, they're searching with urgency. Your digital presence must immediately communicate availability, safety, and a clear path to admission. Long-form content is less important than clear calls-to-action and immediate accessibility.",
           bullets: [
-            "List your detox program on RehabLookup with real-time availability status",
+            "List your detox program on RehabLookup with accurate services, insurance and contact details",
             "Optimize for urgent search terms: 'detox near me', 'same day detox', 'emergency detox'",
             "Ensure your phone number is prominently displayed and answered 24/7",
             "Use Google Business Profile to show hours of operation and phone number",
@@ -50,17 +50,17 @@ export default function DetoxCenterMarketing() {
           heading: "Building the Detox-to-Residential Pipeline",
           content: "The most profitable detox operations don't just detox patients — they transition them into longer-term treatment. Whether your facility offers residential programs or you partner with downstream providers, the detox-to-treatment pipeline is where sustainable revenue lives.",
           bullets: [
-            "Track your detox-to-residential conversion rate — aim for 60%+ step-up",
+            "Track your detox-to-residential step-up rate and review why patients don't continue care",
             "Develop partnerships with residential facilities if you don't offer that level of care",
             "Begin treatment planning during detox to build patient commitment to continued care",
             "Insurance authorization for residential is easier to secure when preceded by detox",
-            "RehabLookup's concierge network facilitates step-up referrals between facilities",
+            "Keep a current list of residential and outpatient programs you step patients down to",
           ],
         },
       ]}
       images={[
         { src: pgGetMorePatients, alt: "Medical detox center admissions process", caption: "24/7 accessibility and speed-to-response define successful detox marketing." },
-        { src: treatmentFacility, alt: "Professional medical detox facility", caption: "Hospital partnerships can generate 40%+ of detox admissions for well-connected facilities." },
+        { src: treatmentFacility, alt: "Professional medical detox facility", caption: "Hospital and ER partnerships can be a major source of detox admissions for well-connected facilities." },
       ]}
     />
   );

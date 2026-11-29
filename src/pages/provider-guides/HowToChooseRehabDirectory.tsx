@@ -88,10 +88,10 @@ export default function HowToChooseRehabDirectory() {
       ]}
       images={[
         { src: pgChooseDirectory, alt: "Treatment center director evaluating rehab directory options on tablet", caption: "A structured evaluation framework prevents costly mistakes when choosing a listing platform." },
-        { src: pgExclusiveLeads, alt: "Admissions coordinator reviewing verified patient leads", caption: "The right directory provides detailed intake data that helps your team prepare personalized responses." },
+        { src: pgExclusiveLeads, alt: "Admissions coordinator reviewing patient inquiries", caption: "The right directory provides detailed intake data that helps your team prepare personalized responses." },
       ]}
       ctaHeadline="See What a Quality Directory Looks Like"
-      ctaSubheadline="List your facility on RehabLookup and experience verified, exclusive leads with full intake data."
+      ctaSubheadline="List your facility on RehabLookup so families searching for treatment can find and contact you directly."
     />
   );
 }
