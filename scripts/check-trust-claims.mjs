@@ -65,6 +65,7 @@ export const BANNED = [
   [/\bVerified (?:Centers|Facilities)\b/, "listings are not independently verified"],
   [/Curated (?:&|and) Verified|\bInsurance Verified\b/, "listings and insurance are not verified by RehabLookup"],
   [/Same-Day Admit|Credentials checked/, "no admission or credential data backs this"],
+  [/Verified Rehab Facilities|Verified Credentials|Fast Provider Response/, "listings are not verified; no response-time data"],
   [/\b\d[\d,]*\+? Vetted (?:Facilities|treatment centers|centers)\b|\bVetted articles\b/i, "listings and articles are not vetted"],
   [/never accept payment to rank|verify each facility in our directory/i, "Featured placements are paid; facilities are not verified"],
   [/\b(?:we|our team) verif(?:y|ies) (?:their |state )?licens/i, "RehabLookup does not verify licensing"],

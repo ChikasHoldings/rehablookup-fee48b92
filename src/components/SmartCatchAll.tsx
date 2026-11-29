@@ -35,6 +35,7 @@ const LEGACY_STATE_SUFFIX_REDIRECTS: Array<{ prefix: string; canonical: string; 
 const STATE_SLUGS = new Set(usStates.map((s) => s.slug));
 
 const BestInStatePage = lazy(() => import("@/pages/seo/BestInStatePage"));
+const BestRehabCentersUSA = lazy(() => import("@/pages/seo/BestRehabCentersUSA"));
 const ListYourFacilityState = lazy(() => import("@/pages/provider-guides/ListYourFacilityState"));
 const ListYourFacilityCity = lazy(() => import("@/pages/provider-guides/ListYourFacilityCity"));
 const ForProvidersState = lazy(() => import("@/pages/provider-guides/ForProvidersState"));
@@ -181,6 +182,17 @@ export function SmartCatchAll() {
       }
       return <Navigate to={canonical} replace />;
     }
+  }
+
+  // Best Rehab Centers in the USA (national page; "usa" is not a state slug)
+  if (pathname.replace(/\/+$/, "") === "/best-rehab-centers-in-usa") {
+    return (
+      <PublicRouteGuard>
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <BestRehabCentersUSA />
+        </Suspense>
+      </PublicRouteGuard>
+    );
   }
 
   // Best Rehab Centers in [State]

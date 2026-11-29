@@ -12,12 +12,12 @@ const trustItems: TrustItem[] = [
   { icon: Shield, text: "Free for People Seeking Care" },
   {
     icon: CheckCircle,
-    text: "Verified Rehab Facilities",
+    text: "Sourced From SAMHSA's Locator",
     href: "/editorial-policy",
-    ariaLabel: "Learn how RehabLookup verifies treatment facilities",
+    ariaLabel: "How RehabLookup sources its listings",
   },
   { icon: Lock, text: "Private & Secure Inquiries" },
-  { icon: Clock, text: "Fast Provider Response" },
+  { icon: Clock, text: "Contact Facilities Directly" },
 ];
 
 export function TrustBar() {
