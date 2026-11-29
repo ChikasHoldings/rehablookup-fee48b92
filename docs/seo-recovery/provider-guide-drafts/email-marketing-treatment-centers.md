@@ -75,7 +75,7 @@ People share inboxes, phones and lock screens. A subject line can reveal that so
 
 Email supports your admissions team. It does not replace a phone call from a person. Here is a sample five-message sequence over two weeks. Change the timing to fit your program.
 
-**Example sequence:**
+**Example: a five-message sequence over two weeks.**
 
 | Day | Purpose | Content |
 |---|---|---|
