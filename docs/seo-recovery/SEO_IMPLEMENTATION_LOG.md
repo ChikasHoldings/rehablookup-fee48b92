@@ -38,6 +38,19 @@ Owner decision 2026-11-29: "go ahead with the fixes and delete thin pages". Find
   * The facility-profile hub resolver (`cityHubs.mjs`) never returns a deleted hub.
 * Committed build files filtered, not regenerated from a partial local build: `prerender-manifest.ts` and `public/prerender-manifest.json` (549 hubs removed). Neither sitemap listed any of them.
 
+### Deployed and verified on production (rehablookup.com, as Googlebot), PR #120 (`0030730`)
+* All 300 legacy URLs 301, and each lands on a 200 page. Both sampled drafts answer 404. All 549 deleted hubs answer 410.
+* `/rehab-centers/new-york/new-york` is still a 301 to New York City.
+* Sampled state, county, city, insurer, best-in-state and treatment pages have 0 links to deleted hubs, drafts or legacy URLs. Sitemap: 2,830 URLs.
+* IndexNow: 3,702 URLs (549 deleted hubs, 300 legacy URLs, 23 drafts and the 2,830 sitemap URLs), 200 from api.indexnow.org, Bing and Yandex.
+* Full re-crawl of 6,639 sitemap URLs: all 200. Off-sitemap link targets fell from 779 to 26. Three leftovers were fixed in a follow-up:
+  * `/site-index` still listed 14 legacy URLs (it is built before the snapshot step drops redirects from the sitemap). `generate-sitemaps` now treats legacy URLs as redirect sources.
+  * The insurer hubs' "View all" link pointed at `/rehab-centers?browseInsurance=…`, a 301. It now points at `/search-results?browseInsurance=…`.
+  * Two articles linked `/international/apply`; they now link `/international`.
+    * Migration `20261129000500_international_apply_links.sql`.
+    * Backup in `seo_recovery_backup.blog_articles_intl_apply_links_20261129`.
+    * `updated_at` kept.
+
 ### Not changed (still open)
 * `/authors/*`, `/how-we-make-money`, `/compare` and `/search-results` still serve the shell to crawlers (finding 10).
 * County and insurer fallback near-duplicates (finding 4), lastmod (5), visitor performance (6), image dimensions (7), host redirect chains (8), duplicate JSON-LD types (11), robots.txt (12).

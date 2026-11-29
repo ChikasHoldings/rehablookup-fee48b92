@@ -188,7 +188,8 @@ export function InsuranceFacilitiesSection({
   if (!insurer) return null;
 
   const heading = title ?? `Treatment Centers Accepting ${insurer.name}`;
-  const searchHref = `/rehab-centers?browseInsurance=${encodeURIComponent(
+  // /rehab-centers?… is a redirect to /search-results?… (App.tsx); link the destination.
+  const searchHref = `/search-results?browseInsurance=${encodeURIComponent(
     insurer.searchParam ?? insurer.name,
   )}`;
 
