@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { discoverPrerenderedPaths } from "./lib/prerender-discovery.mjs";
 import { readFacilityManifest } from "./_facility-data.mjs";
 import { createRetiredMatcher } from "../src/lib/seo/retired.mjs";
+import { COUNTY_SLUG_ALIASES } from "../src/data/countySlugAliases.mjs";
 import { topCities } from "../src/data/seoPageConfig.ts";
 
 // Vercel-redirect sources must NEVER ship in the sitemap. Listing a URL
@@ -51,7 +52,14 @@ const { REDIRECT_SOURCES, REDIRECT_SOURCE_PATTERNS } = (() => {
 const isRetired = createRetiredMatcher({
   comboCities: new Map(topCities.map((c) => [c.slug, { stateSlug: c.stateSlug }])),
 });
+// Short county slugs ("el-paso" for "el-paso-co") 301 to the canonical slug
+// in middleware.ts; the edge function still emits them, so drop them here.
+const isCountyAlias = (normPath) => {
+  const m = /^\/rehab-centers\/([a-z-]+)\/county\/([a-z0-9-]+)$/.exec(normPath);
+  return Boolean(m && COUNTY_SLUG_ALIASES[`${m[1]}/${m[2]}`]);
+};
 const isRedirectSource = (normPath) =>
+  isCountyAlias(normPath) ||
   REDIRECT_SOURCES.has(normPath) ||
   REDIRECT_SOURCE_PATTERNS.some((rx) => rx.test(normPath)) ||
   isRetired(normPath);
