@@ -4,6 +4,30 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-29 · Crawlers get 404 for URLs the app cannot render (PR #103)
+
+**Problem.** A crawler request that was neither prerendered nor in a 404 family (`/rehab-centers`, `/center`, `/treatment-types`, …) got the SPA shell: HTTP 200, the homepage `<title>` and `index, follow`. Any URL the app has no route for was therefore a soft 404 that read as a copy of the homepage, for example `/this-page-does-not-exist-xyz` and `/mat-programs/texas`. Any stray inbound link created one.
+
+**Fix.**
+* `scripts/generate-spa-routes.mjs` runs in `build:vercel` after the prerender manifest and writes `spa-routes.ts`:
+  * every explicit `<Route>` in `App.tsx` except `*` (829 routes);
+  * the catch-all prefixes SmartCatchAll turns into a page or a redirect: legacy hyphenated state URLs and `best-rehab-centers-in-`.
+* `middleware.ts`: crawler, not prerendered and not renderable → 404 noindex.
+* Unchanged:
+  * app routes that are not prerendered still get the shell (`/compare`, `/search-results`, `/login`, a newly published article before the next deploy);
+  * humans are unaffected;
+  * deleted families answer 410 first;
+  * static files are outside the middleware matcher.
+* Before shipping, all 7,042 live sitemap URLs were checked against the route list: 0 would 404.
+
+**Deployment record.** PR #103 squash-merged as `7505053`; production was live at 01:22 UTC on 2026-11-29. Verified on production:
+* Made-up URLs return 404 with `noindex, nofollow` for Googlebot, and 200 for browsers (the app renders its not-found page).
+* These return 200 for Googlebot: `/`, `/compare`, `/search-results`, `/login`, `/detox-programs-texas`, an article, a city hub and a treatment x city page.
+* 392 sampled sitemap URLs, out of 7,042, all return 200 for Googlebot.
+* No runtime errors after deploy.
+
+---
+
 ## 2026-11-28 · Build phase 2 · treatment x city pages where distinct, guide drafts (PR #101; migration 20261128000200)
 
 **Owner decision:** build treatment x city pages only "where distinct".
