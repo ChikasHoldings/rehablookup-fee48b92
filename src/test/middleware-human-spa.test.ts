@@ -96,8 +96,10 @@ describe("middleware invariant: humans never get the SEO shell", () => {
       expect(res.status).toBe(404);
     });
 
-    it("Googlebot gets the SPA shell (/index.html) for a non-prerendered, non-soft path", () => {
-      expect(rewriteTarget(run("/some/brand-new/page", GOOGLEBOT_UA))).toBe("/index.html");
+    it("Googlebot gets the SPA shell (/index.html) for a non-prerendered app route", () => {
+      // A route the app renders but the build does not prerender. (A path the app
+      // has no route for is a 404 since 2026-11-29; see the suite below.)
+      expect(rewriteTarget(run("/compare", GOOGLEBOT_UA))).toBe("/index.html");
     });
   });
 });
@@ -148,5 +150,26 @@ describe("deleted pages answer 410 Gone for everyone (no redirect)", () => {
       expect(res.status).not.toBe(410);
       expect(res.status).not.toBe(301);
     }
+  });
+});
+
+describe("crawler: a URL the app cannot render is a 404, not a soft-404 shell", () => {
+  it.each(["/this-page-does-not-exist-xyz", "/mat-programs/texas", "/rehab-in-nowhere-at-all"])("%s → 404 noindex for Googlebot", (path) => {
+    const res = run(path, GOOGLEBOT_UA);
+    expect(res.status).toBe(404);
+    expect(res.headers.get("x-robots-tag")).toMatch(/noindex/);
+  });
+
+  it.each(["/compare", "/search-results", "/login", "/detox-programs-texas", "/resources/some-new-article"])(
+    "%s (an app route, not prerendered) still gets the SPA shell for Googlebot",
+    (path) => {
+      const res = run(path, GOOGLEBOT_UA);
+      expect(res.status).not.toBe(404);
+      expect(rewriteTarget(res)).toBe("/index.html");
+    },
+  );
+
+  it("humans still get the SPA for an unknown URL (the app renders its not-found page)", () => {
+    expect(rewriteTarget(run("/this-page-does-not-exist-xyz", CHROME_UA))).toBe("/");
   });
 });
