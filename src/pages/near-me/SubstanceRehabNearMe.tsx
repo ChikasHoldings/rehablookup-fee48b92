@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { consolidatedHref } from "@/lib/seo/consolidatedLinks";
+import { isRetiredPath } from "@/lib/seo/retiredPaths";
 import { Layout } from "@/components/layout/Layout";
 import { SEO, generateNearMeSchema } from "@/components/SEO";
 import { shouldEmitFAQSchema } from "@/utils/seoPageValidator";
@@ -265,7 +266,10 @@ export default function SubstanceRehabNearMe({ configSlug }: SubstanceRehabNearM
               {config.label} by State
             </h2>
             <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-              {statesData.slice(0, 20).map((state) => (
+              {statesData
+                .filter((state) => !isRetiredPath(consolidatedHref(`/${config.slug}/${state.slug}`)))
+                .slice(0, 20)
+                .map((state) => (
                 <Link
                   key={state.slug}
                   to={consolidatedHref(`/${config.slug}/${state.slug}`)}
