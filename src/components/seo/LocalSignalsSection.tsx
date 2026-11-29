@@ -40,8 +40,8 @@ export function LocalSignalsSection({
               Treatment Availability in {locationName}
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6 max-w-2xl">
-              Get connected with verified {treatmentType?.toLowerCase() || "addiction treatment"} centers 
-              near you. Our network includes facilities with immediate availability.
+              Find {treatmentType?.toLowerCase() || "addiction treatment"} centers near you, including verified
+              listings managed by their facilities. Our network includes facilities with immediate availability.
             </p>
 
             <Link to="/search-results">
