@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { TreatmentCenterCard } from "@/components/cards/TreatmentCenterCard";
 import type { TreatmentCenter } from "@/data/treatmentCenters";
@@ -87,7 +86,11 @@ export function LandingFeaturedSection({
   const isFallback = data?.is_fallback ?? false;
 
   if (!placement_value) return null;
-  if (isLoading) return <LandingFeaturedSkeleton title={title} className={className} />;
+  // No placeholder while loading. The paid pool is empty for most pages, so
+  // a skeleton that then collapses to nothing pushed the listings below it
+  // down after every load (the city pages' main layout shift, CLS 0.17 on
+  // mobile). The section appears only when there are paid listings to show.
+  if (isLoading) return null;
   // Empty paid pool → auto-hide the entire section. No editorial
   // backfill, no "Top-Rated" relabel, no skeleton placeholder.
   if (facilities.length === 0) return null;
@@ -351,32 +354,4 @@ function facilityFromRotation(
     isPro: isPaidFeatured,
     verified: f.verified,
   };
-}
-
-function LandingFeaturedSkeleton({
-  title,
-  className,
-}: {
-  title?: string;
-  className?: string;
-}) {
-  return (
-    <section className={cn("py-6 md:py-10", className)} aria-hidden>
-      <div className="container px-3 sm:px-4 md:px-6 lg:px-8">
-        <div className="rounded-xl sm:rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
-          <div className="px-4 py-4 sm:px-6 sm:py-5 md:px-8 md:py-6 border-b border-border bg-muted/20">
-            <Skeleton className="h-6 w-64" />
-          </div>
-          <div className="flex gap-3 sm:gap-4 md:gap-5 overflow-hidden px-4 py-4 sm:px-6 sm:py-5 md:px-8 md:py-6">
-            {[0, 1, 2].map((i) => (
-              <Skeleton
-                key={i}
-                className="flex-shrink-0 w-[280px] sm:w-[320px] md:w-[360px] h-[320px] rounded-xl"
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
 }

@@ -14,6 +14,7 @@ import { StateResources } from "@/components/seo/StateResources";
 import { cityInList } from "@/lib/cityNameMatch";
 import { getStateBySlug } from "@/data/locationSeoData";
 import { getCountiesForState, getStateCountyData } from "@/data/countySeoData";
+import { COUNTY_GEO } from "@/data/countyGeo.mjs";
 import { resolveCounty } from "@/lib/countyLookup";
 import { getStateArticles } from "@/data/stateArticlesData";
 import { SearchResultsLoading } from "@/components/skeletons/SearchResultSkeleton";
@@ -50,27 +51,47 @@ export default function CountyPage() {
 
   const { data: approvedFacilities = [], isLoading } = useStaticFacilities();
 
-  // Filter facilities for this county — match by city names within the county.
-  // cityInList normalizes both sides for Saint/Fort/Mount/Point + punctuation
-  // so SAMHSA-imported facilities (e.g. city="St. Louis") match seed data
-  // (e.g. majorCities=["Saint Louis"]).
-  const { countyFacilities, countyListings, isStateFallback } = useMemo(() => {
-    if (!countyData || !stateData) return { countyFacilities: [], countyListings: [], isStateFallback: false };
+  // Listings in this county: the city is one of the county's cities
+  // (cityInList normalizes Saint/Fort/Mount/Point + punctuation, so
+  // city="St. Louis" matches "Saint Louis") or the ZIP code lies in the county
+  // (src/data/countyGeo.mjs, from Census ZIP-to-county data).
+  //
+  // With fewer than three, the listings in the neighbouring counties are
+  // added and labelled as such. There is no statewide fallback: it showed the
+  // same 12 programs on every thinly listed county (2026-11-29 audit: 185
+  // county pages, the bulk of the near-duplicate pairs).
+  const { countyFacilities, countyListings, nearbyCounties } = useMemo(() => {
+    const empty = { countyFacilities: [], countyListings: [], nearbyCounties: [] as { name: string; slug: string }[] };
+    if (!countyData || !stateData || !stateSlug) return empty;
     const stateNameLower = stateData.name.toLowerCase();
     const stateAbbrLower = stateData.abbreviation.toLowerCase();
 
     const inState = approvedFacilities.filter(f =>
       f.state.toLowerCase() === stateNameLower || f.state.toLowerCase() === stateAbbrLower
     );
-    const countyMatched = inState.filter(f => cityInList(f.city, countyData.majorCities));
+    const zip5 = (f: { zipCode?: string | null }) => String(f.zipCode ?? "").slice(0, 5);
+    const inCounty = (c: { slug: string; majorCities: string[] }) => {
+      const zips = new Set((COUNTY_GEO[`${stateSlug}/${c.slug}`]?.z ?? "").split(" ").filter(Boolean));
+      return (f: (typeof inState)[number]) => cityInList(f.city, c.majorCities) || zips.has(zip5(f));
+    };
+    const countyMatched = inState.filter(inCounty(countyData));
 
-    // Fallback: if fewer than 3 match the county directly, show all state
-    // facilities — but flag it so the UI labels them as state-wide rather than
-    // misrepresenting state centers as serving this specific county.
-    const usingFallback = countyMatched.length < 3;
-    const base = usingFallback ? inState : countyMatched;
+    const nearby: typeof inState = [];
+    const nearbyCounties: { name: string; slug: string; ids: Set<string> }[] = [];
+    if (countyMatched.length < 3) {
+      const seen = new Set(countyMatched.map((f) => f.id));
+      for (const key of COUNTY_GEO[`${stateSlug}/${countyData.slug}`]?.n ?? []) {
+        const neighbour = getCountiesForState(stateSlug).find((c) => `${stateSlug}/${c.slug}` === key);
+        if (!neighbour) continue;
+        const found = inState.filter((f) => !seen.has(f.id) && inCounty(neighbour)(f));
+        if (found.length === 0) continue;
+        found.forEach((f) => seen.add(f.id));
+        nearby.push(...found);
+        nearbyCounties.push({ name: neighbour.name, slug: neighbour.slug, ids: new Set(found.map((f) => f.id)) });
+      }
+    }
 
-    const sorted = [...base].sort((a, b) => {
+    const rank = (a: (typeof inState)[number], b: (typeof inState)[number]) => {
       const aPro = (a as { isPro?: boolean }).isPro ? 1 : 0;
       const bPro = (b as { isPro?: boolean }).isPro ? 1 : 0;
       if (bPro !== aPro) return bPro - aPro;
@@ -78,12 +99,20 @@ export default function CountyPage() {
       const bScore = (b as { calculatedRankingScore?: number }).calculatedRankingScore || 0;
       if (bScore !== aScore) return bScore - aScore;
       return a.name.localeCompare(b.name);
-    }).slice(0, 12);
+    };
+    // The county's own listings first, then its neighbours'.
+    const shown = [...[...countyMatched].sort(rank), ...nearby.sort(rank)].slice(0, 12);
 
-    // countyListings: every listing in the county (never the statewide
-    // fallback), for the county's facts.
-    return { countyFacilities: sorted, countyListings: usingFallback ? [] : countyMatched.slice(0, 300), isStateFallback: usingFallback };
-  }, [approvedFacilities, countyData, stateData]);
+    // countyListings: listings in the county only, for the county's facts.
+    // Name only the neighbours whose programs made it into the list.
+    const shownIds = new Set(shown.map((f) => f.id));
+    const namedNearby = nearbyCounties
+      .filter((c) => [...c.ids].some((id) => shownIds.has(id)))
+      .map(({ name, slug }) => ({ name, slug }));
+    return { countyFacilities: shown, countyListings: countyMatched.slice(0, 300), nearbyCounties: namedNearby };
+  }, [approvedFacilities, countyData, stateData, stateSlug]);
+  const countyOwnCount = countyListings.length;
+  const includesNearby = nearbyCounties.length > 0;
 
   const factIds = useMemo(() => countyListings.map((f) => f.id), [countyListings]);
   const { data: factChildData } = useFacilityChildData(factIds);
@@ -259,8 +288,8 @@ export default function CountyPage() {
               compact
             />
             <LocationStatTile
-              label={isStateFallback ? "Statewide" : countyFacilities.length === 1 ? "Center" : "Centers"}
-              value={isLoading ? "—" : `${countyFacilities.length}+`}
+              label={countyOwnCount === 1 ? "Listed Center" : "Listed Centers"}
+              value={isLoading ? "—" : countyOwnCount.toLocaleString()}
               icon={Building2}
               compact
             />
@@ -301,7 +330,7 @@ export default function CountyPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">
-                  Centers in {countyData.name} County
+                  {includesNearby ? `Centers in and near ${countyData.name} County` : `Centers in ${countyData.name} County`}
                 </h2>
                 {!isLoading && countyFacilities.length > 0 && (
                   <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary ring-1 ring-primary/20">
@@ -312,10 +341,12 @@ export default function CountyPage() {
               {!isLoading && (
                 <p className="mt-1 text-sm text-muted-foreground">
                   {countyFacilities.length === 0
-                    ? `Expanding directory in ${countyData.name} County.`
-                    : isStateFallback
-                      ? `Fewer centers are listed directly in ${countyData.name} County — showing ${countyFacilities.length} verified ${countyFacilities.length === 1 ? "facility" : "facilities"} across ${stateData.name}.`
-                      : `${countyFacilities.length} verified ${countyFacilities.length === 1 ? "facility" : "facilities"} serving the county`}
+                    ? `No program in or next to ${countyData.name} County is listed yet.`
+                    : includesNearby
+                      ? `${countyOwnCount === 0 ? `No program is listed in ${countyData.name} County yet; these are` : `${countyOwnCount === 1 ? "One program is" : `${countyOwnCount} programs are`} listed in ${countyData.name} County, with`} programs in neighbouring ${nearbyCounties.map((c) => c.name).join(", ").replace(/, ([^,]*)$/, " and $1")} ${nearbyCounties.length === 1 ? "County" : "counties"}.`
+                      : countyFacilities.length < 3
+                        ? `${countyFacilities.length === 1 ? "One program is" : `${countyFacilities.length} programs are`} listed in ${countyData.name} County; none are listed in neighbouring counties yet.`
+                        : `${countyOwnCount} ${countyOwnCount === 1 ? "program" : "programs"} listed in the county`}
                 </p>
               )}
             </div>
@@ -453,7 +484,7 @@ export default function CountyPage() {
                     per-state stats + verified-facility count so each
                     of the ~500 indexed county pages renders distinct
                     copy rather than the factory string. */}
-                {buildCountyOverview(stateData.slug, stateData.name, countyData.name, countyFacilities.length)}
+                {buildCountyOverview(stateData.slug, stateData.name, countyData.name, countyOwnCount)}
               </p>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
                 {countyData.treatmentOverview}

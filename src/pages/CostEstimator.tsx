@@ -230,6 +230,8 @@ const CostEstimator = () => {
           trust palette, signalling cost/financial context). */}
       <section className="relative overflow-hidden border-b border-white/5 bg-gradient-to-br from-slate-950 via-teal-900/80 to-cyan-700/50">
         <img
+          width={1920}
+          height={1080}
           src={TOPIC_HERO_IMAGES.finance}
           alt=""
           aria-hidden="true"

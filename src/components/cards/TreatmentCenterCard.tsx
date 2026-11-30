@@ -198,7 +198,9 @@ export const TreatmentCenterCard = memo(forwardRef<HTMLElement, TreatmentCenterC
         {/* Image thumbnail */}
         <div className="relative h-32 w-32 shrink-0 overflow-hidden sm:h-36 sm:w-40">
           {hasValidHeroImage ? (
-            <img 
+            <img
+              width={800}
+              height={600} 
               src={heroImage!} 
               alt={`${center.name} treatment facility in ${center.city}, ${center.state}`}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -371,6 +373,8 @@ export const TreatmentCenterCard = memo(forwardRef<HTMLElement, TreatmentCenterC
         {hasValidHeroImage ? (
           <>
             <img
+              width={800}
+              height={600}
               src={heroImage!}
               alt={`${center.name} treatment facility exterior in ${center.city}, ${center.state}`}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -394,6 +398,8 @@ export const TreatmentCenterCard = memo(forwardRef<HTMLElement, TreatmentCenterC
         ) : (
           <>
             <img
+              width={1600}
+              height={1200}
               src={getFacilityPlaceholder(center)}
               alt={`${center.name} treatment facility illustration`}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -433,7 +439,9 @@ export const TreatmentCenterCard = memo(forwardRef<HTMLElement, TreatmentCenterC
               )}
             >
               {hasValidLogo ? (
-                <img 
+                <img
+                  width={96}
+                  height={96} 
                   src={center.logo_url!} 
                   alt={`${center.name} logo`}
                   className="h-full w-full object-cover"

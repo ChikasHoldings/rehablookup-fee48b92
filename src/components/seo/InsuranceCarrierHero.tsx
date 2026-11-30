@@ -44,6 +44,8 @@ export function InsuranceCarrierHero({
           <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/95 px-2 py-1 ring-1 ring-teal-400/30 shadow-sm">
             {logoSrc && (
               <img
+                width={80}
+                height={20}
                 src={logoSrc}
                 alt={`${carrierName} logo`}
                 className="h-5 w-auto max-w-[80px] object-contain"

@@ -13,7 +13,7 @@ import {
 import { SmartInternalLinks } from "@/components/seo/SmartInternalLinks";
 import { shouldEmitFAQSchema, validatePage } from "@/utils/seoPageValidator";
 import { matchesInsuranceFilter, asSearchableFacility } from "@/lib/searchFilters";
-import { insurerSoldIn } from "@/data/insurerFootprints.mjs";
+import { insurerSoldIn, insurerLinesIn } from "@/data/insurerFootprints.mjs";
 import { insurerInStateSection } from "@/lib/seo/insurerInState";
 
 export default function InsuranceStatePage() {
@@ -30,9 +30,9 @@ export default function InsuranceStatePage() {
     return stateInsuranceConfigs.find((s) => s.slug === stateSlug) || null;
   }, [stateSlug]);
 
-  const { facilities, directMatchCount, stateFallbackCount } = useMemo(() => {
+  const { facilities, directMatchCount, stateFallbackCount, fallbackPayer } = useMemo(() => {
     if (!insurer || !stateConfig) {
-      return { facilities: [], directMatchCount: 0, stateFallbackCount: 0 };
+      return { facilities: [], directMatchCount: 0, stateFallbackCount: 0, fallbackPayer: null as "Medicaid" | "Medicare" | null };
     }
     const allFacilities = [...treatmentCenters, ...approvedFacilities];
     // Canonical state normalization (handles CA/California and DC).
@@ -48,12 +48,30 @@ export default function InsuranceStatePage() {
     });
 
     const stateAll = allFacilities.filter((f) => normalizeState(f.state) === scopeState);
-    const display = exactMatch.length > 0 ? exactMatch : stateAll;
+
+    // No listing names this insurer (most listings name only Medicaid,
+    // Medicare, TRICARE or self-pay). Show what is relevant to the plans the
+    // insurer actually sells here: programs that list Medicaid when it runs
+    // Medicaid plans in the state, else Medicare when it sells Medicare
+    // Advantage. For commercial-only insurers no listing says anything
+    // about them, so no list is shown. (Until 2026-11-30 every such page
+    // showed the same 12 statewide programs: the 2026-11-29 audit's
+    // near-duplicate pairs between insurers in one state.)
+    let fallbackPayer: "Medicaid" | "Medicare" | null = null;
+    let display = exactMatch;
+    if (exactMatch.length === 0) {
+      const lines = insurerLinesIn(insurer.slug, stateConfig.slug);
+      fallbackPayer = lines.includes("medicaid") ? "Medicaid" : lines.includes("medicare_advantage") ? "Medicare" : null;
+      display = fallbackPayer
+        ? stateAll.filter((f) => matchesInsuranceFilter(asSearchableFacility(f), fallbackPayer as string)).slice(0, 6)
+        : [];
+    }
 
     return {
       facilities: display.slice(0, 12),
       directMatchCount: exactMatch.length,
       stateFallbackCount: stateAll.length,
+      fallbackPayer,
     };
   }, [approvedFacilities, insurer, stateConfig]);
 
@@ -180,11 +198,19 @@ export default function InsuranceStatePage() {
       facilities={facilities}
       isLoading={isLoading}
       facilityCount={directMatchCount}
-      listHeading={directMatchCount === 0 && facilities.length > 0 ? `Programs listed in ${stateConfig.state}` : undefined}
+      listHeading={
+        directMatchCount > 0
+          ? undefined
+          : fallbackPayer
+            ? `${stateConfig.state} programs that list ${fallbackPayer}`
+            : `No ${stateConfig.state} listing names ${insurer.name} yet`
+      }
       listNote={
-        directMatchCount === 0 && facilities.length > 0
-          ? `No ${stateConfig.state} listing names ${insurer.name} yet, and most listings name only Medicaid, Medicare, TRICARE or self-pay. These are other programs in ${stateConfig.state}: ask each one whether it is in network for your ${insurer.name} plan.`
-          : undefined
+        directMatchCount > 0
+          ? undefined
+          : fallbackPayer
+            ? `No ${stateConfig.state} listing names ${insurer.name} yet. ${insurer.name} sells ${fallbackPayer === "Medicaid" ? "Medicaid managed care" : "Medicare Advantage"} plans in ${stateConfig.state}, and these programs list ${fallbackPayer}: ask each one whether it is in ${insurer.name}'s network for your plan.`
+            : `Listings record mostly Medicaid, Medicare, TRICARE and self-pay, and none in ${stateConfig.state} names ${insurer.name}. Browse ${stateConfig.state}'s programs and ask each one whether it is in network for your ${insurer.name} plan.`
       }
       showMoreLink={`/rehab-centers/${stateSlug}`}
       faqs={faqs}

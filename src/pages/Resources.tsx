@@ -276,6 +276,8 @@ export default function Resources() {
           the "expert content" feel a premium / curated tone. */}
       <section className="relative overflow-hidden border-b border-white/5">
         <img
+          width={1920}
+          height={1280}
           src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1920&q=80"
           alt=""
           aria-hidden="true"

@@ -217,6 +217,8 @@ export const SearchResultCard = memo(forwardRef<HTMLElement, SearchResultCardPro
             {hasValidHeroImage ? (
               <>
                 <img
+                  width={800}
+                  height={600}
                   src={heroImage!}
                   alt={`${center.name} treatment facility exterior in ${center.city}, ${center.state}`}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -244,6 +246,8 @@ export const SearchResultCard = memo(forwardRef<HTMLElement, SearchResultCardPro
             ) : (
               <>
                 <img
+                  width={1600}
+                  height={1200}
                   src={getFacilityPlaceholder(center)}
                   alt={`${center.name} treatment facility illustration`}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -326,7 +330,9 @@ export const SearchResultCard = memo(forwardRef<HTMLElement, SearchResultCardPro
                 )}
               >
                 {hasValidLogo ? (
-                  <img 
+                  <img
+                    width={96}
+                    height={96} 
                     src={center.logo_url!} 
                     alt={`${center.name} logo`}
                     className="h-full w-full object-cover"

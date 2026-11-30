@@ -300,6 +300,8 @@ export default function InternationalLanding() {
                   className="order-2 lg:order-1"
                 >
                   <img
+                    width={1024}
+                    height={768}
                     src={internationalTherapyImg}
                     alt="Professional therapy consultation session"
                     className="rounded-xl md:rounded-2xl shadow-xl md:shadow-2xl w-full"

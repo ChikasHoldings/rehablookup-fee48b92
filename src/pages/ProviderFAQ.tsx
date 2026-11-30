@@ -144,6 +144,8 @@ export default function ProviderFAQ() {
         <section className="relative overflow-hidden border-b border-white/5"
           style={{ background: "linear-gradient(135deg, #1B365D 0%, #0E1F3A 100%)" }}>
           <img
+            width={1920}
+            height={1080}
             src={heroImg}
             alt=""
             aria-hidden="true"

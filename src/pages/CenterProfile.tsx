@@ -1005,6 +1005,8 @@ const CenterProfile = () => {
                   <div className="h-16 w-16 md:h-20 md:w-20 shrink-0 overflow-hidden rounded-xl border-[3px] border-card bg-card shadow-xl">
                     {hasValidLogo ? (
                       <img
+                        width={128}
+                        height={128}
                         src={facility.logo_url!}
                         alt={facility.name}
                         className="h-full w-full object-cover"

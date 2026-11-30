@@ -87,6 +87,8 @@ function AuthorCard({ author }: { author: AuthorRow }) {
       <div className="flex items-start gap-4">
         {author.photo_url ? (
           <img
+            width={56}
+            height={56}
             src={author.photo_url}
             alt={`${author.name} headshot`}
             className="h-14 w-14 rounded-full object-cover border border-border shrink-0"
@@ -164,6 +166,8 @@ export default function Authors() {
           Resources + CategoryHub). */}
       <section className="relative overflow-hidden border-b border-white/5 bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950/55">
         <img
+          width={1920}
+          height={1080}
           src={TOPIC_HERO_IMAGES.editorial}
           alt=""
           aria-hidden="true"

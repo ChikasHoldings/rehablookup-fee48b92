@@ -123,7 +123,7 @@ export function FindTreatmentMegaMenu({ onNavigate }: MegaMenuProps) {
           {/* Directory search CTA */}
           <Link to="/search-results" onClick={onNavigate} className="group block mt-2.5">
             <div className="relative rounded-xl overflow-hidden h-[120px]">
-              <img src={directorySearchImg} alt="Search addiction treatment centers" className="absolute inset-0 w-full h-full object-cover object-top" loading="lazy" />
+              <img width={960} height={512} src={directorySearchImg} alt="Search addiction treatment centers" className="absolute inset-0 w-full h-full object-cover object-top" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-r from-foreground/85 via-foreground/65 to-foreground/20" />
               <div className="relative h-full flex items-center justify-between px-4">
                 <div>

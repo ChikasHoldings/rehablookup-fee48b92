@@ -117,6 +117,8 @@ const About = () => {
           gradient + Heart eyebrow signals brand/mission, not utility. */}
       <section className="relative overflow-hidden border-b border-white/5 bg-gradient-to-br from-slate-950 via-slate-900 to-accent/40">
         <img
+          width={1920}
+          height={1080}
           src={TOPIC_HERO_IMAGES.mission}
           alt=""
           aria-hidden="true"
@@ -257,7 +259,9 @@ const About = () => {
             
             <div className="relative animate-fade-in" style={{ animationDelay: "0.1s" }}>
               <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                <img 
+                <img
+                  width={800}
+                  height={800} 
                   src={aboutMissionImage} 
                   alt="RehabLookup mission - helping families find hope" 
                   className="w-full h-auto object-cover"
@@ -298,7 +302,9 @@ const About = () => {
 
           <div className="max-w-4xl mx-auto">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl group">
-              <img 
+              <img
+                width={1280}
+                height={736} 
                 src={aboutTeamImage} 
                 alt="The RehabLookup team" 
                 className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
@@ -552,7 +558,9 @@ const About = () => {
             <div className="relative shrink-0">
               <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-primary/10 to-primary/5 p-0.5 ring-1 ring-primary/10">
                 <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-background to-secondary/50">
-                  <img 
+                  <img
+                    width={512}
+                    height={640} 
                     src={supportSpecialistImg} 
                     alt="Support specialist ready to help" 
                     className="w-full h-full object-cover object-top scale-110"

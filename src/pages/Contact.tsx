@@ -170,6 +170,8 @@ const Contact = () => {
           touch. */}
       <section className="relative overflow-hidden border-b border-white/5 bg-gradient-to-br from-slate-950 via-slate-900 to-accent/45">
         <img
+          width={1920}
+          height={1080}
           src={TOPIC_HERO_IMAGES.support}
           alt=""
           aria-hidden="true"

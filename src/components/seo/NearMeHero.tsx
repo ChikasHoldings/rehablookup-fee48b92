@@ -52,6 +52,8 @@ export function NearMeHero({
     <section className="relative overflow-hidden border-b border-white/5">
       {heroImage && (
         <img
+          width={1920}
+          height={1080}
           src={heroImage}
           alt=""
           aria-hidden="true"

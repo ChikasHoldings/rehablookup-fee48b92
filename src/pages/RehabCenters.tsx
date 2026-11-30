@@ -389,6 +389,8 @@ const RehabCenters = () => {
           clip. */}
       <section className="relative border-b border-white/5">
         <img
+          width={1920}
+          height={1280}
           src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1920&q=80"
           alt=""
           aria-hidden="true"
@@ -1104,7 +1106,9 @@ const RehabCenters = () => {
             <div className="relative shrink-0">
               <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-primary/10 to-primary/5 p-0.5 ring-1 ring-primary/10">
                 <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-background to-secondary/50">
-                  <img 
+                  <img
+                    width={512}
+                    height={640} 
                     src={supportSpecialistImg} 
                     alt="" 
                     className="w-full h-full object-cover object-top scale-110"
