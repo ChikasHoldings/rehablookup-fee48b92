@@ -33,4 +33,12 @@ describe("real sitemap lastmod", () => {
     expect(ARTICLE_PATH.test("/rehab-centers/alabama/articles/cost-of-rehab-in-alabama")).toBe(false);
     expect(ARTICLE_PATH.test("/resources")).toBe(false);
   });
+
+  it("ignores navigation links and sidebars, but not a listing that changes", () => {
+    const card = (name: string) => `<article><h3>${name}</h3><p>Outpatient, accepts Medicaid</p><a href="/center/x">View Profile</a></article>`;
+    const a = page(`<h1>Rehab in Sheridan</h1>${card("Volunteers of America")}<a href="/rehab-centers/wyoming/cheyenne">Cheyenne 2 centers</a><aside><h3>Further Reading</h3><a href="/resources/a">A</a></aside>`);
+    const b = page(`<h1>Rehab in Sheridan</h1>${card("Volunteers of America")}<a href="/rehab-centers/wyoming/casper">Casper 1 center</a>`);
+    expect(contentHash(a)).toBe(contentHash(b));
+    expect(contentHash(a)).not.toBe(contentHash(page(`<h1>Rehab in Sheridan</h1>${card("Another Program")}`)));
+  });
 });

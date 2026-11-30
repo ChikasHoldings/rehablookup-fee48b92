@@ -8,7 +8,11 @@
  * dist/:
  *
  *   1. Hash each sitemap URL's main content: the text of <main> (else
- *      <body>), without scripts, styles, tags or dates.
+ *      <body>), without scripts, styles, tags or dates, and without link
+ *      text or <aside> sidebars. Those are navigation (related articles,
+ *      city lists, "Further Reading") that rotate or load late, and between
+ *      two builds of the same content they changed the hash of 139 of 2,850
+ *      pages; without them, 1 (/search-results).
  *   2. Compare with the ledger the previous deploy published at
  *      /lastmod-ledger.json. Same hash: keep that lastmod. New or changed:
  *      today.
@@ -55,6 +59,8 @@ export function contentText(html) {
   const main = /<main[\s\S]*?<\/main>/i.exec(html)?.[0] ?? /<body[\s\S]*?<\/body>/i.exec(html)?.[0] ?? html;
   let t = main
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<aside\b[\s\S]*?<\/aside>/gi, " ")
+    .replace(/<a\b[\s\S]*?<\/a>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&[a-z#0-9]+;/gi, " ");
