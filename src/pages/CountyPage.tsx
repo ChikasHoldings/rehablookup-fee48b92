@@ -77,7 +77,7 @@ export default function CountyPage() {
     const countyMatched = inState.filter(inCounty(countyData));
 
     const nearby: typeof inState = [];
-    const nearbyCounties: { name: string; slug: string }[] = [];
+    const nearbyCounties: { name: string; slug: string; ids: Set<string> }[] = [];
     if (countyMatched.length < 3) {
       const seen = new Set(countyMatched.map((f) => f.id));
       for (const key of COUNTY_GEO[`${stateSlug}/${countyData.slug}`]?.n ?? []) {
@@ -87,7 +87,7 @@ export default function CountyPage() {
         if (found.length === 0) continue;
         found.forEach((f) => seen.add(f.id));
         nearby.push(...found);
-        nearbyCounties.push({ name: neighbour.name, slug: neighbour.slug });
+        nearbyCounties.push({ name: neighbour.name, slug: neighbour.slug, ids: new Set(found.map((f) => f.id)) });
       }
     }
 
@@ -104,7 +104,12 @@ export default function CountyPage() {
     const shown = [...[...countyMatched].sort(rank), ...nearby.sort(rank)].slice(0, 12);
 
     // countyListings: listings in the county only, for the county's facts.
-    return { countyFacilities: shown, countyListings: countyMatched.slice(0, 300), nearbyCounties };
+    // Name only the neighbours whose programs made it into the list.
+    const shownIds = new Set(shown.map((f) => f.id));
+    const namedNearby = nearbyCounties
+      .filter((c) => [...c.ids].some((id) => shownIds.has(id)))
+      .map(({ name, slug }) => ({ name, slug }));
+    return { countyFacilities: shown, countyListings: countyMatched.slice(0, 300), nearbyCounties: namedNearby };
   }, [approvedFacilities, countyData, stateData, stateSlug]);
   const countyOwnCount = countyListings.length;
   const includesNearby = nearbyCounties.length > 0;
@@ -338,7 +343,7 @@ export default function CountyPage() {
                   {countyFacilities.length === 0
                     ? `No program in or next to ${countyData.name} County is listed yet.`
                     : includesNearby
-                      ? `${countyOwnCount === 0 ? "No program" : countyOwnCount === 1 ? "One program" : `${countyOwnCount} programs`} listed in ${countyData.name} County${countyFacilities.length > countyOwnCount ? `, and programs in neighbouring ${nearbyCounties.map((c) => `${c.name}`).join(", ").replace(/, ([^,]*)$/, " and $1")} ${nearbyCounties.length === 1 ? "County" : "counties"}` : ""}.`
+                      ? `${countyOwnCount === 0 ? `No program is listed in ${countyData.name} County yet; these are` : `${countyOwnCount === 1 ? "One program is" : `${countyOwnCount} programs are`} listed in ${countyData.name} County, with`} programs in neighbouring ${nearbyCounties.map((c) => c.name).join(", ").replace(/, ([^,]*)$/, " and $1")} ${nearbyCounties.length === 1 ? "County" : "counties"}.`
                       : countyFacilities.length < 3
                         ? `${countyFacilities.length === 1 ? "One program is" : `${countyFacilities.length} programs are`} listed in ${countyData.name} County; none are listed in neighbouring counties yet.`
                         : `${countyOwnCount} ${countyOwnCount === 1 ? "program" : "programs"} listed in the county`}

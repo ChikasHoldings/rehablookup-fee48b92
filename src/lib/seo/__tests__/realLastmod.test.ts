@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error -- plain .mjs script without types
-import { contentHash, contentText, decideLastmod, jsonLdDateModified } from "../../../../scripts/apply-real-lastmod.mjs";
+import { ARTICLE_PATH, contentHash, contentText, decideLastmod, jsonLdDateModified } from "../../../../scripts/apply-real-lastmod.mjs";
 
 const page = (main: string, extra = "") => `<html><head>${extra}<script>var t=Date.now()</script></head><body><header>Nav</header><main>${main}</main><footer>© 2026</footer></body></html>`;
 
@@ -25,5 +25,12 @@ describe("real sitemap lastmod", () => {
     const html = page("<p>x</p>", '<script type="application/ld+json">{"@type":"Article","dateModified":"2026-10-02T10:00:00Z"}</script>');
     expect(jsonLdDateModified(html)).toBe("2026-10-02");
     expect(decideLastmod({ hash: "zz", modified: "2026-10-02" }, { h: "aa", d: "2026-11-01" }, "2026-11-30")).toBe("2026-10-02");
+  });
+
+  it("trusts dateModified only on database articles, not template constants", () => {
+    expect(ARTICLE_PATH.test("/resources/is-rehab-confidential")).toBe(true);
+    expect(ARTICLE_PATH.test("/what-is-detox")).toBe(false);
+    expect(ARTICLE_PATH.test("/rehab-centers/alabama/articles/cost-of-rehab-in-alabama")).toBe(false);
+    expect(ARTICLE_PATH.test("/resources")).toBe(false);
   });
 });

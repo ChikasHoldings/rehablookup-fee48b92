@@ -12,7 +12,10 @@
  *   2. Compare with the ledger the previous deploy published at
  *      /lastmod-ledger.json. Same hash: keep that lastmod. New or changed:
  *      today.
- *   3. A page whose JSON-LD carries dateModified (articles) uses that date.
+ *   3. A /resources/ article uses its JSON-LD dateModified, which is the
+ *      article row's updated_at. Other templates' dateModified values are
+ *      fixed constants in code (e.g. a 2025-01-01 fallback), not edit dates,
+ *      so those pages go by the content hash.
  *   4. Rewrite <lastmod> in dist/sitemap.xml and dist/sitemap-extras.xml, set
  *      each index entry to its sitemap's newest lastmod, and publish the new
  *      ledger as dist/lastmod-ledger.json for the next deploy.
@@ -37,6 +40,8 @@ const LEDGER_URL = opt("--ledger-url", "https://rehablookup.com/lastmod-ledger.j
 const TODAY = new Date().toISOString().slice(0, 10);
 const HOST = "https://rehablookup.com";
 const SITEMAPS = ["sitemap.xml", "sitemap-extras.xml"];
+/** Pages whose JSON-LD dateModified is the database row's updated_at. */
+export const ARTICLE_PATH = /^\/resources\/[a-z0-9-]+$/;
 
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec";
 const DATE_PATTERNS = [
@@ -116,7 +121,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         stats.missing++;
         return block;
       }
-      const page = { hash: contentHash(html), modified: jsonLdDateModified(html) };
+      const page = { hash: contentHash(html), modified: ARTICLE_PATH.test(p) ? jsonLdDateModified(html) : null };
       const d = decideLastmod(page, prevLedger[p]);
       if (page.modified) stats.modified++;
       else if (d === TODAY) stats.changed++;
