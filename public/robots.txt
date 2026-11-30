@@ -80,7 +80,8 @@ Disallow: /admin/
 Disallow: /provider/
 Disallow: /login
 Disallow: /forgot-password
-Disallow: /auth
+Disallow: /auth$
+Disallow: /auth/
 Disallow: /provider-login
 Disallow: /provider-signup
 Disallow: /provider-forgot-password
@@ -103,10 +104,11 @@ Disallow: /lp/
 Disallow: /api/
 Disallow: /functions/
 Disallow: /search?
-# NOTE: /search-results is intentionally NOT disallowed here. The page emits
-# <meta name="robots" content="noindex">, and Disallow would prevent Google
-# from seeing that directive — Google would treat stale URL entries as
-# orphaned. Keep the noindex; drop the Disallow.
+# NOTE: /search-results is intentionally NOT disallowed here. The unfiltered
+# page is the directory listing and is indexable (listed in
+# sitemap-extras.xml since 2026-11-30); filtered and empty variants
+# (?query, ?state, no results) carry noindex, which Google can only see if the
+# URL is crawlable.
 Disallow: /404
 Disallow: /404/
 Disallow: /*?utm_source=
@@ -373,7 +375,8 @@ Disallow: /admin/
 Disallow: /provider/
 Disallow: /login
 Disallow: /forgot-password
-Disallow: /auth
+Disallow: /auth$
+Disallow: /auth/
 Disallow: /provider-login
 Disallow: /provider-signup
 Disallow: /provider-forgot-password

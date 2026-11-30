@@ -34,6 +34,9 @@ export const SNAPSHOT_FAMILIES = [
   ["near_me", /^\/[a-z0-9-]+-near-me$/],
   ["us_rehab", /^\/us-rehab\/[a-z0-9-]+$/],
   ["provider_resources", /^\/providers\/resources$/],
+  // Author pages: the bylines of every article (2026-11-29 audit: served to
+  // crawlers as the empty app shell while in no sitemap).
+  ["authors", /^\/authors(\/[a-z0-9-]+)?$/],
   // Single-segment content and static pages. Programmatic families are
   // excluded below (near-me, city combos, provider-city landings).
   ["content_static", /^\/[a-z0-9-]+$/],
