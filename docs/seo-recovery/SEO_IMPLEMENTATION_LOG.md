@@ -4,6 +4,46 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-30 · Header, footer and byline pages crawlable: authors, how-we-make-money, search-results, compare
+
+Owner: "continue to next step" (audit finding 10: pages linked from most pages served to crawlers as the empty app shell).
+
+### Changed
+* **`robots.txt`.** `Disallow: /auth` is a prefix rule, so it also blocked `/authors` and `/authors/*`, the byline pages of every article (Googlebot and `*` groups).
+  * Narrowed to `Disallow: /auth$` and `Disallow: /auth/` (`/auth/signup` is the only auth route, and it stays blocked).
+  * The stale note claiming `/search-results` emits noindex is corrected.
+* **Sitemap.**
+  * `public/sitemap-extras.xml` now lists `/search-results`, `/how-we-make-money`, `/authors` and the three author pages. In the app they render 855–1,714 words, are indexable and self-canonical.
+  * Being listed gives each a base HTML page (`generate-all-missing-html`) and a crawler snapshot of the app (new `authors` family in `_crawler-snapshot-routes.mjs`).
+  * Removed the 14 legacy `/{type}-{state}` URLs (301s) from extras.
+  * `generate-sitemaps` no longer strips `/authors` as robots-blocked.
+* **`/search-results`.**
+  * It had no H1; it now shows its title as the H1.
+  * Crawler snapshots wait for the listings (`data-snapshot-wait`), because an empty result set marks the page noindex.
+
+* **`/compare`** (owner 2026-11-30: "fix /compare, comparison ranks better on google"). It was a 71-word empty tool marked noindex.
+  * It is now indexable and carries a "How to compare rehab centers" guide in every state (`src/components/compare/CompareGuide.tsx`, 839 words), with FAQPage JSON-LD and breadcrumbs. `?ids=` variants canonicalize to `/compare`.
+  * The guide sticks to facts, with no rankings or statistics:
+    * ASAM levels of care;
+    * state licensing;
+    * Joint Commission and CARF look-ups;
+    * FDA-approved medications for opioid and alcohol use disorder;
+    * a checklist of what to compare and questions to ask every program;
+    * warning signs, including patient brokering under the Eliminating Kickbacks in Recovery Act of 2018;
+    * how the listings work: a verified listing is claimed by the facility, unclaimed ones are labelled, and Pro and Featured are paid and labelled;
+    * 988 and the SAMHSA helpline.
+  * `/compare` is listed in `sitemap-extras.xml`.
+
+### Not changed
+* `/login` and `/provider/onboarding` are already disallowed in robots.txt.
+
+### Tested
+* vitest 1,322/1,322, including `crawlableToolPages.test.tsx`: the seven pages are in the sitemap, robots.txt does not block `/authors`, `/compare` is indexable with the guide.
+* `validate:sitemap-robots` passes; it failed first on the `/auth` prefix rule, which is what found the robots block.
+* `check:sitemap-coverage`, `check:trust-claims`, `check:public-navigation` and `check:internal-links` pass.
+
+---
+
 ## 2026-11-29 · Fixes from the second production audit: legacy redirects, draft guides, bad links, 549 thin hubs deleted
 
 Owner decision 2026-11-29: "go ahead with the fixes and delete thin pages". Findings from `SEO_TECHNICAL_AUDIT_2026-11-29_post-117.md`.

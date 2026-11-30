@@ -144,23 +144,17 @@ function pageGeneratorsCouldRun() {
   return Boolean(url && key);
 }
 
-// Paths to drop from every regenerated sitemap. These were cleaned out of
-// the committed sitemap files in an earlier hotfix (PR #4 / commit
-// 0e945a590) but the upstream Supabase sitemap edge functions still emit
-// them on every regen, so we re-strip them here. Two cases:
-//   • /authors and /authors/*    — disallowed by robots.txt for Googlebot
-//                                  AND for User-agent: *, so listing them
-//                                  in any sitemap is a hard validator
-//                                  failure ("sitemap URL blocked by
-//                                  robots.txt").
-//   • (cross-sitemap duplicates) — handled separately, see writePruned
-//                                  below; a path appearing in both
-//                                  sitemap.xml and sitemap-extras.xml is
-//                                  also a hard validator failure.
-const ROBOTS_BLOCKED_PATH_PATTERNS = [
-  /^\/authors$/i,
-  /^\/authors\//i,
-];
+// Paths to drop from every regenerated sitemap because robots.txt blocks
+// them (listing a blocked URL is a hard validator failure, "sitemap URL
+// blocked by robots.txt"). Cross-sitemap duplicates are handled separately
+// (writePruned below).
+//
+// /authors and /authors/* used to be here: robots.txt once disallowed them.
+// It no longer does, and the 2026-11-29 production audit found the author
+// pages (bylines for every article; 855+ words each in the app) served to
+// crawlers as the empty app shell because they were in no sitemap and so got
+// no crawler snapshot. They are listed in sitemap-extras.xml now.
+const ROBOTS_BLOCKED_PATH_PATTERNS = [];
 
 function pathIsRobotsBlocked(p) {
   return ROBOTS_BLOCKED_PATH_PATTERNS.some((re) => re.test(p));

@@ -1277,6 +1277,15 @@ const SearchResults = () => {
             </Link>
           </div>
 
+          {/* The page's one H1: the same wording as its <title>
+              (2026-11-29 audit: the page had no H1). */}
+          <h1 className="mb-3 font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+            {searchDisplayTitle}
+          </h1>
+          {/* Crawler snapshots wait until the listings have loaded (an empty
+              result set marks the page noindex). */}
+          {isLoading && <span data-snapshot-wait="directory" hidden />}
+
           {/* Search form — the page's primary affordance, hero-treated
               with full-width prominence. */}
           <SearchResultsForm />
