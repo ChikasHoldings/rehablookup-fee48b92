@@ -2,6 +2,25 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { resolveContentGroup } from "@/lib/ga";
 
+const MAX_WAIT_MS = 3000;
+
+const normalizePath = (p: string) => (p.replace(/\/+$/, "") || "/").toLowerCase();
+
+/**
+ * True once the head reflects the page at `pathname`: the title changed since
+ * the navigation started, or a canonical pointing at this path is present.
+ */
+export function isPageHeadReady(pathname: string, startTitle: string): boolean {
+  if (document.title !== startTitle) return true;
+  const href = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+  if (!href) return false;
+  try {
+    return normalizePath(new URL(href, window.location.href).pathname) === normalizePath(pathname);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * RouteChangeTracker
  *
@@ -12,11 +31,15 @@ import { resolveContentGroup } from "@/lib/ga";
  * double-counting (auto-fire + this effect) and lets us ship the correct
  * `page_title` after react-helmet-async has committed the title swap.
  *
- * The deferral (rAF + microtask) is intentional: useEffect runs after React
- * commits, but helmet's mutation of <title> is itself a useEffect — when
- * both useEffects run in the same flush, ordering between them is not
- * guaranteed. Deferring to the next frame guarantees document.title has
- * settled to the page-specific title before we read it for page_title.
+ * Timing: the page_view waits until the new page's own <title> or canonical
+ * is in place (react-helmet-async writes both when the page's <SEO /> mounts).
+ * Route pages are lazy chunks, so on a first visit the page mounts after the
+ * chunk downloads, and reading document.title one frame after the route
+ * change sent the shell's homepage title for every landing page (seen
+ * 2026-11-30: dl=/rehab-centers/texas/houston with the homepage dt). Ready
+ * means the title differs from the one at navigation time, or a canonical
+ * whose path is this route's path exists. Capped at MAX_WAIT_MS, after which
+ * it is sent anyway, so a page view is never lost.
  *
  * Mounted inside <BrowserRouter> in App.tsx so `useLocation` works.
  *
@@ -32,14 +55,20 @@ export function RouteChangeTracker() {
     if (typeof window.gtag !== "function") return;
 
     const path = location.pathname + location.search;
-    const raf = requestAnimationFrame(() => {
+    const startTitle = document.title;
+    let sent = false;
+    let raf = 0;
+
+    const send = () => {
+      if (sent) return;
+      sent = true;
+      cleanup();
       // Read page_location from <link rel="canonical"> so GA4 page_location
       // matches the URL Google indexes — utm/fbclid/gclid query params and
       // mixed-case path variants collapse into a single canonical URL in
       // the report, rather than fragmenting traffic for the same logical
       // page across N "different" pages. Falls back to window.location.href
-      // if the canonical hasn't been set yet (only happens on initial mount
-      // before SEO/helmet writes the tag). Enforced by
+      // when the page has no canonical. Enforced by
       // scripts/check-canonical-ga-parity.mjs.
       const canonicalEl = document.querySelector<HTMLLinkElement>(
         'link[rel="canonical"]',
@@ -51,8 +80,27 @@ export function RouteChangeTracker() {
         page_title: document.title,
         content_group: resolveContentGroup(location.pathname),
       });
+    };
+
+    const check = () => {
+      if (isPageHeadReady(location.pathname, startTitle)) send();
+    };
+
+    const observer = new MutationObserver(() => {
+      cancelAnimationFrame(raf);
+      // Next frame: helmet writes title and links in one pass.
+      raf = requestAnimationFrame(check);
     });
-    return () => cancelAnimationFrame(raf);
+    observer.observe(document.head, { childList: true, subtree: true, characterData: true, attributes: true });
+    const timer = window.setTimeout(send, MAX_WAIT_MS);
+    raf = requestAnimationFrame(check);
+
+    function cleanup() {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      cancelAnimationFrame(raf);
+    }
+    return cleanup;
   }, [location.pathname, location.search]);
 
   return null;
