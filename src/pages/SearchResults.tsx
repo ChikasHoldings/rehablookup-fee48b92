@@ -1111,6 +1111,8 @@ const SearchResults = () => {
                 <span className="flex items-center gap-2 min-w-0">
                   {filter.logo ? (
                     <img
+                      width={16}
+                      height={14}
                       src={filter.logo}
                       alt=""
                       aria-hidden="true"

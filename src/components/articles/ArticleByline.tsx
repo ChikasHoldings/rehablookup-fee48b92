@@ -40,6 +40,8 @@ function AuthorChip({ author, label, icon: Icon }: { author: BylineAuthor; label
     >
       {author.photo_url ? (
         <img
+          width={20}
+          height={20}
           src={author.photo_url}
           alt=""
           className="h-5 w-5 rounded-full object-cover border border-border"

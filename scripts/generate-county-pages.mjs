@@ -28,6 +28,7 @@ import {
 // scanned by scripts/check-directory-public-shell.mjs; any replacement blurb
 // has to survive it.
 import { seoStyles, seoHeader, seoCtaStrip, seoFooter } from "./_seo-page-shell.mjs";
+import { COUNTY_GEO } from "../src/data/countyGeo.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -240,14 +241,10 @@ async function main() {
   // Canonical city keys so "Saint Charles" / "St Charles" land in one
   // bucket, matching the browser and the city-page injector.
   //
-  // COUNTY DATA LIMITATION (unchanged by this phase, stated explicitly):
-  // the `facilities` table has no county column, so there is no
-  // facility→county mapping to match on. These pages aggregate the
-  // county's hand-curated `majorCities` list, which is a curated
-  // approximation of the county rather than verified county inventory.
-  // We do not infer county from city names and we do not relabel this
-  // as exact county inventory. Enriching it needs real county data and
-  // is deliberately deferred.
+  // County membership: the facilities table has no county column. A
+  // listing is in the county when its city is one of the county's
+  // hand-curated `majorCities`, or (since 2026-11-30) when its ZIP code lies
+  // in the county per Census ZIP-to-county data (src/data/countyGeo.mjs).
   const byStateCity = new Map();
   for (const f of allFacilities) {
     const k = stateCityKey(f.state, f.city);
@@ -267,6 +264,18 @@ async function main() {
         const k = stateCityKeyFromSlugs(state.stateSlug, cityName.replace(/\s+/g, "-"));
         const inCity = byStateCity.get(k);
         if (inCity) facilities.push(...inCity);
+      }
+      // Listings whose ZIP lies in the county (Census ZIP-to-county,
+      // src/data/countyGeo.mjs), the same rule as the county page in the app.
+      const zips = new Set((COUNTY_GEO[`${state.stateSlug}/${county.slug}`]?.z ?? "").split(" ").filter(Boolean));
+      if (zips.size) {
+        const have = new Set(facilities.map((f) => f.slug));
+        for (const f of allFacilities) {
+          if (have.has(f.slug) || !zips.has(String(f.zip_code ?? "").slice(0, 5))) continue;
+          if (stateCityKey(f.state, "x") !== stateCityKey(state.stateName, "x")) continue;
+          facilities.push(f);
+          have.add(f.slug);
+        }
       }
       // Part 12 reporting: how many county pages actually carry inventory.
       if (facilities.length) {

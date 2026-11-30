@@ -1,0 +1,29 @@
+import { describe, expect, it } from "vitest";
+// @ts-expect-error -- plain .mjs script without types
+import { contentHash, contentText, decideLastmod, jsonLdDateModified } from "../../../../scripts/apply-real-lastmod.mjs";
+
+const page = (main: string, extra = "") => `<html><head>${extra}<script>var t=Date.now()</script></head><body><header>Nav</header><main>${main}</main><footer>© 2026</footer></body></html>`;
+
+describe("real sitemap lastmod", () => {
+  it("hashes the main content only, ignoring scripts, chrome and dates", () => {
+    const a = page("<h1>Rehab in Ohio</h1><p>Updated November 29, 2026. 12 programs.</p>");
+    const b = page("<h1>Rehab in Ohio</h1><p>Updated November 30, 2026. 12 programs.</p>").replace("Nav", "Other nav");
+    expect(contentHash(a)).toBe(contentHash(b));
+    expect(contentHash(a)).not.toBe(contentHash(page("<h1>Rehab in Ohio</h1><p>13 programs.</p>")));
+    expect(contentText(a)).not.toContain("Date.now");
+  });
+
+  it("keeps the previous date when the content is unchanged, else uses today", () => {
+    expect(decideLastmod({ hash: "aa", modified: null }, { h: "aa", d: "2026-11-01" }, "2026-11-30")).toBe("2026-11-01");
+    expect(decideLastmod({ hash: "bb", modified: null }, { h: "aa", d: "2026-11-01" }, "2026-11-30")).toBe("2026-11-30");
+    expect(decideLastmod({ hash: "bb", modified: null }, undefined, "2026-11-30")).toBe("2026-11-30");
+    // A ledger date in the future is never trusted.
+    expect(decideLastmod({ hash: "aa", modified: null }, { h: "aa", d: "2027-01-01" }, "2026-11-30")).toBe("2026-11-30");
+  });
+
+  it("uses the page's own dateModified when it has one", () => {
+    const html = page("<p>x</p>", '<script type="application/ld+json">{"@type":"Article","dateModified":"2026-10-02T10:00:00Z"}</script>');
+    expect(jsonLdDateModified(html)).toBe("2026-10-02");
+    expect(decideLastmod({ hash: "zz", modified: "2026-10-02" }, { h: "aa", d: "2026-11-01" }, "2026-11-30")).toBe("2026-10-02");
+  });
+});

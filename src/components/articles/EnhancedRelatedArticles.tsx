@@ -72,6 +72,8 @@ export function EnhancedRelatedArticles({
               {showImages && article.image_url && (
                 <div className="w-20 h-14 rounded-md overflow-hidden shrink-0">
                   <img
+                    width={800}
+                    height={450}
                     src={article.image_url}
                     alt={article.title}
                     className="w-full h-full object-cover"
@@ -118,6 +120,8 @@ export function EnhancedRelatedArticles({
             {showImages && article.image_url && (
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img
+                  width={800}
+                  height={450}
                   src={article.image_url}
                   alt={article.title}
                   className="w-full h-full object-cover transition-transform group-hover:scale-105"
@@ -180,6 +184,8 @@ export function YouMayAlsoLike({
             {article.image_url && (
               <div className="w-16 h-12 rounded-md overflow-hidden shrink-0">
                 <img
+                  width={800}
+                  height={450}
                   src={article.image_url}
                   alt={article.title}
                   className="w-full h-full object-cover"

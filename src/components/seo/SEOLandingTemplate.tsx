@@ -197,6 +197,8 @@ export function SEOLandingTemplate({
             back to the dark-slate editorial base. */}
         {heroImage && (
           <img
+            width={1920}
+            height={1080}
             src={heroImage}
             alt=""
             aria-hidden="true"
@@ -406,12 +408,10 @@ export function SEOLandingTemplate({
                 <h3 className="text-lg font-semibold text-foreground mb-2">
                   No listings match this view yet
                 </h3>
-                <p className="text-muted-foreground mb-2">
+                <p className="text-muted-foreground mb-6">
                   Try widening your search — nearby cities and neighbouring states often have programs that fit.
                 </p>
-                <p className="text-sm text-muted-foreground mb-6">
-                  Over 16,000 treatment centers are listed nationwide in the directory.
-                </p>
+
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <Button asChild variant="default">
                     <Link to="/search-results">Browse Nationwide</Link>

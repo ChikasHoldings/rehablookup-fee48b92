@@ -217,6 +217,8 @@ export default function AuthorProfile() {
             <div className="shrink-0">
               {author.photo_url ? (
                 <img
+                  width={80}
+                  height={80}
                   src={author.photo_url}
                   alt={`${author.name} headshot`}
                   className="h-20 w-20 rounded-full object-cover border-2 border-white/20 shadow-lg"
@@ -336,6 +338,8 @@ export default function AuthorProfile() {
               >
                 <div className="aspect-[16/9] bg-muted overflow-hidden">
                   <img
+                    width={800}
+                    height={400}
                     src={a.image_url || "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&h=400&fit=crop"}
                     alt={a.title}
                     loading="lazy"

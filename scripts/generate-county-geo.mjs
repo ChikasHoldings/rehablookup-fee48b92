@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+/**
+ * src/data/countyGeo.mjs: for every county page, the ZIP codes in that county
+ * and its neighbouring counties that also have a page.
+ *
+ * Why: listings have a city and a ZIP but no coordinates. County pages matched
+ * listings only by the county's major-city names, and with fewer than three
+ * matches showed the same 12 statewide programs on every such county (185
+ * county pages; the 2026-11-29 audit's near-duplicate pairs). With ZIPs the
+ * page finds the listings actually in the county, and otherwise the ones in
+ * the counties next to it.
+ *
+ * Sources (US Census Bureau, public domain):
+ *   ZIP (ZCTA) to county, 2020:
+ *     https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt
+ *     A ZCTA that spans counties is assigned to the county holding most of its
+ *     land area.
+ *   County adjacency, 2024 and 2010 (2010 for Connecticut's former counties,
+ *   which the 2024 file replaces with planning regions):
+ *     https://www2.census.gov/geo/docs/reference/county_adjacency/county_adjacency2024.txt
+ *     https://www2.census.gov/geo/docs/reference/county_adjacency.txt
+ *
+ * Usage: node scripts/generate-county-geo.mjs <zcta_county.txt> <adjacency2024.txt> <adjacency2010.txt> <counties.json>
+ *   counties.json: [{ stateSlug, abbr, counties: [{ slug, name }] }] from src/data/countySeoData.ts
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+
+const [zctaFile, adj24File, adj10File, countiesFile] = process.argv.slice(2);
+if (!countiesFile) {
+  console.error("usage: generate-county-geo.mjs <zcta_county.txt> <adjacency2024.txt> <adjacency2010.txt> <counties.json>");
+  process.exit(2);
+}
+
+const read = (f) => readFileSync(f, "utf8").replace(/^﻿/, "");
+
+// County GEOID by "name, ST" from both adjacency files.
+const geoidByName = new Map();
+const neighbours = new Map(); // geoid -> Set(geoid)
+const addEdge = (a, b) => {
+  if (a === b) return;
+  if (!neighbours.has(a)) neighbours.set(a, new Set());
+  neighbours.get(a).add(b);
+};
+for (const line of read(adj24File).split("\n").slice(1)) {
+  const [name, geoid, nName, nGeoid] = line.split("|");
+  if (!geoid || !nGeoid) continue;
+  geoidByName.set(name.trim(), geoid.trim());
+  addEdge(geoid.trim(), nGeoid.trim());
+}
+let current = null;
+for (const line of read(adj10File).split("\n")) {
+  const parts = line.split("\t").map((s) => s.replace(/"/g, "").trim());
+  if (parts[0]) {
+    current = parts[1];
+    if (!geoidByName.has(parts[0])) geoidByName.set(parts[0], current);
+  }
+  if (current && parts[3]) addEdge(current, parts[3]);
+}
+
+// ZCTA -> county with the largest land part.
+const best = new Map(); // zcta -> [geoid, area]
+for (const line of read(zctaFile).split("\n").slice(1)) {
+  const f = line.split("|");
+  const zcta = f[1];
+  const geoid = f[9];
+  const area = Number(f[16]);
+  if (!zcta || !geoid) continue;
+  const cur = best.get(zcta);
+  if (!cur || area > cur[1]) best.set(zcta, [geoid, area]);
+}
+const zipsByGeoid = new Map();
+for (const [zcta, [geoid]] of best) {
+  if (!zipsByGeoid.has(geoid)) zipsByGeoid.set(geoid, []);
+  zipsByGeoid.get(geoid).push(zcta);
+}
+
+// Our county names that do not read as "<name> County, ST".
+const OVERRIDES = {
+  "MD/Baltimore County": "24005",
+  "MD/Baltimore City": "24510",
+  "MO/St. Louis County": "29189",
+  "MO/St. Louis City": "29510",
+  "NM/Dona Ana": "35013",
+  "NY/Kings (Brooklyn)": "36047",
+  "NY/New York (Manhattan)": "36061",
+  "NY/Richmond (Staten Island)": "36085",
+  "VA/Fairfax": "51059",
+  "VA/Richmond": "51760",
+  "NV/Carson City": "32510",
+};
+const SUFFIXES = ["County", "Parish", "Borough", "City and Borough", "Census Area", "Municipality", "city"];
+
+const states = JSON.parse(read(countiesFile));
+const keyByGeoid = new Map();
+const geoidByKey = new Map();
+const missing = [];
+for (const s of states) {
+  for (const c of s.counties) {
+    const key = `${s.stateSlug}/${c.slug}`;
+    let geoid = OVERRIDES[`${s.abbr}/${c.name}`];
+    for (const suf of SUFFIXES) {
+      if (geoid) break;
+      geoid = geoidByName.get(`${c.name} ${suf}, ${s.abbr}`);
+    }
+    if (!geoid) {
+      missing.push(key);
+      continue;
+    }
+    geoidByKey.set(key, geoid);
+    if (!keyByGeoid.has(geoid)) keyByGeoid.set(geoid, key);
+  }
+}
+
+const out = {};
+for (const [key, geoid] of [...geoidByKey].sort(([a], [b]) => a.localeCompare(b))) {
+  const state = key.split("/")[0];
+  const zips = (zipsByGeoid.get(geoid) ?? []).sort();
+  const near = [...(neighbours.get(geoid) ?? [])]
+    .map((g) => keyByGeoid.get(g))
+    .filter((k) => k && k !== key && k.startsWith(`${state}/`))
+    .sort();
+  out[key] = { z: zips.join(" "), n: near };
+}
+
+const body = Object.entries(out)
+  .map(([k, v]) => `  ${JSON.stringify(k)}: { z: ${JSON.stringify(v.z)}, n: ${JSON.stringify(v.n)} },`)
+  .join("\n");
+writeFileSync(
+  "src/data/countyGeo.mjs",
+  `// AUTO-GENERATED by scripts/generate-county-geo.mjs from US Census Bureau files
+// (ZCTA-to-county 2020; county adjacency 2024 and 2010). Do not edit.
+// For each county page ("{state}/{county}"): z = ZIP codes in the county,
+// space-separated; n = neighbouring counties in the same state that have a page.
+export const COUNTY_GEO = {
+${body}
+};
+`,
+);
+console.log(`✓ countyGeo.mjs: ${Object.keys(out).length} counties, ${Object.values(out).reduce((n, v) => n + v.z.split(" ").filter(Boolean).length, 0)} ZIPs; unmatched: ${missing.join(", ") || "none"}`);

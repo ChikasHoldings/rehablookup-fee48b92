@@ -55,15 +55,15 @@ import {
 // needed. Optum has no SVG asset in the repo and renders as styled
 // brand-orange text instead.
 type InsuranceLogo =
-  | { kind: "svg"; src: string; alt: string }
+  | { kind: "svg"; src: string; alt: string; width: number; height: number }
   | { kind: "text"; alt: string; label: string; color: string };
 
 const INSURANCE_LOGOS: InsuranceLogo[] = [
-  { kind: "svg", src: "/insurance-logos/aetna.svg", alt: "Aetna" },
+  { kind: "svg", src: "/insurance-logos/aetna.svg", width: 219, height: 56, alt: "Aetna" },
   { kind: "text", alt: "Optum", label: "Optum", color: "#FF6200" },
-  { kind: "svg", src: "/insurance-logos/medicaid.svg", alt: "Medicaid" },
-  { kind: "svg", src: "/insurance-logos/cigna.svg", alt: "Cigna" },
-  { kind: "svg", src: "/insurance-logos/humana.svg", alt: "Humana" },
+  { kind: "svg", src: "/insurance-logos/medicaid.svg", width: 192, height: 56, alt: "Medicaid" },
+  { kind: "svg", src: "/insurance-logos/cigna.svg", width: 145, height: 56, alt: "Cigna" },
+  { kind: "svg", src: "/insurance-logos/humana.svg", width: 196, height: 56, alt: "Humana" },
 ];
 
 
@@ -491,6 +491,8 @@ const Index = () => {
                         <img
                           src={logo.src}
                           alt={logo.alt}
+                          width={logo.width}
+                          height={logo.height}
                           className="h-14 md:h-16 w-auto max-w-full object-contain"
                           loading="lazy"
                           decoding="async"

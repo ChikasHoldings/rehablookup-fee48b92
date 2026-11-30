@@ -105,6 +105,8 @@ export function CompareTray() {
               >
                 {f.logo_url ? (
                   <img
+                    width={24}
+                    height={24}
                     src={f.logo_url}
                     alt=""
                     className="h-6 w-6 rounded object-contain bg-white"

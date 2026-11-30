@@ -101,8 +101,17 @@
     <!-- DNS prefetch for secondary resources -->
     <link rel="dns-prefetch" href="https://m.stripe.network" />
 
-    <!-- Preload critical resources for instant LCP -->
-    <link rel="preload" as="image" href="/hero-recovery.webp" fetchpriority="high" type="image/webp" />
+    <!-- The hero image is the homepage's LCP element and appears on no other
+         page: preload it only there (a static preload spent ~115 KB of a slow
+         mobile connection on every city, state and listing page). -->
+    <script>
+      if (location.pathname === "/") {
+        var l = document.createElement("link");
+        l.rel = "preload"; l.as = "image"; l.href = "/hero-recovery.webp";
+        l.type = "image/webp"; l.setAttribute("fetchpriority", "high");
+        document.head.appendChild(l);
+      }
+    </script>
 
     <!-- Preload font files directly to eliminate Google Fonts CSS round-trip -->
     <link rel="preload" as="font" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" type="font/woff2" crossorigin />
@@ -241,8 +250,11 @@
     <!-- Google Analytics 4 — measurement ID injected at build time from
          VITE_GA_MEASUREMENT_ID by the inject-ga-measurement-id plugin
          in vite.config.ts. Fallback (when env unset) is in
-         scripts/_ga.mjs. Loaded async to avoid blocking FCP. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=%VITE_GA_MEASUREMENT_ID%"></script>
+         scripts/_ga.mjs. The gtag() stub and config run now, so calls made
+         before the library arrives are queued in dataLayer; the 180 KB
+         library itself loads after the page's load event (or when the
+         browser is idle), so on slow mobile connections it no longer
+         competes with the app bundle for bandwidth before first paint. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -256,6 +268,25 @@
       // RouteChangeTracker own page_view firing fixes the double-count and
       // ensures every page_view ships with the correct page_title.
       gtag('config', '%VITE_GA_MEASUREMENT_ID%', { send_page_view: false });
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=%VITE_GA_MEASUREMENT_ID%";
+          document.head.appendChild(s);
+        }
+        function schedule() {
+          if ("requestIdleCallback" in window) requestIdleCallback(loadGtag, { timeout: 3000 });
+          else setTimeout(loadGtag, 1500);
+        }
+        if (document.readyState === "complete") schedule();
+        else window.addEventListener("load", schedule, { once: true });
+        // A visitor who leaves before load still gets counted.
+        setTimeout(loadGtag, 8000);
+      })();
     </script>
     <!-- End Google Analytics 4 -->
   </head>
@@ -557,7 +588,5 @@
       document.getElementById('root').classList.add('js-loaded');
       document.getElementById('root').classList.remove('js-loading');
     </script>
-    <!-- Prefetch likely next pages for instant navigation -->
-    <link rel="prefetch" href="/search-results" as="document" />
   </body>
 </html>

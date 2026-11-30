@@ -88,6 +88,8 @@ export function FacilityPhotoGallery({ images, facilityName }: FacilityPhotoGall
               aria-label={`Open photo ${idx + 1} of ${images.length}`}
             >
               <img
+                width={1200}
+                height={800}
                 src={img}
                 alt={`${facilityName} - Photo ${idx + 1}`}
                 className="w-full h-full object-cover"
@@ -140,6 +142,8 @@ export function FacilityPhotoGallery({ images, facilityName }: FacilityPhotoGall
           className="col-span-2 row-span-2 relative group overflow-hidden bg-muted"
         >
           <img
+            width={1200}
+            height={800}
             src={displayImages[0]}
             alt={`${facilityName} - Photo 1`}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -164,6 +168,8 @@ export function FacilityPhotoGallery({ images, facilityName }: FacilityPhotoGall
             {displayImages[idx] ? (
               <>
                 <img
+                  width={600}
+                  height={400}
                   src={displayImages[idx]}
                   alt={`${facilityName} - Photo ${idx + 1}`}
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -199,6 +205,8 @@ export function FacilityPhotoGallery({ images, facilityName }: FacilityPhotoGall
           
           <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full">
             <img
+              width={1600}
+              height={1067}
               src={images[lightboxIndex]}
               alt={`${facilityName} - Photo ${lightboxIndex + 1}`}
               className="w-full h-full object-contain"
@@ -256,7 +264,7 @@ export function FacilityPhotoGallery({ images, facilityName }: FacilityPhotoGall
                       : "opacity-50 hover:opacity-75"
                   )}
                 >
-                  <img src={img} alt={`${facilityName} - Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                  <img width={160} height={107} src={img} alt={`${facilityName} - Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
