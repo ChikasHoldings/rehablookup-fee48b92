@@ -4,6 +4,83 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
+## 2026-11-30 · County and insurer pages without statewide fallbacks, real sitemap lastmod, mobile load, image dimensions, GA title (PR #123)
+
+Owner: "complete: What's left" (four items left after the 2026-11-29 audit follow-ups). The GA title fix was added at the owner's request ("Do this task here").
+
+### Changed
+* **County pages** (`src/pages/CountyPage.tsx`, `scripts/generate-county-pages.mjs`).
+  * Listings are matched by ZIP code as well as by city name.
+    * ZIP-to-county comes from the US Census 2020 ZCTA relationship file, assigned to the county holding most of each ZCTA's land.
+    * Neighbours come from Census county adjacency (2024, plus 2010 for Connecticut's former counties).
+    * Generated into `src/data/countyGeo.mjs` by `scripts/generate-county-geo.mjs`: 465 counties, 11,980 ZIPs.
+  * A county with fewer than three listings shows its neighbouring counties' programs, labelled as such, for example: "No program is listed in Shelby County yet; these are programs in neighbouring Jefferson County."
+    * Only neighbours whose programs appear in the 12-item list are named.
+  * The statewide fallback is gone. It showed the same 12 programs on 185 thin county pages.
+  * The listed-centers tile counts only the county's own listings.
+* **Insurer × state pages** (`src/pages/seo/InsuranceStatePage.tsx`).
+  * With no exact match, the page lists programs that accept the insurer's own Medicaid line in the state, or failing that its Medicare Advantage line (from `insurerFootprints`). Example: Molina/Ohio lists 6 Medicaid programs.
+  * Commercial-only insurers show no list, with the note that listings record mostly Medicaid, Medicare, TRICARE and self-pay. Examples: Oscar/Texas, Cigna/Alabama.
+  * Removed the unsupported "Over 16,000 treatment centers are listed nationwide" line from the `SEOLandingTemplate` empty state.
+* **Sitemap lastmod** (`scripts/apply-real-lastmod.mjs`, a `build:vercel` step after crawler snapshots).
+  * Each sitemap page's main content is hashed: no scripts, styles, dates, link text or `<aside>`.
+  * Unchanged since the last deploy: it keeps that deploy's date, from `/lastmod-ledger.json`. Changed or new: today.
+  * `/resources/` articles use their JSON-LD `dateModified`, which is the row's `updated_at`. Other templates' `dateModified` values are fixed constants in code (`2025-01-01`, `2026-04-01`) and are not used.
+  * Index entries take their sitemap's newest date. The facility sitemap keeps per-listing `updated_at`.
+  * Stability, measured on two preview builds of the same content: 139 of 2,850 pages hashed differently before link text and sidebars were excluded, 1 after (`/search-results`).
+* **Mobile load** (`index.html`, `LandingFeaturedSection.tsx`).
+  * The hero image preload runs on the homepage only; it was about 115 KB on every page.
+  * The GA library (about 180 KB) loads after the load event or idle. The `gtag` stub and config still run inline.
+  * Removed the `/search-results` document prefetch.
+  * The Featured section no longer shows a loading skeleton. With no paid placements it collapsed after load and pushed the listings down.
+* **Image dimensions.** `width`/`height` on 47 public `<img>` tags: listing cards, heroes, gallery, logos (with their real aspect ratios), author photos. Admin and provider screens are unchanged.
+* **GA page_view title** (`src/components/RouteChangeTracker.tsx`).
+  * The first page view of a visit carried the shell's homepage title, because the lazy page chunk had not mounted when the title was read.
+  * It now waits until the page's own title or canonical is in place, and sends after 3 s at the latest. There is one `page_view` per navigation.
+
+### Tested
+* `vitest run`: 1,331 passed. New tests:
+  * `realLastmod.test.ts` (5);
+  * `RouteChangeTracker.test.tsx` (4).
+* Passing checks: `check:trust-claims`, `check:no-fake-inventory`, `check:crawler-analytics`, `check:internal-links`, `check:canonical-ga`.
+* Preview, as Googlebot:
+  * The county, insurer and compare/authors pages return 200, are indexable and self-canonical, and are served as crawler snapshots.
+  * `/lastmod-ledger.json` is served.
+* Lab timings (Moto G4 profile, 1.6 Mbps, 150 ms RTT, 4× CPU, cold cache), production → preview:
+
+  | Page | First paint | Largest paint | Layout shift |
+  |---|---|---|---|
+  | Home | 4.7–5.7 s → 3.7 s | 4.7–5.7 s → 3.7 s | 0 → 0 |
+  | Houston city | 4.3 s → 2.7 s | 5.5–5.7 s → 4.2–4.3 s | 0.168 → 0 |
+  | Texas state | 4.3–4.5 s → 2.7–2.9 s | 6.2–6.4 s → 4.7–4.9 s | 0.061 → 0 |
+  | Facility | 4.3–4.4 s → 2.7 s | 6.8 s → 5.5–5.6 s | 0 → 0 |
+* GA on preview, with hits intercepted and not sent to GA:
+  * The first `page_view` on Houston, a facility page, the homepage and Molina/Ohio carries each page's own title.
+  * Each client navigation sends one more with the new title.
+
+### Production (merged as `f5e50663cd`, live 2026-11-30 03:15 UTC)
+* As Googlebot: the same results as the preview.
+  * Shelby County, AL: 827 words, no statewide list (was 1,891 words with Montgomery and Huntsville programs).
+  * Oscar/Texas and Cigna/Alabama: no list. Molina/Ohio: its Medicaid list.
+  * All return 200, are indexable, self-canonical and served as snapshots.
+* `/lastmod-ledger.json` is served with 2,850 pages.
+  * `sitemap.xml` lastmods: 2,722 at 2026-11-30 (no previous ledger), 108 from article `dateModified`.
+* As a visitor (same lab profile):
+  * First paint 2.7–4.0 s, layout shift 0 on all four pages.
+  * The hero preload and the `/search-results` prefetch are gone from the shell, and the GA loader is deferred.
+  * GA `page_view` titles are correct on first load and on navigation (hits intercepted).
+* IndexNow (api.indexnow.org, Bing, Yandex: 200 each): 1,019 URLs.
+  * The county and insurer × state pages from `sitemap.xml`, plus `sitemap-index.xml`, `sitemap.xml` and `sitemap-extras.xml`.
+  * Every URL returned 200 before the push.
+
+### Known issues
+* Listings remain thin in many counties, for example 3 in Jefferson County, AL. 101 county pages have no listing in or next to the county, and say so.
+* Commercial-only insurer × state pages are shorter now (about 1,500 words), because they no longer carry a statewide list.
+* The first deploy has no previous ledger, so every sitemap page gets that day's date once. Dates hold from the next deploy on.
+* Lab timings are not field data. The CrUX/Search Console Core Web Vitals report needs about 28 days to reflect the change.
+
+---
+
 ## 2026-11-30 · Header, footer and byline pages crawlable: authors, how-we-make-money, search-results, compare
 
 Owner: "continue to next step" (audit finding 10: pages linked from most pages served to crawlers as the empty app shell).
