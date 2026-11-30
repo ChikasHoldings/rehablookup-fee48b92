@@ -26,6 +26,7 @@ import { BreadcrumbNav } from "@/components/seo/BreadcrumbNav";
 import { TOPIC_HERO_IMAGES } from "@/data/locationImages";
 import { supabase } from "@/integrations/supabase/client";
 import { useCompareList, MAX_COMPARE } from "@/hooks/useCompareList";
+import { CompareGuide, COMPARE_FAQS } from "@/components/compare/CompareGuide";
 
 interface CompareFacility {
   id: string;
@@ -298,11 +299,26 @@ export default function Comparison() {
 
   return (
     <Layout>
+      {/* Indexable since 2026-11-30 (owner: "comparison ranks better on
+          google"): the page carries the "How to compare rehab centers"
+          guide in every state. ?ids= variants canonicalize here. */}
       <SEO
-        title="Compare Rehab Centers Side-by-Side | RehabLookup"
-        description="Compare addiction-treatment facilities side-by-side — levels of care, insurance accepted, accreditations, and contact info — to find the right fit."
+        title="Compare Rehab Centers Side by Side | RehabLookup"
+        description="Compare rehab centers side by side: levels of care, insurance, accreditation and services. What to compare, questions to ask every program, and warning signs."
         canonical="/compare"
-        noindex
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Compare", url: "/compare" },
+        ]}
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: COMPARE_FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        }}
       />
 
       {/* Hero — COMPARE. Smaller than State per the brief. Distinct
@@ -585,6 +601,8 @@ export default function Comparison() {
           </Card>
         )}
       </section>
+
+      <CompareGuide />
     </Layout>
   );
 }

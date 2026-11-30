@@ -4,7 +4,7 @@ Append-only log. Each entry records what changed, where, how it was tested, and 
 
 ---
 
-## 2026-11-30 · Header, footer and byline pages crawlable: authors, how-we-make-money, search-results
+## 2026-11-30 · Header, footer and byline pages crawlable: authors, how-we-make-money, search-results, compare
 
 Owner: "continue to next step" (audit finding 10: pages linked from most pages served to crawlers as the empty app shell).
 
@@ -21,12 +21,24 @@ Owner: "continue to next step" (audit finding 10: pages linked from most pages s
   * It had no H1; it now shows its title as the H1.
   * Crawler snapshots wait for the listings (`data-snapshot-wait`), because an empty result set marks the page noindex.
 
+* **`/compare`** (owner 2026-11-30: "fix /compare, comparison ranks better on google"). It was a 71-word empty tool marked noindex.
+  * It is now indexable and carries a "How to compare rehab centers" guide in every state (`src/components/compare/CompareGuide.tsx`, 839 words), with FAQPage JSON-LD and breadcrumbs. `?ids=` variants canonicalize to `/compare`.
+  * The guide sticks to facts, with no rankings or statistics:
+    * ASAM levels of care;
+    * state licensing;
+    * Joint Commission and CARF look-ups;
+    * FDA-approved medications for opioid and alcohol use disorder;
+    * a checklist of what to compare and questions to ask every program;
+    * warning signs, including patient brokering under the Eliminating Kickbacks in Recovery Act of 2018;
+    * how the listings work: a verified listing is claimed by the facility, unclaimed ones are labelled, and Pro and Featured are paid and labelled;
+    * 988 and the SAMHSA helpline.
+  * `/compare` is listed in `sitemap-extras.xml`.
+
 ### Not changed
-* `/compare` (71 words when empty; the app marks it noindex but the shell crawlers get says index): owner decision needed. Options: block it in robots.txt like `/login`, or send `X-Robots-Tag: noindex`.
 * `/login` and `/provider/onboarding` are already disallowed in robots.txt.
 
 ### Tested
-* vitest 1,313/1,313.
+* vitest 1,322/1,322, including `crawlableToolPages.test.tsx`: the seven pages are in the sitemap, robots.txt does not block `/authors`, `/compare` is indexable with the guide.
 * `validate:sitemap-robots` passes; it failed first on the `/auth` prefix rule, which is what found the robots block.
 * `check:sitemap-coverage`, `check:trust-claims`, `check:public-navigation` and `check:internal-links` pass.
 
