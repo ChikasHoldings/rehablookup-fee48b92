@@ -58,6 +58,21 @@ Owner: "complete: What's left" (four items left after the 2026-11-29 audit follo
   * The first `page_view` on Houston, a facility page, the homepage and Molina/Ohio carries each page's own title.
   * Each client navigation sends one more with the new title.
 
+### Production (merged as `f5e50663cd`, live 2026-11-30 03:15 UTC)
+* As Googlebot: the same results as the preview.
+  * Shelby County, AL: 827 words, no statewide list (was 1,891 words with Montgomery and Huntsville programs).
+  * Oscar/Texas and Cigna/Alabama: no list. Molina/Ohio: its Medicaid list.
+  * All return 200, are indexable, self-canonical and served as snapshots.
+* `/lastmod-ledger.json` is served with 2,850 pages.
+  * `sitemap.xml` lastmods: 2,722 at 2026-11-30 (no previous ledger), 108 from article `dateModified`.
+* As a visitor (same lab profile):
+  * First paint 2.7–4.0 s, layout shift 0 on all four pages.
+  * The hero preload and the `/search-results` prefetch are gone from the shell, and the GA loader is deferred.
+  * GA `page_view` titles are correct on first load and on navigation (hits intercepted).
+* IndexNow (api.indexnow.org, Bing, Yandex: 200 each): 1,019 URLs.
+  * The county and insurer × state pages from `sitemap.xml`, plus `sitemap-index.xml`, `sitemap.xml` and `sitemap-extras.xml`.
+  * Every URL returned 200 before the push.
+
 ### Known issues
 * Listings remain thin in many counties, for example 3 in Jefferson County, AL. 101 county pages have no listing in or next to the county, and say so.
 * Commercial-only insurer × state pages are shorter now (about 1,500 words), because they no longer carry a statewide list.
