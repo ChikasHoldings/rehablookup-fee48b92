@@ -69,6 +69,21 @@ describe("public_facilities — visible to the facility's own claimant", () => {
     expect(sql).toContain("'pending', 'under_review'");
   });
 
+  it("does not hide a facility for a claim that proves nothing", () => {
+    // Any signed-in user can open a claim on any unowned facility. Only proof of
+    // representation, or staff taking the claim into review, may hide a listing.
+    expect(sql).toMatch(
+      /and fcr\.status in \('pending', 'under_review'\) and \( fcr\.verification_status = 'verified' or \(fcr\.status = 'under_review' and not exists/,
+    );
+  });
+
+  it("keeps RehabRegistry's rule: its claims hide a facility only once proven", () => {
+    // Shared view. A registry_claims row as old as its claim marks a claim that began there.
+    expect(sql).toContain(
+      "from public.registry_claims rc where rc.claim_id = fcr.id and rc.created_at <= fcr.created_at",
+    );
+  });
+
   it("exempts the caller's own claim so the wizard can resume", () => {
     // Without a claimant_user_id = auth.uid() escape, the exclusion applies to
     // the claimant too and their own in-flight facility disappears.
