@@ -319,6 +319,7 @@ export default function AdminProviders() {
     queryClient.invalidateQueries({ queryKey: ["admin-providers-count"] });
     queryClient.invalidateQueries({ queryKey: ["admin-provider-lead-counts"] });
     queryClient.invalidateQueries({ queryKey: ["admin-provider-pending-claim-counts"] });
+    queryClient.invalidateQueries({ queryKey: ["admin-provider-hidden-by-claim"] });
     queryClient.invalidateQueries({ queryKey: ["admin-pro-subscriptions"] });
     queryClient.invalidateQueries({ queryKey: ["admin-sidebar-counts"] });
     queryClient.invalidateQueries({ queryKey: PUBLIC_FACILITIES_QUERY_KEY });
@@ -532,6 +533,22 @@ export default function AdminProviders() {
         counts[row.facility_id] = (counts[row.facility_id] || 0) + 1;
       }
       return counts;
+    },
+    enabled: !!providers?.length,
+  });
+  // Which of those rows the public_facilities view hides because of a claim:
+  // an open claim that is proven, or that staff have marked under review.
+  const { data: hiddenByClaim } = useQuery({
+    queryKey: ["admin-provider-hidden-by-claim", providers?.map((p) => p.id)],
+    queryFn: async (): Promise<Record<string, boolean>> => {
+      if (!providers?.length) return {};
+      const { data } = await supabase
+        .from("facility_claim_requests")
+        .select("facility_id")
+        .in("status", ["pending", "under_review"])
+        .or("verification_status.eq.verified,status.eq.under_review")
+        .in("facility_id", providers.map((p) => p.id));
+      return Object.fromEntries((data || []).map((row) => [row.facility_id, true]));
     },
     enabled: !!providers?.length,
   });
@@ -935,10 +952,10 @@ export default function AdminProviders() {
                 SAMHSA listings under active claim review
               </p>
               <p className="text-xs text-rose-800/80 dark:text-rose-200/70 mt-0.5">
-                Each row below is currently <strong>hidden from the public directory</strong> because a
-                provider has filed a claim awaiting your review. Use the Claim Review Panel to inspect
-                evidence, verify the claimant, and approve or reject the claim — once approved, the
-                facility reappears in the public directory under the claimant's ownership.
+                A provider has filed a claim on each row below. A listing is
+                <strong> hidden from the public directory</strong> only once the claimant has proven they
+                represent it, or you mark the claim under review. Use the Claim Review Panel to inspect
+                evidence and approve or reject the claim — once decided, the facility is public again.
               </p>
               <Button asChild size="sm" variant="default" className="gap-1.5 mt-2 bg-rose-600 hover:bg-rose-700">
                 <Link to="/admin/claims">
@@ -961,8 +978,8 @@ export default function AdminProviders() {
               <p className="text-xs text-blue-800/80 dark:text-blue-200/70 mt-0.5">
                 These facilities were imported from the SAMHSA national directory and are
                 <strong> visible to the public</strong> so providers can find and claim them. When a
-                provider files a claim, the listing is hidden from the public directory until you
-                approve or reject the claim in the Claim Review Panel.
+                provider proves they represent a listing, or you mark their claim under review, it is
+                hidden from the public directory until you approve or reject the claim.
               </p>
             </div>
           </CardContent>
@@ -1071,6 +1088,7 @@ export default function AdminProviders() {
                       isPro={!!proSubscriptions?.[provider.id]}
                       leadCount={leadCounts?.[provider.id] || 0}
                       pendingClaimCount={pendingClaimCounts?.[provider.id] || 0}
+                      hiddenByClaim={hiddenByClaim?.[provider.id] ?? false}
                       canModerate={canModerate}
                       onOpenDetail={openProviderDetail}
                       onStatusChange={handleStatusChange}

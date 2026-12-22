@@ -93,6 +93,8 @@ interface ProviderListItemProps {
   // > 0 the list row surfaces a bell badge so admins can act on the claim
   // queue without leaving the providers list.
   pendingClaimCount?: number;
+  /** An open claim that is proven or under staff review hides the listing. */
+  hiddenByClaim?: boolean;
   canModerate?: boolean;
   onOpenDetail: (provider: Facility) => void;
   onStatusChange: (id: string, status: string) => void;
@@ -108,6 +110,7 @@ export function ProviderListItem({
   isPro,
   leadCount,
   pendingClaimCount = 0,
+  hiddenByClaim = false,
   canModerate = true,
   onOpenDetail,
   onStatusChange,
@@ -120,7 +123,7 @@ export function ProviderListItem({
   const isPlacement = provider.concierge_network_opted_in;
   const sourceBadge = getSourceBadge(provider);
   const claimBadge = getClaimBadge(provider);
-  const visibilityBadge = getVisibilityBadge(provider, pendingClaimCount);
+  const visibilityBadge = getVisibilityBadge(provider, hiddenByClaim);
   // Inline approve/reject buttons appear next to the status pill when the
   // facility is sitting in the approval queue (status='pending') AND the
   // admin has moderator-or-above permission. Avoids the 3-click trip

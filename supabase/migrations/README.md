@@ -7,6 +7,13 @@
 > the go-forward rule** — applying a new migration through the MCP/dashboard
 > without also recording its file version will re-introduce drift.
 
+## Shared with RehabRegistry
+
+RehabRegistry (a separate repository) uses this same database. Its objects are the `registry_*` tables and
+functions, and its migrations live in its own repository, so the ledger has rows with no file here.
+`public.public_facilities` and `facility_claim_requests` serve both sites: before redefining either, start from the
+live definition (`pg_get_viewdef`), not from the newest file here, and compare the view's row count before and after.
+
 ## Go-forward rule (do this for every new migration)
 
 Pick **one** of:

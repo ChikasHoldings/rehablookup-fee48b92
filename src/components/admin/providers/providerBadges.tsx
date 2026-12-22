@@ -122,11 +122,11 @@ export function getStatusBadge(provider: Facility) {
  * Public-visibility badge — derived state showing whether the facility is
  * actually live on the public directory right now. The public_facilities
  * view hides any facility that is (1) not approved, (2) suspended, or
- * (3) has a pending/under_review facility_claim_request. The two booleans
- * we can see client-side are status and suspended; we pass in the pending-
- * claim count from AdminProviders so the badge reflects all three.
+ * (3) has an open facility_claim_request that is proven or that staff have
+ * marked under review. AdminProviders passes (3) in, because the client can
+ * only see status and suspended on the facility itself.
  */
-export function getVisibilityBadge(provider: Facility, pendingClaimCount: number) {
+export function getVisibilityBadge(provider: Facility, hiddenByClaim: boolean) {
   if (provider.suspended) {
     return (
       <Badge variant="outline" className="gap-1 text-rose-600 border-rose-200 bg-rose-50 dark:bg-rose-950/30">
@@ -143,7 +143,7 @@ export function getVisibilityBadge(provider: Facility, pendingClaimCount: number
       </Badge>
     );
   }
-  if (pendingClaimCount > 0) {
+  if (hiddenByClaim) {
     return (
       <Badge variant="outline" className="gap-1 text-rose-600 border-rose-200 bg-rose-50 dark:bg-rose-950/30">
         <EyeOff className="h-3 w-3" />
