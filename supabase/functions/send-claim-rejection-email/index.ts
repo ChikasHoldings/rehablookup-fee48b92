@@ -11,6 +11,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2?target=denonext";
 import { Resend } from "https://esm.sh/resend@2.0.0?target=denonext";
 import { sendEmailWithRetry } from "../_shared/resilient-email-sender.ts";
+import { notifyThroughRegistry, startedOnRegistry } from "../_shared/registry-origin.ts";
 
 const VERSION = "1.0.0";
 
@@ -108,6 +109,13 @@ Deno.serve(async (req) => {
     if (!claim) return json(404, { error: "Claim not found", code: "CLAIM_NOT_FOUND" });
     if (claim.status !== "rejected") {
       return json(409, { error: `Claim is ${claim.status}; can only email rejected claims via this function`, code: "CLAIM_NOT_REJECTED" });
+    }
+
+    // A claim that started on RehabRegistry gets RehabRegistry's email, not ours.
+    if (await startedOnRegistry(svc, "claim", claimRequestId)) {
+      return await notifyThroughRegistry("claim", claimRequestId)
+        ? json(200, { success: true, sentBy: "rehabregistry" })
+        : json(502, { error: "Failed to send rejection email", code: "EMAIL_SEND_FAILED" });
     }
 
     // deno-lint-ignore no-explicit-any

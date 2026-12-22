@@ -1,5 +1,6 @@
 import { Resend } from "https://esm.sh/resend@2.0.0?target=denonext";
 import { sendEmailWithRetry } from "../_shared/resilient-email-sender.ts";
+import { notifyThroughRegistry, startedOnRegistry } from "../_shared/registry-origin.ts";
 import { requireAdmin } from "../_shared/require-admin.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import {
@@ -186,6 +187,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     console.log("Sending approval email for facility:", { facilityId, facilityName, userId, byAdmin: adminUserId });
 
+    // A listing submitted on RehabRegistry gets RehabRegistry's email, not ours,
+    // and isn't enrolled in our onboarding series. Everything else is the same.
+    const fromRegistry = await startedOnRegistry(supabase, "listing", facilityId);
+
     const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, { apiVersion: "2025-08-27.basil" }) : null;
 
     const { data: profile, error: profileError } = await supabase
@@ -228,7 +233,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const resend = new Resend(resendApiKey);
     const subjectPrefix = planInfo.plan === "pro" ? "⭐ " : "";
     
-    const result = await sendEmailWithRetry(supabase, resend, {
+    const result: { success: boolean; deduplicated?: boolean; error?: string; deadLettered?: boolean; attempts?: number } = fromRegistry
+      ? { success: await notifyThroughRegistry("listing", facilityId) }
+      : await sendEmailWithRetry(supabase, resend, {
       from: "RehabLookup <no-reply@rehablookup.com>",
       to: [profile.email],
       subject: `${subjectPrefix}Your listing is live: ${facilityName}`,
@@ -282,7 +289,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
 
     // Enroll provider in 7-day onboarding drip sequence
-    try {
+    if (!fromRegistry) try {
       const fullName = [profile.first_name, profile.last_name].filter(Boolean).join(" ") || "Provider";
       await fetch(
         `${supabaseUrl}/functions/v1/process-provider-drip`,
@@ -308,9 +315,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return new Response(
       JSON.stringify({ 
         success: true, 
-        message: `Approval email sent to ${profile.email}`,
+        message: fromRegistry ? "Approval email sent by RehabRegistry" : `Approval email sent to ${profile.email}`,
         indexNowSubmitted: !!facility?.slug,
-        dripEnrolled: true,
+        dripEnrolled: !fromRegistry,
       }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
