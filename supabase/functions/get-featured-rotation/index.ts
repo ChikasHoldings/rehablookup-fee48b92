@@ -28,6 +28,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2?target=denonext";
 import { z } from "https://esm.sh/zod@3.23.8?target=denonext";
 import { isBotUserAgent } from "../_shared/bot-detection.ts";
+import { clientIp } from "../_shared/client-ip.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -592,9 +593,7 @@ Deno.serve(async (req) => {
     // still returned below, so bots/prerender keep rendering Featured content
     // for SEO; we simply don't count their impression.
     if (!isBotUserAgent(userAgent) && facilities.length > 0 && pagePath) {
-      const xf = req.headers.get("x-forwarded-for");
-      const ip = xf ? xf.split(",")[0]?.trim() : null;
-      const ipHash = await hashIp(ip);
+      const ipHash = await hashIp(clientIp(req));
       const impressionRows = facilities.map((f) => ({
         facility_id: f.facility_id,
         placement_type: parsed.data.placement_type,

@@ -110,8 +110,9 @@ Deno.serve(async (req) => {
       });
     }
 
-    const ip_address = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || 
-                       req.headers.get("x-real-ip") || "Unknown";
+    // Same rule as _shared/client-ip.ts: Supabase's edge sets these two headers. x-forwarded-for is no
+    // longer read, because it arrives as the caller wrote it and the log would record a made-up address.
+    const ip_address = req.headers.get("cf-connecting-ip")?.trim() || req.headers.get("x-real-ip")?.trim() || "Unknown";
     const user_agent = (req.headers.get("user-agent") || "Unknown").slice(0, 500);
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);

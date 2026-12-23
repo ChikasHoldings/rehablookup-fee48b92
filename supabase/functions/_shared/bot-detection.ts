@@ -39,6 +39,9 @@ export const BOT_UA_PATTERNS: readonly string[] = [
   // Prerender services
   "prerender",
   "rendertron",
+  // This site's own build, which opens every page to save what crawlers are served
+  // (scripts/lib/snapshot-requests.mjs). It is not a visitor.
+  "rehablookupsnapshot",
   // Headless / automation
   "headlesschrome",
   "phantomjs",

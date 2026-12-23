@@ -49,6 +49,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { fileURLToPath } from "node:url";
 import { selectSnapshotRoutes, sitemapPaths } from "./_crawler-snapshot-routes.mjs";
 import { dedupeJsonLd } from "./lib/dedupe-jsonld.mjs";
+import { SNAPSHOT_USER_AGENT_MARKER, blocksSnapshotRequest } from "./lib/snapshot-requests.mjs";
 import { unlinkRetired } from "./lib/unlink-retired.mjs";
 import { createRetiredMatcher } from "../src/lib/seo/retired.mjs";
 import { topCities } from "../src/data/seoPageConfig.ts";
@@ -352,19 +353,16 @@ const server = http.createServer(serve).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const port = server.address().port;
 
-const BLOCK_TYPES = new Set(["image", "media", "font"]);
-const BLOCK_HOSTS = /googletagmanager|google-analytics|doubleclick|facebook|sentry|stripe|hotjar|clarity/;
 const contexts = await Promise.all(
   Array.from({ length: CONCURRENCY }, async () => {
     const ctx = await browser.newContext({
       viewport: { width: 1280, height: 900 },
-      userAgent:
-        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0 Safari/537.36 RehabLookupSnapshot",
+      userAgent: `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0 Safari/537.36 ${SNAPSHOT_USER_AGENT_MARKER}`,
     });
+    // Images, fonts and analytics are not needed, and counting calls must not be sent: see snapshot-requests.mjs.
     await ctx.route("**/*", (r) => {
       const req = r.request();
-      if (BLOCK_TYPES.has(req.resourceType()) || BLOCK_HOSTS.test(new URL(req.url()).hostname)) return r.abort();
-      return r.continue();
+      return blocksSnapshotRequest(req.url(), req.resourceType()) ? r.abort() : r.continue();
     });
     return ctx;
   }),
