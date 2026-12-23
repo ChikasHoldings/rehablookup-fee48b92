@@ -2,6 +2,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2?target
 import { Resend } from "https://esm.sh/resend@2.0.0?target=denonext";
 import { sendEmailWithRetry } from "../_shared/resilient-email-sender.ts";
 import { describeEmailInput } from "../_shared/email-input-diagnostics.ts";
+// The address Supabase's edge saw. x-forwarded-for is no longer read: it arrives as the caller wrote it,
+// so a made-up value got past the per-address limit.
+import { clientIp as extractClientIp } from "../_shared/client-ip.ts";
 
 const VERSION = "2.0.0";
 const MAX_BODY_SIZE = 50000;
@@ -83,11 +86,6 @@ function sanitizePhone(phone: unknown): string {
   return phone.replace(/[^\d+\-() ]/g, "").slice(0, 20);
 }
 
-function extractClientIp(req: Request): string | null {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-    || req.headers.get("x-real-ip")
-    || null;
-}
 
 Deno.serve(async (req) => {
   const requestId = generateRequestId();

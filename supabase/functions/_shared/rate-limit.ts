@@ -3,6 +3,7 @@
 // For Edge Functions — uses rate_limit_log table
 // ========================================
 import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4?target=denonext";
+import { clientIp } from "./client-ip.ts";
 
 export interface RateLimitOptions {
   /** The identifier to rate limit (email, IP hash, or user ID) */
@@ -85,10 +86,7 @@ export async function logRateLimitAttempt(
  */
 export function getRequestIdentifier(req: Request, userId?: string | null): string {
   if (userId) return `user:${userId}`;
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    req.headers.get("x-real-ip") ||
-    "unknown";
+  const ip = clientIp(req) ?? "unknown";
   // Simple hash to avoid storing raw IPs
   let hash = 0;
   for (let i = 0; i < ip.length; i++) {

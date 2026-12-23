@@ -648,10 +648,11 @@ async function isEmailServerVerified(supabase: any, email: string): Promise<bool
 }
 
 // ============ IP EXTRACTION ============
+// Same rule as _shared/client-ip.ts, written out here because this file is deployed on its own.
+// Supabase's edge sets these two headers. x-forwarded-for is no longer read: it arrives as the caller
+// wrote it, so a made-up value got past the per-address limit.
 function extractClientIp(req: Request): string | null {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-    || req.headers.get("x-real-ip")
-    || null;
+  return req.headers.get("cf-connecting-ip")?.trim() || req.headers.get("x-real-ip")?.trim() || null;
 }
 
 // ============ EMAIL TEMPLATES ============

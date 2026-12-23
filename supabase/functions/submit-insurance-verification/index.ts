@@ -142,10 +142,9 @@ Deno.serve(async (req) => {
 
     // ── Capture user agent + IP-hash for fraud detection ─────────
     const userAgent = req.headers.get("user-agent")?.slice(0, 500) ?? null;
-    const clientIp =
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-      req.headers.get("cf-connecting-ip") ??
-      null;
+    // Same rule as _shared/client-ip.ts: Supabase's edge sets these two headers. x-forwarded-for is no
+    // longer read, because it arrives as the caller wrote it and the fraud check would see a made-up address.
+    const clientIp = req.headers.get("cf-connecting-ip")?.trim() || req.headers.get("x-real-ip")?.trim() || null;
     const ipHash = await hashIp(clientIp);
 
     // ── Capture linked_user_id when authenticated ────────────────

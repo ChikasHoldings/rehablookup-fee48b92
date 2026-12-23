@@ -10,6 +10,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2?target=denonext";
 import { z } from "https://esm.sh/zod@3.23.8?target=denonext";
 import { isBotUserAgent } from "../_shared/bot-detection.ts";
+import { clientIp } from "../_shared/client-ip.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -74,9 +75,7 @@ Deno.serve(async (req) => {
     { auth: { persistSession: false } },
   );
 
-  const xf = req.headers.get("x-forwarded-for");
-  const ip = xf ? xf.split(",")[0]?.trim() : null;
-  const ipHash = await hashIp(ip);
+  const ipHash = await hashIp(clientIp(req));
 
   await supabase.from("featured_phone_clicks").insert({
     facility_id: parsed.data.facility_id,
