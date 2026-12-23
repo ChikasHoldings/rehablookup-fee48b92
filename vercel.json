@@ -779,6 +779,21 @@
       "source": "/dual-diagnosis-rehab-near-me",
       "destination": "/dual-diagnosis-near-me",
       "statusCode": 301
+    },
+    {
+      "source": "/center/anza-wellness-and-recovery-san-bernardino-ca-aa6baada",
+      "destination": "/center/anza-wellness-and-recovery-san-bernardino-ca-c05ee3d6",
+      "statusCode": 301
+    },
+    {
+      "source": "/center/the-greenhouse-treatment-center-grand-prairie-tx-e522930b",
+      "destination": "/center/greenhouse-treatment-center-grand-prairie-tx-ea640aef",
+      "statusCode": 301
+    },
+    {
+      "source": "/center/tadiso-inc--pittsburgh-pa-7a095d1f",
+      "destination": "/center/tadiso-incorporated-pittsburgh-pa-ac79c815",
+      "statusCode": 301
     }
   ],
   "buildCommand": "npm run build:vercel",
