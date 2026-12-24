@@ -1,4 +1,4 @@
--- Puts is_email_verified() back exactly as it was before 20261224183000.
+-- Puts is_email_verified() back exactly as it was before 20261224184154.
 CREATE OR REPLACE FUNCTION public.is_email_verified(p_email text)
  RETURNS boolean
  LANGUAGE sql
