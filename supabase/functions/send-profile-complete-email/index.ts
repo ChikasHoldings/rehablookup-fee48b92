@@ -9,6 +9,12 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+const json = (status: number, body: Record<string, unknown>) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+
 function generateCelebrationEmail(
   firstName: string,
   facilityName: string,
@@ -153,6 +159,16 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const resend = new Resend(RESEND_API_KEY);
 
+    // Only someone who can edit the facility may ask for its email, the same
+    // rule the listing editor's own save goes through.
+    const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+    const { data: auth, error: authError } = token
+      ? await supabase.auth.getUser(token)
+      : { data: null, error: null };
+    if (authError || !auth?.user) {
+      return json(401, { error: "Authentication required" });
+    }
+
     const { facilityId } = await req.json();
 
     if (!facilityId) {
@@ -161,6 +177,14 @@ Deno.serve(async (req: Request): Promise<Response> => {
         JSON.stringify({ error: "Missing facilityId" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
+    }
+
+    const { data: canEdit, error: canEditError } = await supabase.rpc("user_can_edit_facility", {
+      _facility_id: facilityId,
+      _user_id: auth.user.id,
+    });
+    if (canEditError || canEdit !== true) {
+      return json(403, { error: "You don't have access to this facility." });
     }
 
     console.log(`[PROFILE-COMPLETE] Processing facility: ${facilityId}`);
@@ -218,12 +242,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const dashboardUrl = "https://rehablookup.com/provider";
 
     const emailHtml = generateCelebrationEmail(
-      profile.first_name || "there",
-      facility.name,
+      escapeHtml(profile.first_name || "there"),
+      escapeHtml(facility.name),
       dashboardUrl
     );
-
-    console.log(`[PROFILE-COMPLETE] Sending email to ${profile.email}`);
 
     const emailResult = await sendEmailWithRetry(supabase, resend, {
       from: "RehabLookup <no-reply@rehablookup.com>",
