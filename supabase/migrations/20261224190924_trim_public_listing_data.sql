@@ -1,4 +1,15 @@
--- Puts the public listing data back exactly as it was before 20261224192000.
+-- Public listing data (2026-12-24): the public views send only what a listing page shows.
+--
+--   1. public_facilities.email is always NULL. No page shows it: the profile page already blanks it. The
+--      get-public-facilities function reads this view, so its answer changes with it.
+--   2. facility_badge_recency is closed to visitors and signed-in accounts. Nothing reads it.
+--   3. facility_verification_state is for the facility's own team and staff. Its one reader is the provider
+--      dashboard's verification card.
+--
+-- Everything else in public_facilities is unchanged. RehabRegistry reads the view through
+-- registry_facility_feed, which has no email column.
+--
+-- Rollback: supabase/rollbacks/20261224190924_trim_public_listing_data.sql
 
 CREATE OR REPLACE VIEW public.public_facilities AS
  SELECT id,
@@ -31,7 +42,8 @@ CREATE OR REPLACE VIEW public.public_facilities AS
     accepts_international_patients,
     created_at,
     updated_at,
-    email,
+    -- Never shown on a listing. The column stays so existing readers keep working.
+    NULL::text AS email,
     user_id IS NOT NULL AS is_claimed,
     has_active_pro(id) AS is_pro,
     has_active_pro(id) AS is_premium_visible,
@@ -80,11 +92,11 @@ CREATE OR REPLACE VIEW public.public_facilities AS
     );
 
 COMMENT ON VIEW public.public_facilities IS
-  'Public facility directory, shared by RehabLookup and RehabRegistry. Hides facilities that are non-approved, suspended, or under an active claim — except from the claimant, who must be able to resume. An active claim hides a facility only once the claimant is proven (verification_status = verified) or RehabLookup staff have marked it under_review; an unproven submission does not. phone/verified/video_url/virtual_tour_url are has_active_pro-masked: phone is a PAID CONTACT FEATURE and is NULL for Free, Featured-only and lapsed listings. is_claimed = user_id IS NOT NULL. Security DEFINER on purpose: the claim subqueries must bypass RLS on facility_claim_requests, and the phone mask must read the raw column in order to hide it.';
+  'Public facility directory, shared by RehabLookup and RehabRegistry. Hides facilities that are non-approved, suspended, or under an active claim — except from the claimant, who must be able to resume. An active claim hides a facility only once the claimant is proven (verification_status = verified) or RehabLookup staff have marked it under_review; an unproven submission does not. phone/verified/video_url/virtual_tour_url are has_active_pro-masked: phone is a PAID CONTACT FEATURE and is NULL for Free, Featured-only and lapsed listings. email is always NULL: listings never show it. is_claimed = user_id IS NOT NULL. Security DEFINER on purpose: the claim subqueries must bypass RLS on facility_claim_requests, and the phone mask must read the raw column in order to hide it.';
 
-GRANT SELECT, REFERENCES, TRIGGER, MAINTAIN ON public.facility_badge_recency TO anon, authenticated;
+REVOKE ALL ON public.facility_badge_recency FROM PUBLIC, anon, authenticated;
 
-DROP POLICY facility_verification_state_team_select ON public.facility_verification_state;
-CREATE POLICY facility_verification_state_select_public ON public.facility_verification_state
-  FOR SELECT TO public
-  USING (public.is_approved_facility(facility_id));
+DROP POLICY facility_verification_state_select_public ON public.facility_verification_state;
+CREATE POLICY facility_verification_state_team_select ON public.facility_verification_state
+  FOR SELECT TO authenticated
+  USING (public.user_can_access_facility(facility_id, (SELECT auth.uid())));
