@@ -323,7 +323,7 @@ export function SingleQuestionFlow({
     }
     setErrors({});
     
-    // Check if email is already verified (within 24h)
+    // Skip the code if this visitor already confirmed the email in this visit
     const alreadyVerified = await checkAndAutoVerifyEmail(formData.email);
     
     if (alreadyVerified) {

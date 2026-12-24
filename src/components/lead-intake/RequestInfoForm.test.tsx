@@ -66,6 +66,7 @@ vi.mock("@/hooks/useZipcodeLookup", () => ({
 }));
 
 import { LeadIntakeForm } from "./LeadIntakeForm";
+import { forgetConfirmedEmails, rememberConfirmedEmail } from "./confirmedEmails";
 
 const FACILITY = {
   id: "5e41c64a-9708-4ca1-b5cd-feb35c96ab50",
@@ -165,8 +166,8 @@ async function advanceToContactStep(user: ReturnType<typeof userEvent.setup>) {
     if (VERIFY_TITLE.test(title)) {
       throw new Error(
         "advanceToContactStep landed on the email-verification step. " +
-          "The test must mock check-email-verified to return verified:true " +
-          "so the flow skips OTP and goes straight to submit."
+          "The test must call rememberConfirmedEmail first so the flow " +
+          "skips the code and goes straight to submit."
       );
     }
 
@@ -216,6 +217,7 @@ async function advanceToContactStep(user: ReturnType<typeof userEvent.setup>) {
 
 beforeEach(() => {
   mockState.invokeMock.mockReset();
+  forgetConfirmedEmails();
   // Default behaviour: not verified, generic success.
   mockState.invokeMock.mockResolvedValue({ data: null, error: null });
 });
@@ -286,12 +288,10 @@ describe("Request Information form — consent notice", () => {
 // --------------------------------------------------------------------------
 describe("Request Information form — email notification trigger", () => {
   it("invokes submit-qualified-lead with the seeker payload after the contact step is filled", async () => {
-    // Stub: address is already verified (returning user), so the form
-    // skips the OTP step and submits straight from the contact panel.
+    // This visitor already confirmed the address, so the form skips the
+    // code step and submits straight from the contact panel.
+    rememberConfirmedEmail("test.seeker@example.com");
     mockState.invokeMock.mockImplementation(async (fnName: string) => {
-      if (fnName === "check-email-verified") {
-        return { data: { verified: true }, error: null };
-      }
       if (fnName === "submit-qualified-lead") {
         return { data: { success: true, leadId: "test-lead-id" }, error: null };
       }
@@ -325,14 +325,6 @@ describe("Request Information form — email notification trigger", () => {
     // Submit.
     const submitBtn = screen.getByRole("button", { name: /^submit$/i });
     await user.click(submitBtn);
-
-    // Assert: the email-verification check ran first.
-    await waitFor(() => {
-      const verifyCalls = mockState.invokeMock.mock.calls.filter(
-        (c) => c[0] === "check-email-verified"
-      );
-      expect(verifyCalls.length).toBeGreaterThan(0);
-    });
 
     // Assert: submit-qualified-lead was called — this is the function that
     // server-side dispatches BOTH the seeker-confirmation email and the
@@ -385,11 +377,9 @@ describe("Request Information form — submit-qualified-lead payload contract", 
    * was sent to `submit-qualified-lead`.
    */
   async function runFormAndCapturePayload(): Promise<Record<string, unknown>> {
-    // Stub: address verified, lead accepted.
+    // Address already confirmed in this visit, lead accepted.
+    rememberConfirmedEmail(SEEKER.email);
     mockState.invokeMock.mockImplementation(async (fnName: string) => {
-      if (fnName === "check-email-verified") {
-        return { data: { verified: true }, error: null };
-      }
       if (fnName === "submit-qualified-lead") {
         return { data: { success: true, leadId: "contract-test-id" }, error: null };
       }

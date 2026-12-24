@@ -6,6 +6,7 @@ import { LeadIntakeFormData, initialLeadIntakeFormData, TOTAL_STEPS } from "./ty
 import { analytics } from "@/lib/analytics";
 import { useAuthReady } from "@/hooks/useAuthReady";
 import { extractErrorMessage } from "@/lib/extractErrorMessage";
+import { isEmailConfirmedHere, rememberConfirmedEmail } from "./confirmedEmails";
 
 const STORAGE_KEY = "lead_intake_form_data";
 const STORAGE_EXPIRY_MS = 30 * 60 * 1000; // 30 minutes
@@ -132,23 +133,6 @@ export function useLeadIntakeForm(options: UseLeadIntakeFormOptions = {}) {
   // Tracking refs
   const hasTrackedPageView = useRef(false);
   const stepViewsTracked = useRef<Set<number>>(new Set());
-  
-  // Check if email is already verified (within 24h)
-  const checkEmailAlreadyVerified = async (email: string): Promise<boolean> => {
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return false;
-    
-    try {
-      const { data, error } = await supabase.functions.invoke("check-email-verified", {
-        body: { email: email.toLowerCase().trim() },
-      });
-      
-      if (error) throw error;
-      return data?.verified === true;
-    } catch (error) {
-      console.error("Error checking email verification:", error);
-      return false;
-    }
-  };
   
   // Load saved form data from localStorage (non-PII fields only)
   useEffect(() => {
@@ -294,12 +278,9 @@ export function useLeadIntakeForm(options: UseLeadIntakeFormOptions = {}) {
     }
   }, [currentStep]);
   
-  // Function to check and auto-verify email (exposed for component use)
+  // Skip the code when this visitor already confirmed the email in this visit
   const checkAndAutoVerifyEmail = async (email: string): Promise<boolean> => {
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return false;
-    
-    const verified = await checkEmailAlreadyVerified(email);
-    if (verified) {
+    if (isEmailConfirmedHere(email)) {
       setIsEmailVerified(true);
       setCodeSent(true);
       return true;
@@ -371,6 +352,7 @@ export function useLeadIntakeForm(options: UseLeadIntakeFormOptions = {}) {
       if (data?.error) throw new Error(extractErrorMessage(data, "Invalid code"));
       
       setIsEmailVerified(true);
+      rememberConfirmedEmail(formData.email);
       
       toast({
         title: "Email verified",
