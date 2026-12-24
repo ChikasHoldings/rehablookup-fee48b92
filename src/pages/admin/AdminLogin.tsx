@@ -77,26 +77,24 @@ export default function AdminLogin() {
     const checkExistingSession = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (session?.user) {
-        const { data: isAdmin } = await supabase.rpc("has_role", {
-          _user_id: session.user.id,
-          _role: "admin",
-        });
+        // has_role() is false for a suspended account, so its status is read separately.
+        const [{ data: isAdmin }, { data: profile }] = await Promise.all([
+          supabase.rpc("has_role", { _user_id: session.user.id, _role: "admin" }),
+          supabase
+            .from("admin_user_profiles")
+            .select("status")
+            .eq("user_id", session.user.id)
+            .maybeSingle(),
+        ]);
+
+        if (profile?.status === "suspended") {
+          await supabase.auth.signOut();
+          setIsSuspended(true);
+          return;
+        }
 
         if (isAdmin) {
-          const [{ data: profile }, { data: factorsData }] = await Promise.all([
-            supabase
-              .from("admin_user_profiles")
-              .select("status")
-              .eq("user_id", session.user.id)
-              .maybeSingle(),
-            supabase.auth.mfa.listFactors(),
-          ]);
-
-          if (profile?.status === "suspended") {
-            await supabase.auth.signOut();
-            setIsSuspended(true);
-            return;
-          }
+          const { data: factorsData } = await supabase.auth.mfa.listFactors();
 
           const hasVerifiedTotp = factorsData?.totp?.some((f) => f.status === "verified") ?? false;
 
