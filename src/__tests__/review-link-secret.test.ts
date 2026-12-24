@@ -83,7 +83,7 @@ describe.each([
 });
 
 describe("the database side", () => {
-  const sql = readFileSync("supabase/migrations/20261224173000_separate_review_link_secret.sql", "utf8").replace(/^\s*--.*$/gm, "");
+  const sql = readFileSync("supabase/migrations/20261224171204_separate_review_link_secret.sql", "utf8").replace(/^\s*--.*$/gm, "");
 
   it("keeps the secrets, and the way to make one, for the server", () => {
     expect(sql).toContain("ALTER TABLE public.review_request_tokens ENABLE ROW LEVEL SECURITY;");

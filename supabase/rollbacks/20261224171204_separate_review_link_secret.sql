@@ -1,4 +1,4 @@
--- Puts review invitations back exactly as they were before 20261224173000.
+-- Puts review invitations back exactly as they were before 20261224171204.
 -- Invitation links sent since then stop working, and the old server functions must be released again.
 
 CREATE OR REPLACE FUNCTION public.get_review_request_by_token(p_request_id uuid)

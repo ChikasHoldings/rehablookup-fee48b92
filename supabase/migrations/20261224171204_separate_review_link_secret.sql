@@ -16,7 +16,7 @@
 -- review_requests and facility_reviews were both empty when this was written, so no link in
 -- anyone's inbox stops working.
 --
--- Rollback: supabase/rollbacks/20261224173000_separate_review_link_secret.sql
+-- Rollback: supabase/rollbacks/20261224171204_separate_review_link_secret.sql
 
 CREATE TABLE public.review_request_tokens (
   token_hash bytea PRIMARY KEY,
