@@ -1,75 +1,5 @@
--- Imports (2026-12-24): a new listing's type comes from the survey, and an import is never saved as verified.
---
--- Why
---   promote_eligible_clusters() and promote_quality_two_source_clusters() turn staged directory
---   records into listings. Both set facility_type from the facility's name, and gave every name
---   without a keyword 'Outpatient Program', even where the survey reports only overnight care.
---   20261223173000 corrected the 334 listings that came out wrong; this corrects the cause.
---   Both also saved the new listing as verified. The rule on facilities.verified (since
---   20260720000000) refuses that for an unclaimed import, so today every import stops with an error.
---
--- What
---   1. imported_facility_type(cluster, name): a keyword in the name gives the type, as before.
---      Where there is none, the survey's Service Setting answers decide, by the rule of
---      20261223173000: overnight care and no outpatient care or partial hospitalization gives
---      'Residential Treatment Center', or 'Detox Center' where residential detox is the only stay.
---      Everything else stays 'Outpatient Program'.
---   2. Both functions use it, and save the listing with verified = false. Nothing else in them
---      changes. New listings still start as 'pending', for staff to approve.
---
--- Not changed
---   No listing is touched, and nothing is imported. Neither function runs on a schedule and no site
---   code calls them. A survey that reports only hospital inpatient care still gives
---   'Outpatient Program', because the type list has no hospital type; that is the owner's decision.
---
--- Rollback: supabase/rollbacks/20261224174000_set_import_type_from_survey.sql
-
-CREATE FUNCTION public.imported_facility_type(p_cluster_id uuid, p_name text)
- RETURNS text
- LANGUAGE plpgsql
- STABLE
- SET search_path TO 'public', 'pg_temp'
-AS $function$
-DECLARE
-  v_type text;
-  v_settings text;
-BEGIN
-  v_type := CASE
-    WHEN p_name ~* '\m(telehealth|virtual|online|remote|tele.med)\M' THEN 'Telehealth/Virtual'
-    WHEN p_name ~* '\mdetox\M'                                       THEN 'Detox Center'
-    WHEN p_name ~* '\m(residential|rtc|inpatient)\M'                 THEN 'Residential Treatment Center'
-    WHEN p_name ~* '\msober living\M'                                THEN 'Sober Living'
-    WHEN p_name ~* '\mluxury\M'                                      THEN 'Luxury Rehab'
-    WHEN p_name ~* '\m(php|partial hospitalization)\M'               THEN 'Partial Hospitalization (PHP)'
-    WHEN p_name ~* '\m(iop|intensive outpatient)\M'                  THEN 'Intensive Outpatient (IOP)'
-    WHEN p_name ~* '\mdual diagnosis\M'                              THEN 'Dual Diagnosis'
-    ELSE 'Outpatient Program'
-  END;
-
-  IF v_type <> 'Outpatient Program' OR p_name ~* 'outpatient' THEN
-    RETURN v_type;
-  END IF;
-
-  -- a facility merged from several survey records reports the settings of all of them
-  SELECT string_agg(e ->> 'f3', '; ') INTO v_settings
-    FROM public.staged_samhsa st
-   CROSS JOIN LATERAL jsonb_array_elements(st.services) AS e
-   WHERE st.cluster_id = p_cluster_id
-     AND (e ->> 'f1') = 'Service Setting';
-
-  IF v_settings ~* 'residential' AND v_settings !~* 'outpatient|partial hospitalization' THEN
-    IF v_settings ~* 'long-term residential|short-term residential'
-       OR v_settings !~* 'residential detoxification' THEN
-      RETURN 'Residential Treatment Center';
-    END IF;
-    RETURN 'Detox Center';
-  END IF;
-
-  RETURN v_type;
-END;
-$function$;
-REVOKE EXECUTE ON FUNCTION public.imported_facility_type(uuid, text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.imported_facility_type(uuid, text) TO service_role;
+-- Puts both import functions back exactly as they were before 20261224173852: the type is guessed from the
+-- name alone, and every import stops with an error because it is saved as verified.
 
 CREATE OR REPLACE FUNCTION public.promote_eligible_clusters(p_dry_run boolean DEFAULT true)
  RETURNS TABLE(action text, out_cluster_id uuid, out_facility_name text, out_city text, out_state text, out_phone text, out_source_count integer, out_existing_facility_id uuid, out_generated_slug text)
@@ -132,7 +62,17 @@ BEGIN
       CONTINUE;
     END IF;
 
-    v_facility_type := public.imported_facility_type(c.id, v_name);
+    v_facility_type := CASE
+      WHEN v_name ~* '\m(telehealth|virtual|online|remote|tele.med)\M' THEN 'Telehealth/Virtual'
+      WHEN v_name ~* '\mdetox\M'                                       THEN 'Detox Center'
+      WHEN v_name ~* '\m(residential|rtc|inpatient)\M'                 THEN 'Residential Treatment Center'
+      WHEN v_name ~* '\msober living\M'                                THEN 'Sober Living'
+      WHEN v_name ~* '\mluxury\M'                                      THEN 'Luxury Rehab'
+      WHEN v_name ~* '\m(php|partial hospitalization)\M'               THEN 'Partial Hospitalization (PHP)'
+      WHEN v_name ~* '\m(iop|intensive outpatient)\M'                  THEN 'Intensive Outpatient (IOP)'
+      WHEN v_name ~* '\mdual diagnosis\M'                              THEN 'Dual Diagnosis'
+      ELSE 'Outpatient Program'
+    END;
 
     v_slug := lower(regexp_replace(v_name, '[^a-zA-Z0-9]+', '-', 'g'))
            || '-' || lower(regexp_replace(c.winning_city, '[^a-zA-Z0-9]+', '-', 'g'))
@@ -151,7 +91,7 @@ BEGIN
       VALUES (
         v_name, v_facility_type, c.winning_phone, c.winning_website,
         c.winning_street, c.winning_city, c.winning_state, c.winning_zip,
-        'pending', 'samhsa_import', v_slug, false
+        'pending', 'samhsa_import', v_slug, true
       )
       RETURNING id INTO v_facility_id;
 
@@ -248,7 +188,17 @@ BEGIN
       CONTINUE;
     END IF;
 
-    v_facility_type := public.imported_facility_type(c.id, v_name);
+    v_facility_type := CASE
+      WHEN v_name ~* '\m(telehealth|virtual|online|remote|tele.med)\M' THEN 'Telehealth/Virtual'
+      WHEN v_name ~* '\mdetox\M'                                       THEN 'Detox Center'
+      WHEN v_name ~* '\m(residential|rtc|inpatient)\M'                 THEN 'Residential Treatment Center'
+      WHEN v_name ~* '\msober living\M'                                THEN 'Sober Living'
+      WHEN v_name ~* '\mluxury\M'                                      THEN 'Luxury Rehab'
+      WHEN v_name ~* '\m(php|partial hospitalization)\M'               THEN 'Partial Hospitalization (PHP)'
+      WHEN v_name ~* '\m(iop|intensive outpatient)\M'                  THEN 'Intensive Outpatient (IOP)'
+      WHEN v_name ~* '\mdual diagnosis\M'                              THEN 'Dual Diagnosis'
+      ELSE 'Outpatient Program'
+    END;
 
     v_slug := lower(regexp_replace(v_name, '[^a-zA-Z0-9]+', '-', 'g'))
            || '-' || lower(regexp_replace(c.winning_city, '[^a-zA-Z0-9]+', '-', 'g'))
@@ -267,7 +217,7 @@ BEGIN
       VALUES (
         v_name, v_facility_type, c.winning_phone, c.winning_website,
         c.winning_street, c.winning_city, c.winning_state, c.winning_zip,
-        'pending', 'samhsa_import', v_slug, false,
+        'pending', 'samhsa_import', v_slug, true,
         '2-SOURCE-TIER: ' || v_sources
       )
       RETURNING id INTO v_facility_id;
@@ -282,3 +232,5 @@ BEGIN
   END LOOP;
 END;
 $function$;
+
+DROP FUNCTION public.imported_facility_type(uuid, text);

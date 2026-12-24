@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const sql = readFileSync("supabase/migrations/20261224174000_set_import_type_from_survey.sql", "utf8").replace(/^\s*--.*$/gm, "");
+const sql = readFileSync("supabase/migrations/20261224173852_set_import_type_from_survey.sql", "utf8").replace(/^\s*--.*$/gm, "");
 const part = (name: string) => {
   const from = sql.indexOf(`FUNCTION public.${name}(`);
   expect(from).toBeGreaterThan(-1);
