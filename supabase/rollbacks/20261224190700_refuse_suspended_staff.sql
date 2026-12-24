@@ -1,4 +1,4 @@
--- Puts the staff checks back exactly as they were before 20261224190000.
+-- Puts the staff checks back exactly as they were before 20261224190700.
 CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role app_role)
  RETURNS boolean
  LANGUAGE sql

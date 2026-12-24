@@ -1,4 +1,4 @@
--- Puts the staff profile update rule back exactly as it was before 20261224191000. Staff can't save their own
+-- Puts the staff profile update rule back exactly as it was before 20261224190719. Staff can't save their own
 -- profile while it is in place.
 
 ALTER POLICY admin_user_profiles_update_consolidated ON public.admin_user_profiles

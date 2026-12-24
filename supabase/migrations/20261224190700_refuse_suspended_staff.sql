@@ -8,7 +8,7 @@
 -- registry_closing_blockers() read user_roles as the owner, so a suspended staff account still counts
 -- as staff there and can't be removed by mistake.
 --
--- Rollback: supabase/rollbacks/20261224190000_refuse_suspended_staff.sql
+-- Rollback: supabase/rollbacks/20261224190700_refuse_suspended_staff.sql
 
 CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role app_role)
  RETURNS boolean

@@ -6,7 +6,7 @@
 -- login marker. The comparison moves into a function. The protected fields are the same 11 as before,
 -- and a suspended person can't change their own profile.
 --
--- Rollback: supabase/rollbacks/20261224191000_allow_own_staff_profile_updates.sql
+-- Rollback: supabase/rollbacks/20261224190719_allow_own_staff_profile_updates.sql
 
 -- STABLE matters: the function has to read the row as it was before the update.
 CREATE OR REPLACE FUNCTION public.admin_profile_protected_fields_unchanged(_new public.admin_user_profiles)
