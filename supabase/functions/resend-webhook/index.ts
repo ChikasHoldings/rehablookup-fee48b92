@@ -160,6 +160,7 @@ async function resolveEmailType(
 }
 
 import { initSentry, withSentry, captureEdgeException } from "../_shared/sentry.ts";
+import { isOwnSender } from "./own-sender.ts";
 initSentry({ functionSlug: "resend-webhook" });
 
 Deno.serve(withSentry("resend-webhook", async (req) => {
@@ -201,7 +202,7 @@ Deno.serve(withSentry("resend-webhook", async (req) => {
       );
     }
 
-    let payload: { type?: string; data?: { email_id?: string; to?: string[]; email?: string } };
+    let payload: { type?: string; data?: { email_id?: string; from?: string; to?: string[]; email?: string } };
     try {
       payload = JSON.parse(rawBody);
     } catch {
@@ -215,6 +216,12 @@ Deno.serve(withSentry("resend-webhook", async (req) => {
     const emailId: string | undefined = payload.data?.email_id;
     const recipientEmail: string =
       payload.data?.to?.[0] || payload.data?.email || "";
+
+    if (!isOwnSender(payload.data?.from)) {
+      return new Response(JSON.stringify({ received: true, ignored: true }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     logStep("Payload parsed", { type: rawEventType, email_id: emailId });
 
@@ -321,9 +328,9 @@ Deno.serve(withSentry("resend-webhook", async (req) => {
         );
       if (suppressErr) {
         // Don't fail the webhook — Resend will retry forever otherwise.
-        logStep("Suppression upsert failed (non-fatal)", { error: suppressErr.message, normalized });
+        logStep("Suppression upsert failed (non-fatal)", { error: suppressErr.message, emailId });
       } else {
-        logStep("Recipient suppressed", { normalized, reason: suppressionReason });
+        logStep("Recipient suppressed", { emailId, reason: suppressionReason });
       }
     }
 
@@ -367,7 +374,7 @@ Deno.serve(withSentry("resend-webhook", async (req) => {
           eventType,
         });
       } else {
-        logStep("Failure logged", { emailId, eventType, recipientEmail });
+        logStep("Failure logged", { emailId, eventType });
       }
     }
 
