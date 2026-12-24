@@ -54,7 +54,7 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.lookup-ip-location]
-verify_jwt = false
+verify_jwt = true
 
 [functions.sitemap-facilities]
 verify_jwt = false
