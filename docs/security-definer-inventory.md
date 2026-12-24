@@ -115,7 +115,6 @@ Intentionally callable by anonymous and authenticated users. These serve unauthe
 
 | Function | Reason for public access |
 |----------|-------------------------|
-| `assess_login_risk` | Pre-auth risk check |
 | `check_rate_limit` | Rate limiting for public endpoints |
 | `get_concierge_availability` | Public availability display |
 | `get_inquiry_advisor_public_info` | Public advisor profiles |
@@ -176,7 +175,7 @@ Correct fix: `REVOKE EXECUTE FROM PUBLIC` on all non-PUBLIC-bucket functions. Al
 
 ### Remaining lints (67) — all accepted
 
-**Anon (10):** All PUBLIC bucket — `assess_login_risk`, `check_rate_limit`, `get_concierge_availability`, `get_inquiry_advisor_public_info`, `get_placement_availability`, `get_public_facility_data`, `has_active_pro`, `is_approved_facility`, `is_email_verified`, `is_identifier_blocked`. These serve unauthenticated public pages and cannot be restricted.
+**Anon (10):** All PUBLIC bucket — `assess_login_risk` (closed by migration 20261224162626: service role only), `check_rate_limit`, `get_concierge_availability`, `get_inquiry_advisor_public_info`, `get_placement_availability`, `get_public_facility_data`, `has_active_pro`, `is_approved_facility`, `is_email_verified`, `is_identifier_blocked`. These serve unauthenticated public pages and cannot be restricted.
 
 **Authenticated (57):** All in categories where `authenticated` access is required:
 - **PUBLIC bucket (10):** Same functions as above — also lint for `authenticated` since authenticated inherits PUBLIC grants.
