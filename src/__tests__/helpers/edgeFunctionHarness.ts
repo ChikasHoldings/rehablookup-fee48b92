@@ -236,11 +236,13 @@ export interface LoadEdgeHandlerResult {
  * Loads an edge function's real handler with stubbed dependencies.
  *
  * @param relPath repo-relative path, e.g. "supabase/functions/x/index.ts"
+ * @param onFetch answers the function's own network calls; without it, any call throws
  */
 export async function loadEdgeHandler(
   relPath: string,
   supabaseOptions: SupabaseStubOptions = {},
   resendOptions: ResendStubOptions = {},
+  onFetch?: (url: string) => Response,
 ): Promise<LoadEdgeHandlerResult> {
   const { transformWithEsbuild } = await import("vite");
   // The function and the shared files it imports, each transpiled once.
@@ -288,7 +290,8 @@ export async function loadEdgeHandler(
   const consoleStub = { log: record, warn: record, error: record, info: record, debug: record };
 
   // No network: any stray fetch is a test failure, not a silent live call.
-  const fetchStub = async () => {
+  const fetchStub = async (url: unknown) => {
+    if (onFetch) return onFetch(String(url));
     throw new Error("edge harness: unexpected network fetch");
   };
 

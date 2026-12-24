@@ -56,7 +56,6 @@ const ANON_NAMES = new Set([
   "submit-marketing-lead",
   "submit-page-issue-report",
   "provider-interest-submit",
-  "lookup-ip-location",
   "sitemap-facilities",
   "prerender-for-bots",
   "detect-and-prerender",
