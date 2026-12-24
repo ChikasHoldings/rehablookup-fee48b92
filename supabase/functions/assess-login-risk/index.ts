@@ -12,14 +12,22 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { userId, deviceTokenHash, browser, os } = await req.json();
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
+    // People can only ask about their own account: the id comes from the verified session, and a
+    // userId in the body is ignored.
+    const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '').trim();
+    const userId = token ? (await supabase.auth.getUser(token)).data?.user?.id : undefined;
     if (!userId) {
       return new Response(
-        JSON.stringify({ error: 'userId is required' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: 'Sign in required' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
+
+    const { deviceTokenHash, browser, os } = await req.json();
 
     // Extract client IP
     const forwardedFor = req.headers.get('x-forwarded-for');
@@ -29,10 +37,6 @@ Deno.serve(async (req) => {
     if (cfConnectingIp) clientIp = cfConnectingIp;
     else if (forwardedFor) clientIp = forwardedFor.split(',')[0].trim();
     else if (realIp) clientIp = realIp;
-
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Rate limiting: max 30 login risk assessments per user per 10 minutes
     const rateLimitResult = await checkRateLimit(supabase, {

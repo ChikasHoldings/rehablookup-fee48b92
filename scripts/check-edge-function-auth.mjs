@@ -82,6 +82,8 @@ const ANON_NAMES = new Set([
   "initiate-claim-sms-verification",
   "confirm-claim-verification-code",
   "match-concierge-intake",
+  // assess-login-risk — answers only about the signed-in caller (in-body
+  // auth.getUser). Anon callers get 401.
   "assess-login-risk",
   "log-login-attempt",
   "log-activity",

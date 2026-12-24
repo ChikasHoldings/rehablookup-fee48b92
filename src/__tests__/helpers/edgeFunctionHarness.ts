@@ -52,6 +52,8 @@ export interface SupabaseStubOptions {
   onInsert?: (table: string, payload: unknown) => { data?: unknown; error?: unknown };
   /** Resolver for `.rpc(name, args)`. */
   onRpc?: (name: string, args: unknown) => { data?: unknown; error?: unknown };
+  /** Resolver for `supabase.auth.getUser(token)`. Nobody is signed in unless a test says so. */
+  onGetUser?: (token: string | undefined) => { id: string } | null;
   /** Resolver for `supabase.functions.invoke(name, opts)`. */
   onInvoke?: (name: string, opts: unknown) => { data?: unknown; error?: unknown };
 }
@@ -160,6 +162,12 @@ export function createSupabaseStub(options: SupabaseStubOptions = {}): SupabaseS
       const res = options.onRpc?.(name, args) ?? {};
       return { data: res.data ?? null, error: res.error ?? null };
     },
+    auth: {
+      getUser: async (token?: string) => {
+        const user = options.onGetUser?.(token) ?? null;
+        return { data: { user }, error: user ? null : { message: "invalid JWT" } };
+      },
+    },
     functions: {
       invoke: async (name: string, opts: unknown) => {
         calls.push({ kind: "invoke", target: name, payload: opts });
@@ -234,15 +242,23 @@ export async function loadEdgeHandler(
   supabaseOptions: SupabaseStubOptions = {},
   resendOptions: ResendStubOptions = {},
 ): Promise<LoadEdgeHandlerResult> {
-  const raw = readFileSync(resolve(REPO_ROOT, relPath), "utf8");
-  const stripped = stripRemoteImports(raw);
-
   const { transformWithEsbuild } = await import("vite");
-  const { code } = await transformWithEsbuild(stripped, "edge-function.ts", {
-    loader: "ts",
-    format: "cjs",
-    target: "es2022",
-  });
+  // The function and the shared files it imports, each transpiled once.
+  const compiled = new Map<string, string>();
+  const compile = async (file: string): Promise<void> => {
+    if (compiled.has(file)) return;
+    const { code } = await transformWithEsbuild(
+      stripRemoteImports(readFileSync(file, "utf8")),
+      "edge-function.ts",
+      { loader: "ts", format: "cjs", target: "es2022" },
+    );
+    compiled.set(file, code);
+    for (const [, spec] of code.matchAll(/require\("(\.[^"]+\.ts)"\)/g)) {
+      await compile(resolve(dirname(file), spec));
+    }
+  };
+  const entry = resolve(REPO_ROOT, relPath);
+  await compile(entry);
 
   const supabase = createSupabaseStub(supabaseOptions);
   const { ResendStub, sent } = createResendStub(resendOptions);
@@ -275,31 +291,42 @@ export async function loadEdgeHandler(
     throw new Error("edge harness: unexpected network fetch");
   };
 
-  const moduleObj = { exports: {} as Record<string, unknown> };
-  const factory = new Function(
-    "module",
-    "exports",
-    "require",
-    "createClient",
-    "Resend",
-    "Deno",
-    "console",
-    "fetch",
-    code,
-  );
-
-  factory(
-    moduleObj,
-    moduleObj.exports,
-    () => {
-      throw new Error("edge harness: unexpected require()");
-    },
-    () => supabase.client,
-    ResendStub,
-    denoStub,
-    consoleStub,
-    fetchStub,
-  );
+  const loaded = new Map<string, { exports: Record<string, unknown> }>();
+  const run = (file: string): Record<string, unknown> => {
+    const existing = loaded.get(file);
+    if (existing) return existing.exports;
+    const moduleObj = { exports: {} as Record<string, unknown> };
+    loaded.set(file, moduleObj);
+    const factory = new Function(
+      "module",
+      "exports",
+      "require",
+      "createClient",
+      "Resend",
+      "Deno",
+      "console",
+      "fetch",
+      compiled.get(file)!,
+    );
+    factory(
+      moduleObj,
+      moduleObj.exports,
+      (spec: string) => {
+        const target = resolve(dirname(file), spec);
+        if (!spec.startsWith(".") || !compiled.has(target)) {
+          throw new Error(`edge harness: unexpected require(${spec})`);
+        }
+        return run(target);
+      },
+      () => supabase.client,
+      ResendStub,
+      denoStub,
+      consoleStub,
+      fetchStub,
+    );
+    return moduleObj.exports;
+  };
+  run(entry);
 
   if (!captured) {
     throw new Error(`edge harness: ${relPath} never called Deno.serve`);
