@@ -92,22 +92,21 @@ describe("no function or database rule reads x-forwarded-for for a limit", () =>
     .map((f) => relative(root, f).replace(/\\/g, "/"))
     .sort();
 
-  // These three read a header the edge sets first and fall back to x-forwarded-for only when it is
+  // These two read a header the edge sets first and fall back to x-forwarded-for only when it is
   // missing, which does not happen on Supabase. They were left as they are.
   const TRUSTED_FIRST: Record<string, RegExp> = {
     "supabase/functions/assess-login-risk/index.ts": /if \(cfConnectingIp\)[\s\S]*else if \(forwardedFor\)/,
     "supabase/functions/log-analytics-event/index.ts": /get\("x-real-ip"\) \|\|[\s\S]*get\("x-forwarded-for"\)/,
-    "supabase/functions/log-login-attempt/index.ts": /if \(cfConnectingIp\)[\s\S]*else if \(forwardedFor\)/,
   };
 
-  it("only the three functions that read a trusted header first mention it", () => {
+  it("only the two functions that read a trusted header first mention it", () => {
     expect(readers).toEqual(Object.keys(TRUSTED_FIRST).sort());
     for (const [file, order] of Object.entries(TRUSTED_FIRST)) expect(code(resolve(root, file)), file).toMatch(order);
   });
 
   it("the shared limiter and every caller go through clientIp", () => {
     expect(code(resolve(root, "supabase/functions/_shared/rate-limit.ts"))).toContain("clientIp(req)");
-    for (const fn of ["log-phone-click", "log-strip-impression", "get-featured-rotation", "submit-marketing-lead"]) {
+    for (const fn of ["log-phone-click", "log-strip-impression", "get-featured-rotation", "submit-marketing-lead", "log-login-attempt"]) {
       expect(code(resolve(root, `supabase/functions/${fn}/index.ts`)), fn).toContain("../_shared/client-ip.ts");
     }
   });
