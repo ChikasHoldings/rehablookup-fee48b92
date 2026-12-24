@@ -73,7 +73,7 @@ describe("the server side", () => {
   });
 
   it("answers a signed-in person about their own email only, and visitors not at all", () => {
-    const sql = readFileSync("supabase/migrations/20261224183000_scope_email_confirmation_answer.sql", "utf8");
+    const sql = readFileSync("supabase/migrations/20261224184154_scope_email_confirmation_answer.sql", "utf8");
     expect(sql).toContain("auth.role() IS DISTINCT FROM 'authenticated' OR LOWER(p_email) = LOWER(auth.jwt() ->> 'email')");
     expect(sql).toContain("REVOKE ALL ON FUNCTION public.is_email_verified(text) FROM PUBLIC, anon;");
   });

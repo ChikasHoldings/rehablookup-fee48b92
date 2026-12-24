@@ -15,6 +15,10 @@ const DEFAULT_OG_IMAGE = 'https://rehablookup.com/og-image.jpg';
 const SEARCH_CRAWLER_UA =
   /(googlebot|bingbot|yandex|duckduckbot|baiduspider|slurp|applebot|petalbot|sogou|exabot|gptbot|chatgpt-user|oai-searchbot|claudebot|perplexitybot|google-inspectiontool|adsbot-google|mediapartners-google|bytespider|googleother)/i;
 
+// The same list as SOCIAL_CRAWLER_UA in middleware.ts, which sends these here for new articles.
+const SOCIAL_CRAWLER_UA =
+  /(facebookexternalhit|facebot|twitterbot|linkedinbot|pinterest|slackbot|telegrambot|whatsapp|discordbot|embedly|quora link preview|redditbot|tumblr|vkshare|skypeuripreview|nuzzel|bitlybot|flipboard|outbrain|iframely)/i;
+
 function escHtml(str: string): string {
   return str
     .replace(/&/g, '&amp;')
@@ -116,6 +120,12 @@ Deno.serve(async (req) => {
   // Search crawlers must NOT receive the redirect — it causes a loop.
   const userAgent = req.headers.get('user-agent') || '';
   const isSearchCrawler = SEARCH_CRAWLER_UA.test(userAgent);
+
+  // Share buttons used to link here, and those posts are still out there. Supabase sends this page's
+  // HTML as plain text, so a visitor would read its code. Send visitors straight to the article.
+  if (!isSearchCrawler && !SOCIAL_CRAWLER_UA.test(userAgent)) {
+    return new Response(null, { status: 302, headers: { ...corsHeaders, Location: new URL(canonicalUrl).href } });
+  }
 
   // Initialize Supabase client for DB lookups
   const supabaseUrl = Deno.env.get('SUPABASE_URL')!;

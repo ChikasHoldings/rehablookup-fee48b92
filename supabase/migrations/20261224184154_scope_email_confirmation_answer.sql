@@ -5,7 +5,7 @@
 --   * The review form, for the signed-in person's own email. Same answer as before.
 -- Nothing else calls it: no policy, view or other function, and no page for visitors who aren't signed in.
 --
--- Rollback: supabase/rollbacks/20261224183000_scope_email_confirmation_answer.sql
+-- Rollback: supabase/rollbacks/20261224184154_scope_email_confirmation_answer.sql
 
 CREATE OR REPLACE FUNCTION public.is_email_verified(p_email text)
  RETURNS boolean
