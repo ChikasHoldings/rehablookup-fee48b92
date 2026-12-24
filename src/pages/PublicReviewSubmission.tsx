@@ -49,8 +49,8 @@ type TokenPayload =
   | null;
 
 /**
- * /review/:id — public, tokenless landing page for the review-request
- * link emailed by send-review-request. UUID in the URL is the token;
+ * /review/:id — public, login-free landing page for the review-request
+ * link emailed by send-review-request. UUID in the URL is the link secret;
  * server-side gating (get_review_request_by_token) verifies the
  * request exists, hasn't expired, hasn't already been used, and
  * points to an approved facility. No auth required.

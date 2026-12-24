@@ -9,7 +9,8 @@
  *      ownership + rate-limit + dedupe). Returns the request id —
  *      duplicate requests reuse the existing row.
  *   3. Looks up the facility name/slug for the email body.
- *   4. Sends an HTML email via the shared resilient sender (retries
+ *   4. Issues the link's secret (issue_review_request_token) and sends
+ *      an HTML email via the shared resilient sender (retries
  *      + suppressed-emails + email_tracking_events ledger).
  *   5. Calls mark_review_request_sent via the service-role client
  *      so sent_at + resend_id land on the row.
@@ -220,7 +221,17 @@ Deno.serve(async (req) => {
       [profileRes.data?.first_name, profileRes.data?.last_name].filter(Boolean).join(" ").trim() ||
       "The admissions team";
 
-    const reviewUrl = `https://rehablookup.com/review/${requestPayload.request_id}`;
+    // The link carries its own secret, which goes to the recipient only. It is never returned to the
+    // sender or logged: the sender can see the request id in their history list.
+    const { data: linkToken, error: tokenError } = await adminClient.rpc(
+      "issue_review_request_token",
+      { p_request_id: requestPayload.request_id },
+    );
+    if (tokenError || !linkToken) {
+      console.error("[send-review-request] issue_review_request_token failed:", tokenError);
+      return json({ error: "Could not create the review link" }, 500);
+    }
+    const reviewUrl = `https://rehablookup.com/review/${linkToken}`;
     const recipientFirstName = recipientName.split(/\s+/)[0] || "there";
     const { subject, html, text } = buildEmail({
       facilityName: facility.name,
@@ -302,7 +313,6 @@ Deno.serve(async (req) => {
       ok: true,
       email_sent: true,
       request_id: requestPayload.request_id,
-      review_url: reviewUrl,
     });
   } catch (err) {
     console.error("[send-review-request] Unexpected:", err);

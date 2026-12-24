@@ -169,7 +169,17 @@ Deno.serve(async (req) => {
           continue;
         }
 
-        const reviewUrl = `${baseUrl}/review/${r.request_id}`;
+        // The link carries its own secret, not the request id, which the facility can see.
+        const { data: linkToken, error: tokenErr } = await svc.rpc("issue_review_request_token", {
+          p_request_id: r.request_id,
+        });
+        if (tokenErr || !linkToken) {
+          log("ERROR", "issue link failed", { inquiryId: row.id, error: tokenErr?.message });
+          stats.errors++;
+          continue;
+        }
+
+        const reviewUrl = `${baseUrl}/review/${linkToken}`;
         const firstName = (r.recipient_name || "there").split(/\s+/)[0] || "there";
         const { subject, html } = buildEmail({
           facilityName: r.facility_name,

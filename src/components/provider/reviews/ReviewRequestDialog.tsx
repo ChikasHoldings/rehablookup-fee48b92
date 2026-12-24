@@ -94,7 +94,7 @@ export function ReviewRequestDialog({
       });
       if (error) throw new Error(error.message || "Failed to send review request");
       if ((data as { error?: string })?.error) throw new Error((data as { error: string }).error);
-      return data as { ok: boolean; duplicate?: boolean; email_sent?: boolean; review_url?: string; message?: string };
+      return data as { ok: boolean; duplicate?: boolean; email_sent?: boolean; message?: string };
     },
     onSuccess: (data) => {
       if (data.duplicate) {

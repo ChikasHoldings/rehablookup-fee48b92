@@ -272,6 +272,7 @@ export async function loadEdgeHandler(
           SUPABASE_SERVICE_ROLE_KEY: "stub_service_role_key",
           SUPABASE_ANON_KEY: "stub_anon_key",
           RESEND_API_KEY: "stub_resend_key",
+          CRON_SECRET: "stub_cron_secret",
         })[key],
     },
     serve: (handler: EdgeHandler) => {
