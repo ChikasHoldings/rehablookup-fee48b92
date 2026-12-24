@@ -74,7 +74,7 @@ describe("assess-login-risk answers only for the signed-in person", () => {
 
 describe("the database check behind it", () => {
   it("is closed to PUBLIC, visitors and signed-in people, and stays open to the server", () => {
-    const sql = readFileSync("supabase/migrations/20261224170000_lock_login_risk_check.sql", "utf8").replace(/^\s*--.*$/gm, "");
+    const sql = readFileSync("supabase/migrations/20261224162626_lock_login_risk_check.sql", "utf8").replace(/^\s*--.*$/gm, "");
     const fn = String.raw`FUNCTION public\.assess_login_risk\(uuid, text, text, text, text\)`;
     expect(sql).toMatch(new RegExp(`REVOKE EXECUTE ON ${fn} FROM PUBLIC, anon, authenticated;`));
     expect(sql).toMatch(new RegExp(`GRANT EXECUTE ON ${fn} TO service_role;`));

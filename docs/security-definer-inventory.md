@@ -175,7 +175,7 @@ Correct fix: `REVOKE EXECUTE FROM PUBLIC` on all non-PUBLIC-bucket functions. Al
 
 ### Remaining lints (67) — all accepted
 
-**Anon (10):** All PUBLIC bucket — `assess_login_risk` (closed by migration 20261224170000: service role only), `check_rate_limit`, `get_concierge_availability`, `get_inquiry_advisor_public_info`, `get_placement_availability`, `get_public_facility_data`, `has_active_pro`, `is_approved_facility`, `is_email_verified`, `is_identifier_blocked`. These serve unauthenticated public pages and cannot be restricted.
+**Anon (10):** All PUBLIC bucket — `assess_login_risk` (closed by migration 20261224162626: service role only), `check_rate_limit`, `get_concierge_availability`, `get_inquiry_advisor_public_info`, `get_placement_availability`, `get_public_facility_data`, `has_active_pro`, `is_approved_facility`, `is_email_verified`, `is_identifier_blocked`. These serve unauthenticated public pages and cannot be restricted.
 
 **Authenticated (57):** All in categories where `authenticated` access is required:
 - **PUBLIC bucket (10):** Same functions as above — also lint for `authenticated` since authenticated inherits PUBLIC grants.
