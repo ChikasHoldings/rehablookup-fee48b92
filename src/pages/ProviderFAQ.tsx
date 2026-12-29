@@ -26,7 +26,7 @@ const faqCategories = [
       { question: "How do I list my treatment center on RehabLookup?", answer: "Most facilities are already in the directory from SAMHSA's public treatment locator. Search for your facility and claim it, or click 'List Your Facility' to add one that is missing. Our team reviews new listings before they go live." },
       { question: "What information do I need to create a listing?", answer: "Your facility name, address, phone number, the treatment programs you offer, the insurance and payment types you accept, and photos. Families compare listings on these details, so keep them complete and current." },
       { question: "How do I prove I represent the facility?", answer: "When you claim a listing you confirm you represent the facility with a work email on the facility's domain, a code sent to the facility's phone number, or a document our team reviews." },
-      { question: "Is it free to list my facility?", answer: "Yes. Claiming and managing a listing is free, and inquiries from families are delivered to you on the free plan. Pro is an optional monthly or annual subscription with more listing features and priority placement. There are no per-lead, per-call or per-admission fees." },
+      { question: "Is it free to list my facility?", answer: "Yes. Claiming and managing a listing is free, and inquiries from families are delivered to you on the free plan. Pro is an optional monthly or annual subscription with more listing features. It doesn't change your position in our lists. There are no per-lead, per-call or per-admission fees." },
     ],
   },
   {
@@ -59,7 +59,7 @@ const faqCategories = [
     description: "Pricing & the Pro plan",
     faqs: [
       { question: "How does billing work?", answer: "Listing is free. Pro is a flat monthly or annual subscription for listing features and placement; the annual plan costs less over the year. Payments are processed by Stripe. See current prices on the For Providers page." },
-      { question: "What does Pro include?", answer: "Up to five listings, more photos and a video, your direct phone line on the listing, responses to reviews, a lead analytics dashboard, priority placement on city and state pages, and dedicated support." },
+      { question: "What does Pro include?", answer: "Up to five listings, more photos and a video, your direct phone line on the listing, responses to reviews, a lead analytics dashboard, and dedicated support. It doesn't include the verified badge or change your position in our lists." },
       { question: "Can I cancel?", answer: "Yes, you can cancel Pro at any time. Your listing stays in the directory on the free plan." },
     ],
   },

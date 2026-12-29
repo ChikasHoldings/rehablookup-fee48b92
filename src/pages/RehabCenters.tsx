@@ -102,10 +102,6 @@ const RehabCenters = () => {
 
   const sorted = useMemo(() => {
     return [...allCenters].sort((a, b) => {
-      const aF = (a as { hasFeaturedSubscription?: boolean }).hasFeaturedSubscription ? 1 : 0;
-      const bF = (b as { hasFeaturedSubscription?: boolean }).hasFeaturedSubscription ? 1 : 0;
-      if (bF !== aF) return bF - aF;
-      if (b.featured !== a.featured) return b.featured ? 1 : -1;
       return b.rating - a.rating;
     });
   }, [allCenters]);

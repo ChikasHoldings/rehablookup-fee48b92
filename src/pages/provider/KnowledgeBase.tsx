@@ -61,7 +61,7 @@ This guide walks you through every step from creating your listing to receiving 
 
 1. **Complete Your Listing** — Go to **My Listing** and fill in your facility name, address, description, services offered, insurance accepted, and images.
 2. **Set Up Notifications** — In **Settings > Notifications**, enable email and SMS alerts for new leads so you never miss an inquiry.
-3. **Choose a Plan** — Free gets you a directory listing. Pro ($99/mo) unlocks verified badge, lead analytics, priority placement, and the Marketing Hub (Featured add-on).
+3. **Choose a Plan** — Free gets you a directory listing. Pro ($99/mo) unlocks lead analytics, more photos, a video, and the Marketing Hub (Featured add-on).
 
 ## Understanding Your Dashboard
 
@@ -73,7 +73,7 @@ Your dashboard shows at a glance:
 ## Key Concepts
 
 - **Leads** are generated when a family submits a contact or tour request from your listing. They're exclusive to your facility for 24 hours, with full contact details visible to you immediately — no per-lead fees, ever.
-- **Pro plan** is a flat $99/month per provider account: verified badge, lead analytics, +50 ranking boost, 10 photos + video, Marketing Hub.
+- **Pro plan** is a flat $99/month per provider account: lead analytics, 10 photos + video, Marketing Hub.
 
 ## Need Help?
 
@@ -155,8 +155,8 @@ Write a clear, compassionate description that covers:
 Your position in search results is influenced by:
 - **Profile completeness** — Listings with all fields filled rank higher
 - **Response rate** — Facilities that respond quickly to leads get a boost
-- **Verification status** — Verified facilities earn a trust badge
-- **Pro membership** — Pro subscribers get featured placement and priority ranking
+
+Payment is never one of them. Neither Pro nor Featured changes your position in search results, and the verified badge can't be bought.
     `,
     category: "listing",
     tags: ["optimization", "visibility", "ranking", "SEO"],
@@ -295,9 +295,7 @@ RehabLookup uses a flat-fee subscription model. There are no per-lead charges, n
 | Feature | Included |
 |---|---|
 | Everything in Free | Yes |
-| Verified badge | Yes |
 | Lead analytics + response insights | Yes |
-| Priority placement (+50 ranking) | Yes |
 | 10 photos + 1 facility video | Yes |
 | Marketing Hub (Featured add-on) | Yes |
 | Up to 5 facility listings | Yes (Free plan includes 1) |
@@ -308,7 +306,7 @@ Cancel anytime from **Billing**.
 
 | Add-On | Price | What you get |
 |---|---|---|
-| **Featured** | $599/mo | Rotating placement on the homepage + state pages |
+| **Featured** | $599/mo | Labeled advertising on the homepage + state pages |
 
 ## Viewing & Managing Your Plan
 
@@ -377,10 +375,8 @@ Every provider gets a free facility listing that includes:
 
 ## Pro Subscription — $99/month
 
-For facilities wanting maximum exposure:
-- **Verified badge** on your listing
+For facilities that want a fuller profile and more tools:
 - **Lead analytics** + response insights
-- **Priority placement** on city / state pages (+50 ranking boost)
 - **10 photos + 1 facility video**
 - **Marketing Hub** unlocked (Featured add-on)
 - **Up to 5 facility listings** under one account
@@ -390,7 +386,7 @@ Cancel anytime from the billing page.
 
 ## Add-Ons (Pro-only)
 
-- **Featured Add-On — $599/mo**: rotating placement on the homepage + state pages
+- **Featured Add-On — $599/mo**: labeled advertising on the homepage + state pages
 
 ## Payment Methods
 

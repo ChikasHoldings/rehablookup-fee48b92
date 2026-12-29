@@ -92,9 +92,6 @@ export default function CountyPage() {
     }
 
     const rank = (a: (typeof inState)[number], b: (typeof inState)[number]) => {
-      const aPro = (a as { isPro?: boolean }).isPro ? 1 : 0;
-      const bPro = (b as { isPro?: boolean }).isPro ? 1 : 0;
-      if (bPro !== aPro) return bPro - aPro;
       const aScore = (a as { calculatedRankingScore?: number }).calculatedRankingScore || 0;
       const bScore = (b as { calculatedRankingScore?: number }).calculatedRankingScore || 0;
       if (bScore !== aScore) return bScore - aScore;

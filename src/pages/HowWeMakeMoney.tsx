@@ -150,7 +150,8 @@ export default function HowWeMakeMoney() {
           {/* Section 2 */}
           <SectionHeader id="how-facilities-pay">How facilities pay us</SectionHeader>
           <p>
-            Facilities pay flat monthly or annual subscriptions for visibility.
+            Facilities pay flat monthly or annual subscriptions for profile
+            tools and labeled advertising.
             No fee is ever tied to a phone call, lead, or admission. Here's
             the complete list of products we sell to facilities:
           </p>
@@ -159,11 +160,11 @@ export default function HowWeMakeMoney() {
             Pro Subscription — $99/mo or $1,009.80/yr
           </h3>
           <p>
-            A facility's verified listing on our directory. Includes the
-            verified badge, direct contact display, photo gallery, lead
-            inbox, and review responses. This is the foundation that lets
-            facilities present professionally to clients who land on our
-            site.
+            More room on a facility's profile and more tools for the people
+            who manage it: a public phone line, more photos and a video,
+            review responses, and listing analytics. Pro doesn't include the
+            verified badge, which can't be bought, and doesn't change where a
+            facility appears in our lists.
           </p>
 
           <h3 className="mt-7 mb-2 text-base md:text-lg font-semibold text-slate-900">
@@ -232,7 +233,7 @@ export default function HowWeMakeMoney() {
               "We don't route calls through our own number.",
               "We don't sell or share your contact information.",
               "We don't pay our advisors based on which facility a family chooses.",
-              "We don't weight our directory rankings by who pays us. Rankings on directory pages reflect data completeness, response rate, and client reviews — not subscription tier (Pro facilities sort above Free, but Pro tier is a flat-fee subscription, not pay-for-ranking).",
+              "We don't order our lists by who pays us. Location, whether the facility manages its listing, and how complete and current the details are decide the order. Neither Pro nor Featured changes it.",
               "We don't display ads from outside our directory. Every sponsored placement on our site is a Featured-subscriber facility.",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">

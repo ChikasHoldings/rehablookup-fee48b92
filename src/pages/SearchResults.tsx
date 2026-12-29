@@ -48,7 +48,7 @@ import { useZipcodeLookup } from "@/hooks/useZipcodeLookup";
 import { useGeoLocation } from "@/hooks/useGeoLocation";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
-import { getPlanRank } from "@/lib/facilityPlanSort";
+import { getClaimRank } from "@/lib/facilityPlanSort";
 import { analytics } from "@/lib/analytics";
 import {
   TREATMENT_FILTERS,
@@ -578,9 +578,9 @@ const SearchResults = () => {
         const proxA = getProximityScore(a);
         const proxB = getProximityScore(b);
         if (proxA !== proxB) return proxA - proxB;
-        // Secondary: 4-tier organic rank (Featured → Pro → free-claimed → unclaimed)
-        const rankA = getPlanRank(a);
-        const rankB = getPlanRank(b);
+        // Secondary: claimed before unclaimed
+        const rankA = getClaimRank(a);
+        const rankB = getClaimRank(b);
         if (rankA !== rankB) return rankA - rankB;
         // Tertiary: ranking score
         const rA = a.calculatedRankingScore || 0;
@@ -596,8 +596,8 @@ const SearchResults = () => {
           const proxB = getProximityScore(b);
           if (proxA !== proxB) return proxA - proxB;
         }
-        const rankA = getPlanRank(a);
-        const rankB = getPlanRank(b);
+        const rankA = getClaimRank(a);
+        const rankB = getClaimRank(b);
         if (rankA !== rankB) return rankA - rankB;
         // Tie-break on ranking score before ID for consistency with proximity.
         const rA = a.calculatedRankingScore || 0;
@@ -606,9 +606,9 @@ const SearchResults = () => {
         return a.id.localeCompare(b.id);
       }
 
-      // For other sorts, 4-tier organic rank first then the chosen secondary
-      const rankA = getPlanRank(a);
-      const rankB = getPlanRank(b);
+      // For other sorts, claimed first, then the chosen order
+      const rankA = getClaimRank(a);
+      const rankB = getClaimRank(b);
       if (rankA !== rankB) return rankA - rankB;
 
       switch (sortParam) {
@@ -1799,8 +1799,8 @@ const SearchResults = () => {
                         </dt>
                         <dd className="text-sm text-muted-foreground leading-relaxed pl-6">
                           No. RehabLookup is free for seekers and families. Some placements
-                          are paid: Featured Placements are labeled as advertising, and Pro
-                          subscribers get priority placement on city and state pages.
+                          are paid: Featured Placements are labeled as advertising. Payment
+                          never changes the order of our regular lists.
                         </dd>
                       </div>
                       <div>

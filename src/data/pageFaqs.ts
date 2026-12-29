@@ -69,7 +69,7 @@ export const forProvidersFaqs: FAQItem[] = [
 // ─── How It Works ─────────────────────────────────────────────────────────────
 export const howItWorksFaqs: FAQItem[] = [
   { question: "Is RehabLookup really free to use?", answer: "Yes. Searching for treatment centers, comparing facilities, saving a shortlist, and contacting providers is completely free for individuals and families seeking help." },
-  { question: "How are treatment centers ranked on RehabLookup?", answer: "In search results, paid Featured placements appear first and are labeled as sponsored. Listings that have been claimed and are managed by their facility appear next, followed by other listings." },
+  { question: "How are treatment centers ranked on RehabLookup?", answer: "In search results, listings nearest to the place you searched come first. Listings that are claimed and managed by their facility appear before others. Payment never changes this order. Featured placements are advertising and appear in their own labeled sections." },
   { question: "Can I save and compare treatment centers?", answer: "Yes. Add facilities to your compare list to view them side by side by treatments offered, payment options, and location. No account is needed; your list is saved in this browser." },
   { question: "What happens after I contact a facility?", answer: "The facility's admissions team will reach out to discuss your needs, verify insurance, and walk you through their intake process. You are never obligated to enroll." },
 ];

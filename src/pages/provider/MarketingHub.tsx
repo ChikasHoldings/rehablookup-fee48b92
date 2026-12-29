@@ -238,8 +238,8 @@ function UpgradeBanner() {
               </Badge>
             </div>
             <p className="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
-              Pro includes the verified badge, embed widgets, credential kit,
-              review-request funnel, and priority placement. Billed monthly or
+              Pro includes embed widgets, the credential kit and the
+              review-request funnel. Billed monthly or
               save 15% on annual ({proAnnualEquiv}/mo equivalent). Add Featured
               + Concierge any time after upgrading.
             </p>
@@ -275,8 +275,6 @@ function PlanComparisonBlock() {
     { label: "Public listing on directory", free: true, pro: true },
     { label: "Receive inquiry leads", free: true, pro: true },
     { label: "Photo gallery", free: "5 photos", pro: "10 photos" },
-    { label: "Priority search placement (+50 boost)", free: false, pro: true },
-    { label: "Verified badge", free: false, pro: true },
     { label: "Enhanced profile (video, programs, accreditations)", free: false, pro: true },
     { label: "Embed widgets (badge + reviews + gallery)", free: false, pro: true },
     { label: "Credential Kit (PDF cert + badge + social images)", free: false, pro: true },

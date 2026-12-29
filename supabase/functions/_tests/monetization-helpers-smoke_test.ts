@@ -36,17 +36,17 @@ Deno.test("pro-benefits: activateProBenefits + deactivateProBenefits + notifier 
   assertStringIncludes(src, "export async function notifyProBenefitsPartialFailure");
 });
 
-Deno.test("pro-benefits: activate guards against double +50 ranking", async () => {
+Deno.test("pro-benefits: paying never writes ranking, Featured or verification", async () => {
   const src = await readSrc("../_shared/pro-benefits.ts");
-  // The bug previously was reading currentScore and adding 50 unconditionally.
-  // The guard is the alreadyBoosted short-circuit.
-  assertStringIncludes(src, "alreadyBoosted");
-  assertStringIncludes(src, "featured?: boolean | null");
+  // It used to add 50 points and set Featured. Payment must reach the provider's
+  // own profile row and nothing on a facility.
+  const code = src.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
+  if (/calculated_ranking_score|featured|verified|from\("facilities"\)/.test(code)) throw new Error("Pro reaches a facility's position or trust");
 });
 
-Deno.test("pro-benefits: deactivate clamps ranking score at 0", async () => {
-  const src = await readSrc("../_shared/pro-benefits.ts");
-  assertStringIncludes(src, "Math.max(0, currentScore - RANKING_BOOST)");
+Deno.test("ranking scores: no payment is read", async () => {
+  const src = await readSrc("../calculate-ranking-scores/index.ts");
+  if (/pro_boost|facility_subscriptions"\)|isPro/.test(src)) throw new Error("A paid plan feeds the ranking score");
 });
 
 Deno.test("pro-benefits: notifier writes admin_notifications.type='pro_benefits_partial_failure'", async () => {

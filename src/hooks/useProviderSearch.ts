@@ -17,7 +17,7 @@ const NAVIGATION_PAGES: SearchResult[] = [
   { id: "dashboard", type: "page", title: "Dashboard", subtitle: "Overview & statistics", url: "/provider/dashboard" },
   { id: "listing", type: "page", title: "My Listings", subtitle: "Edit facility information", url: "/provider/listings" },
   { id: "inquiries", type: "page", title: "Inquiries", subtitle: "View all inquiries", url: "/provider/inquiries" },
-  { id: "pro-upgrade", type: "page", title: "Upgrade to Pro", subtitle: "$99/mo — featured placement, unlimited listings, Marketing Hub", url: "/provider/billing" },
+  { id: "pro-upgrade", type: "page", title: "Upgrade to Pro", subtitle: "$99/mo — up to 5 listings, more photos, Marketing Hub", url: "/provider/billing" },
   { id: "analytics", type: "page", title: "Analytics", subtitle: "Performance metrics", url: "/provider/analytics" },
   { id: "settings", type: "page", title: "Settings", subtitle: "Account preferences", url: "/provider/settings" },
   { id: "notifications", type: "page", title: "Notifications", subtitle: "View all notifications", url: "/provider/notifications" },

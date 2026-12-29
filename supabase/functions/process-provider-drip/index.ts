@@ -157,7 +157,7 @@ function generateDay4Email(name: string): string {
           <p style="margin: 0 0 12px 0; font-size: 15px; font-weight: 600; color: #166534;">Insurance Visibility Boosts:</p>
           ${stepItem("1", "List ALL insurance you accept", "Even smaller carriers — families search for them.")}
           ${stepItem("2", "Add your accreditations", "CARF, Joint Commission, and state licenses boost credibility.")}
-          ${stepItem("3", "Upload verification documents", "Verified badges increase click-through rates by 40%.")}
+          ${stepItem("3", "Upload verification documents", "The verified badge shows families that you represent the facility.")}
         </td>
       </tr>
     </table>`;
@@ -184,7 +184,7 @@ function generateDay5Email(name: string): string {
           ${stepItem("1", "Lead Arrives", "When a family matches your facility criteria, a new lead appears in your dashboard.")}
           ${stepItem("2", "24-Hour Exclusive Window", "Each lead is sent ONLY to your facility first. You get 24 hours of exclusivity before it's redistributed.")}
           ${stepItem("3", "Unlock the Lead", "Review the preview, then unlock to see full contact details and reach out.")}
-          ${stepItem("4", "Connect & Convert", "Contact the family promptly. Facilities that respond within 1 hour have a 5x higher placement rate.")}
+          ${stepItem("4", "Connect & Convert", "Contact the family promptly, while they are still deciding.")}
         </td>
       </tr>
     </table>`;
@@ -265,12 +265,10 @@ function generateDay7Email(name: string): string {
       <tr>
         <td style="padding: 24px;">
           <p style="margin: 0 0 16px 0; font-size: 18px; font-weight: 700; color: #1B365D;">⭐ RehabLookup Pro</p>
-          <p style="margin: 0 0 16px 0; font-size: 14px; color: #374151; line-height: 1.6;">Top-performing facilities use Pro to maximize their ROI:</p>
-          ${checklistItem("<strong>20% off every lead unlock</strong> — Savings add up fast")}
+          <p style="margin: 0 0 16px 0; font-size: 14px; color: #374151; line-height: 1.6;">Pro adds more to your listing:</p>
+          ${checklistItem("<strong>More photos and a video</strong> — Show families your facility")}
           ${checklistItem("<strong>Up to 5 facility listings</strong> — List all your locations")}
-          ${checklistItem("<strong>Priority visibility</strong> — Appear higher in search results")}
-          ${checklistItem("<strong>Concierge network access</strong> — Get matched with vetted seekers")}
-          ${checklistItem("<strong>Featured placement rotation</strong> — Stand out on the homepage")}
+          ${checklistItem("<strong>Listing analytics</strong> — See how families find you")}
         </td>
       </tr>
     </table>`;

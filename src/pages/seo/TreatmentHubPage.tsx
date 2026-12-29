@@ -24,10 +24,6 @@ export default function TreatmentHubPage() {
     return allFacilities
       .filter((f) => f.treatmentTypes?.some((t) => t.toLowerCase().includes(filterLower)) || f.description?.toLowerCase().includes(filterLower))
       .sort((a, b) => {
-        const aPro = (a as { isPro?: boolean }).isPro ? 1 : 0;
-        const bPro = (b as { isPro?: boolean }).isPro ? 1 : 0;
-        if (bPro !== aPro) return bPro - aPro;
-        if ((a.featured ? 1 : 0) !== (b.featured ? 1 : 0)) return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
         const aScore = (a as { calculatedRankingScore?: number }).calculatedRankingScore || 0;
         const bScore = (b as { calculatedRankingScore?: number }).calculatedRankingScore || 0;
         if (bScore !== aScore) return bScore - aScore;

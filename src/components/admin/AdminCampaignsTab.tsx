@@ -211,7 +211,7 @@ export function AdminCampaignsTab() {
               </Field>
               <Field label="Subcopy (optional)">
                 <Textarea rows={2} value={form.subcopy} onChange={(e) => set("subcopy", e.target.value)}
-                  placeholder="Get inbox leads, full analytics, and the Verified badge." />
+                  placeholder="Get full analytics, more photos and a video." />
               </Field>
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Urgency label (optional)">

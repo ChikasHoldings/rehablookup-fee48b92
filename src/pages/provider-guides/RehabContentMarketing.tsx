@@ -13,9 +13,9 @@ export default function RehabContentMarketing() {
       sections={[
         {
           heading: "Why Content Marketing Is the Ultimate Admissions Engine",
-          content: "Content marketing generates 3x more leads than paid advertising at 62% lower cost. For treatment centers, it's even more powerful because the decision to seek treatment is information-driven. Families research extensively — reading articles, watching videos, comparing options — before making one of the most important calls of their lives. Every blog post, video, and resource guide you publish is a potential entry point for a family in crisis. And unlike paid ads, content compounds: an article published today can drive admissions for years.",
+          content: "Content marketing can bring in inquiries without paying for each click. For treatment centers, it's even more powerful because the decision to seek treatment is information-driven. Families research extensively — reading articles, watching videos, comparing options — before making one of the most important calls of their lives. Every blog post, video, and resource guide you publish is a potential entry point for a family in crisis. And unlike paid ads, content compounds: an article published today can drive admissions for years.",
           bullets: [
-            "Content marketing costs 62% less than paid advertising and generates 3x more leads",
+            "Useful articles keep working long after they are published",
             "The average family visits 8-12 pieces of content before choosing a treatment center",
             "Organic content generates admissions 24/7 without ongoing ad spend",
             "Evergreen addiction treatment content compounds value for 3-5+ years",

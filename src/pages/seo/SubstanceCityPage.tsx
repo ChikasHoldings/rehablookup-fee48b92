@@ -181,7 +181,7 @@ export default function SubstanceCityPage() {
         },
         {
           heading: `Verified Facilities in ${cityName}`,
-          content: `Listings show state licensing, accreditation and clinical credential details when a facility reports them; confirm them with the facility or the issuing authority. Featured placements are paid advertising and are labelled; Pro subscribers get priority placement.`,
+          content: `Listings show state licensing, accreditation and clinical credential details when a facility reports them; confirm them with the facility or the issuing authority. Featured placements are paid advertising and are labelled. Payment never changes the order of our regular lists.`,
         },
       ]}
       whatToExpect={[

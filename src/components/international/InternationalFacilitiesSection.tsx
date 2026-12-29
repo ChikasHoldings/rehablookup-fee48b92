@@ -13,7 +13,6 @@ export function InternationalFacilitiesSection({ limit = 24 }: { limit?: number 
     .filter((f) => f.acceptsInternationalPatients === true && !!f.slug)
     .sort(
       (a, b) =>
-        Number(!!b.isPro) - Number(!!a.isPro) ||
         (b.calculatedRankingScore ?? 0) - (a.calculatedRankingScore ?? 0) ||
         a.name.localeCompare(b.name),
     )

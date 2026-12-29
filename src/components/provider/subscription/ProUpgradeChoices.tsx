@@ -13,12 +13,11 @@ interface ProUpgradeChoicesProps {
 }
 
 const PRO_FEATURES = [
-  "Verified badge",
   "Direct contact info shown publicly",
   "10 photos + 1 video",
   "Inquiries delivered to your inbox",
   "Respond to reviews",
-  "Priority search ranking",
+  "Listing analytics",
 ];
 
 /**

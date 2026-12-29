@@ -36,7 +36,7 @@ const PRO_PRODUCT_IDS = [
 
 // Plan configuration (EKRA flat-fee model):
 //   Free: 1 facility, directory listing + family contact form, no per-lead fees
-//   Pro ($99/mo): 5 facilities, verified badge, lead analytics, +50 ranking,
+//   Pro ($99/mo): 5 facilities, lead analytics,
 //                 10 photos + video, Marketing Hub unlocked
 // unlock_discount is vestigial — kept on the type to avoid touching every
 // caller — and is always 0.

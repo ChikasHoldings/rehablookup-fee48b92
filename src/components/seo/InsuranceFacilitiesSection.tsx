@@ -119,9 +119,8 @@ export function InsuranceFacilitiesSection({
       facilityMatchesInsurer(f.insuranceAccepted, insurer.keywords),
     );
 
-    // Sort: Pro > verified > ranking score, then proximity tier
+    // Sort: verified > ranking score, then proximity tier
     filtered.sort((a, b) => {
-      if (a.isPro !== b.isPro) return a.isPro ? -1 : 1;
       if (a.verified !== b.verified) return a.verified ? -1 : 1;
       return (b.calculatedRankingScore || 0) - (a.calculatedRankingScore || 0);
     });

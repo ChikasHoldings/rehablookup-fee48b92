@@ -358,7 +358,7 @@ export function PlanSettingsTab() {
               </div>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>• Unlimited facility listings</li>
-                <li>• Verified badge + lead analytics</li>
+                <li>• Lead analytics</li>
                 <li>• Enhanced profile: more photos + facility video</li>
                 <li>• 10 photos + 1 facility video</li>
                 <li>• Marketing Hub (Featured + Concierge)</li>

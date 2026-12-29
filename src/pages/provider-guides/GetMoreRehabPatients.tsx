@@ -62,7 +62,7 @@ export default function GetMoreRehabPatients() {
             "Appear in location-based and treatment-type searches",
             "Receive verified patient inquiries with detailed intake information",
             "Track your listing performance with real-time analytics",
-            "Upgrade for priority placement and additional lead volume",
+            "Upgrade to Pro for more photos, a video and listing analytics",
           ],
         },
       ]}

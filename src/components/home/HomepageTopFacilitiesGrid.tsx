@@ -22,7 +22,6 @@ import { Skeleton } from "@/components/ui/skeleton";
  *   reviews          log(count+1) × rating × 2   (primary)
  *   completeness     listingCompletenessScore × 0.5
  *   photos           logo (+3), gallery (+min(N,5))
- *   pro              +10 if paid Pro plan
  *   claimed          +5
  *   verified         +5
  *   cached ranking   calculatedRankingScore × 0.1  (tie-breaker)
@@ -172,7 +171,6 @@ function scoreFacility(f: PublicFacility): number {
   const galleryCount = f.gallery_urls?.length ?? 0;
   score += Math.min(galleryCount, 5);
 
-  if (f.isPro || f.planTier === "pro") score += 10;
   if (f.isClaimed) score += 5;
   if (f.verified === true) score += 5;
 

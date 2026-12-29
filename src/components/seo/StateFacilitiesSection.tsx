@@ -59,9 +59,7 @@ export function StateFacilitiesSection({
 
   const { listings, cities, neighbours, stateTotal } = useMemo(() => {
     const all = [...treatmentCenters, ...approvedFacilities];
-    const matched = stateListings(all, stateName, careFilter, abbreviation).sort((a, b) =>
-      a.featured === b.featured ? 0 : a.featured ? -1 : 1,
-    );
+    const matched = stateListings(all, stateName, careFilter, abbreviation);
     return {
       listings: matched,
       cities: cityBreakdown(matched),

@@ -65,7 +65,7 @@ export default function IOPMarketingStrategies() {
             "Appear in IOP-specific search filters and local treatment results",
             "Receive inquiries from families actively seeking outpatient treatment options",
             "Insurance-filtered searches connect you with patients your program can serve",
-            "Upgrade to Pro for priority placement in local IOP search results",
+            "Upgrade to Pro for more photos, a video and listing analytics",
           ],
         },
       ]}

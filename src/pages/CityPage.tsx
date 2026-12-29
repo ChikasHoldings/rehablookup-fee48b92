@@ -113,12 +113,7 @@ const CityPage = () => {
       // "Saint Louis" city page (and vice versa).
       return citiesMatch(center.city, cityData.name);
     }).sort((a, b) => {
-      // Pro subscriptions first
-      const aPro = (a as { isPro?: boolean }).isPro ? 1 : 0;
-      const bPro = (b as { isPro?: boolean }).isPro ? 1 : 0;
-      if (bPro !== aPro) return bPro - aPro;
-      
-      // Then by calculated ranking score
+      // By calculated ranking score. Payment is never part of it.
       const aScore = (a as { calculatedRankingScore?: number }).calculatedRankingScore || 0;
       const bScore = (b as { calculatedRankingScore?: number }).calculatedRankingScore || 0;
       if (bScore !== aScore) return bScore - aScore;

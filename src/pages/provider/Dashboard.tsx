@@ -885,8 +885,7 @@ export default function ProviderDashboardPage() {
                           "Inquiries delivered to your inbox",
                           "Analytics + market reports",
                           "Facility video & 10 photos",
-                          "Priority placement",
-                          "RehabLookup Verified badge",
+                          "Up to 5 facility listings",
                         ].map((b) => (
                           <li key={b} className="flex items-start gap-2">
                             <CheckCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden />

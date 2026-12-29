@@ -40,7 +40,6 @@ export default function CostInsurancePage() {
         .slice(0, 12);
     }
     return allFacilities
-      .sort((a, b) => (a.featured && !b.featured ? -1 : !a.featured && b.featured ? 1 : 0))
       .slice(0, 12);
   }, [approvedFacilities, config]);
 

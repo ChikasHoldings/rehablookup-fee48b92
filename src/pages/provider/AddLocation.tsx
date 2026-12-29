@@ -747,7 +747,7 @@ export default function AddLocationPage() {
               <p className="text-sm text-muted-foreground">
                 {planTier === "pro"
                   ? "Pro includes up to 5 facility listings. Contact support if you manage more locations."
-                  : "The Free plan includes 1 facility listing. Upgrade to Pro to list up to 5 locations, each with 10 photos, video, and priority placement."}
+                  : "The Free plan includes 1 facility listing. Upgrade to Pro to list up to 5 locations, each with 10 photos and a video."}
               </p>
               <div className="flex flex-wrap gap-2 pt-2">
                 {planTier !== "pro" && (

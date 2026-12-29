@@ -42,7 +42,7 @@ const faqSections = [
       },
       {
         question: "How can I improve my listing visibility?",
-        answer: "Complete all profile fields, add high-quality images (WebP recommended), ensure services and insurance are accurate, and respond quickly to leads. Pro members get featured placement in search results and a higher ranking score."
+        answer: "Complete all profile fields, add high-quality images (WebP recommended), ensure services and insurance are accurate, and respond quickly to leads. A paid plan doesn't change your position in our lists."
       },
       {
         question: "Can I have multiple facilities?",
@@ -70,7 +70,7 @@ const faqSections = [
     items: [
       {
         question: "What does Pro membership include?",
-        answer: "Pro ($99/month, or $1,009.80/yr — save 15%) includes: verified badge, direct contact info visible to clients, inquiries delivered directly to your inbox with full contact details, review responses, 10 photos plus 1 video, up to 5 facility listings, priority support, analytics dashboard, and an embeddable trust badge. Featured rotation placements are an optional add-on priced separately — see /for-providers for the full lineup."
+        answer: "Pro ($99/month, or $1,009.80/yr — save 15%) includes: direct contact info visible to clients, inquiries delivered directly to your inbox with full contact details, review responses, 10 photos plus 1 video, up to 5 facility listings, priority support and an analytics dashboard. The verified badge is separate and can't be bought. Featured rotation placements are an optional add-on priced separately — see /for-providers for the full lineup."
       },
       {
         question: "How does billing work?",

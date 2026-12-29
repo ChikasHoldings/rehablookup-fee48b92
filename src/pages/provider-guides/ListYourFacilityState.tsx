@@ -91,13 +91,13 @@ export default function ListYourFacilityState() {
           ],
         },
         {
-          heading: "Upgrade to Pro for Maximum Visibility",
-          content: `Pro listings in ${state.name} receive priority placement in search results, expanded profile features and provider tools such as listing analytics — so families comparing options see complete, current information and can send inquiries directly to your admissions team.`,
+          heading: "What Pro Adds",
+          content: `Pro listings in ${state.name} add expanded profile features and provider tools such as listing analytics. Pro doesn't change a facility's position in our lists. Families comparing options see complete, current information and can send inquiries directly to your admissions team.`,
           bullets: [
-            `Priority placement in all ${state.name} search results and city pages`,
-            "Featured badge and enhanced profile with unlimited photos",
-            "Dedicated account support and marketing consultation",
-            "Advanced analytics with competitive benchmarking data",
+            "Up to 10 photos and a facility video",
+            "Your direct phone number on the listing",
+            "Responses to reviews",
+            "Listing analytics",
           ],
         },
         {
