@@ -224,7 +224,7 @@ export const providerOperationsConfigs: ProviderBusinessConfig[] = [
       "HIPAA concerns make hospitals overly cautious about warm handoffs, leading to cold referrals that convert poorly",
     ],
     insightHeadline: "Partnership Development Strategy",
-    insightContent: "Facilities that systematically develop 10+ community partnership channels see 30% of admissions from institutional referrals. The most effective approach combines in-person relationship building with digital visibility. When a discharge planner searches for a treatment option, your directory listing serves as the credibility check — 65% of hospital staff verify facilities online before making a referral. A comprehensive RehabLookup profile with accreditations, insurance information, and specialties listed gives discharge planners confidence to refer to you.",
+    insightContent: "An effective approach combines in-person relationship building with digital visibility. When a discharge planner searches for a treatment option, your directory listing serves as the credibility check. A comprehensive RehabLookup profile with accreditations, insurance information, and specialties listed gives discharge planners confidence to refer to you.",
     insightStats: [
       { label: "Annual ER Overdose Visits", value: "1.7M" },
       { label: "Discharge Planner Turnover", value: "12-18 mo" },
@@ -251,7 +251,7 @@ export const providerNicheConfigs: ProviderBusinessConfig[] = [
       "Most treatment directories don't allow filtering by language, making it impossible for patients to find bilingual programs",
     ],
     insightHeadline: "Hispanic Treatment Market Data",
-    insightContent: "The Hispanic/Latino population is the fastest-growing demographic in the US and represents a massively underserved treatment market. Spanish-language treatment searches have grown 85% since 2022. Facilities that prominently feature Spanish-language capabilities in their directory listings see 3x more inquiries from Hispanic families. RehabLookup allows you to highlight bilingual staff, Spanish-language programming, and culturally competent care — connecting you with patients who desperately need your services.",
+    insightContent: "The Hispanic/Latino population is the fastest-growing demographic in the US and represents a massively underserved treatment market. RehabLookup allows you to highlight bilingual staff, Spanish-language programming, and culturally competent care — connecting you with patients who desperately need your services.",
     insightStats: [
       { label: "US Hispanic Population", value: "63M+" },
       { label: "Facilities w/ Spanish Programs", value: "7%" },

@@ -203,7 +203,7 @@ function resolveStateAbbr(stateInput: string): string | null {
 
 /**
  * Rank and sort facilities by proximity to user's location
- * Within each tier, Pro/featured listings rank first, then by rating
+ * Within each tier, by rating. Payment is never part of it.
  */
 export function rankFacilitiesByProximity<T extends RankableFacility>(
   facilities: T[],
@@ -211,14 +211,9 @@ export function rankFacilitiesByProximity<T extends RankableFacility>(
   maxResults?: number
 ): T[] {
   if (!userLocation) {
-    // No location context - sort by featured/Pro first, then rating
+    // No location context: by rating
     return facilities
-      .sort((a, b) => {
-        const aPro = a.isPro || a.featured ? 1 : 0;
-        const bPro = b.isPro || b.featured ? 1 : 0;
-        if (bPro !== aPro) return bPro - aPro;
-        return (b.rating ?? 0) - (a.rating ?? 0);
-      })
+      .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
       .slice(0, maxResults);
   }
 
@@ -226,14 +221,12 @@ export function rankFacilitiesByProximity<T extends RankableFacility>(
   const scored = facilities.map(f => ({
     facility: f,
     tier: getProximityTier(f, userLocation),
-    isPro: f.isPro || f.featured ? 1 : 0,
     rating: f.rating ?? 0,
   }));
 
-  // Sort: tier ASC (closest first), then Pro DESC, then rating DESC
+  // Sort: tier ASC (closest first), then rating DESC
   scored.sort((a, b) => {
     if (a.tier !== b.tier) return a.tier - b.tier;
-    if (b.isPro !== a.isPro) return b.isPro - a.isPro;
     return b.rating - a.rating;
   });
 

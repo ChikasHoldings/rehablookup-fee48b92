@@ -66,7 +66,7 @@ const ADD_ONS: AddOn[] = [
     name: "Featured",
     monthly: 599,
     annual: 6108.60,
-    blurb: "Priority placement on the homepage and your state directory. Listings see ~4× the profile views.",
+    blurb: "A labeled advertising spot on the homepage and your state directory, separate from the regular list.",
     requires: "pro",
   },
 ];
@@ -307,7 +307,6 @@ interface Row {
 const COMPARISON_ROWS: Row[] = [
   { label: "Listing visible in directory",        values: [true, true] },
   { label: "Facility listings",                   values: ["1 listing", "Up to 5"] },
-  { label: "Verified badge",                      values: [false, true] },
   { label: "Edit description, treatments, hours", values: [true, true] },
   { label: "Upload logo",                         values: [true, true] },
   { label: "Photo gallery",                       values: ["5 photos", "10 photos"] },
@@ -316,7 +315,6 @@ const COMPARISON_ROWS: Row[] = [
   { label: "Inquiries from your listing",         values: ["Delivered to you once claimed", "Delivered to you"] },
   { label: "Respond to reviews",                  values: [false, true] },
   { label: "Lead analytics dashboard",            values: [false, true] },
-  { label: "Priority placement on city + state",  values: [false, true] },
   { label: "Dedicated support",                   values: [false, true] },
 ];
 

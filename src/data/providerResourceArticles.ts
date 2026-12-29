@@ -79,7 +79,7 @@ export const resourceArticleContent: Record<string, ArticleContent> = {
         heading: "The 6 Channels That Consistently Deliver",
         content: "After analyzing hundreds of treatment centers, these six channels consistently produce the highest-quality leads at the lowest cost-per-admission. The key is diversification — relying on any single channel creates vulnerability.",
         bullets: [
-          "Treatment directories (RehabLookup, SAMHSA): Free listings, high-intent traffic, verified inquiries",
+          "Treatment directories (RehabLookup, SAMHSA): Free listings, and inquiries sent directly by families",
           "Google Business Profile: The #1 local search tool for treatment-seeking families",
           "Professional referral networks: Therapists, physicians, hospitals, EAPs, courts",
           "Content marketing: Educational resources that rank for treatment questions",
@@ -383,7 +383,7 @@ export const resourceArticleContent: Record<string, ArticleContent> = {
         heading: "ROI Benchmarks by Channel",
         content: "Based on aggregated data from treatment centers across the US, here are approximate benchmarks for cost-per-admission by channel. Use these to evaluate your own performance and identify opportunities.",
         bullets: [
-          "Treatment directories (RehabLookup): $200-$800 per admission (lowest cost, highest ROI)",
+          "Treatment directories (RehabLookup): free to list, with optional flat monthly plans",
           "Professional referrals: $300-$1,000 per admission (including relationship-building costs)",
           "Google organic/SEO: $500-$1,500 per admission (high upfront, compounds over time)",
           "Google Ads: $2,000-$8,000 per admission (varies widely by market)",
@@ -431,7 +431,7 @@ export const resourceArticleContent: Record<string, ArticleContent> = {
           "Improve speed-to-lead — faster response = higher conversion = lower CPA",
           "Train your admissions team on consultative intake techniques",
           "Implement a follow-up system for unconverted leads — capture the 70% you're losing",
-          "List on RehabLookup for free high-intent visibility that reduces overall CPA",
+          "List on RehabLookup for free",
         ],
       },
     ],
@@ -439,7 +439,7 @@ export const resourceArticleContent: Record<string, ArticleContent> = {
       "Target CPA at 5-10% of first-month patient revenue",
       "Track CPA by channel — the variation between your best and worst channel is likely 5-10x",
       "Reduce CPA by shifting to organic channels AND improving conversion rates simultaneously",
-      "Free directory listings like RehabLookup are the lowest-CPA channel available",
+      "Directory listings like RehabLookup are free to claim",
     ],
   },
 
@@ -740,11 +740,11 @@ export const resourceArticleContent: Record<string, ArticleContent> = {
   "rehab-reputation-management-online-reviews": {
     keywords: ["rehab reputation management", "treatment center reviews", "rehab online reviews", "get more rehab reviews", "rehab center Google reviews"],
     sections: [
-      { heading: "Why Reviews Are the #1 Trust Signal for Families", content: "68% of families choose a treatment center based on online reviews before ever calling. A facility with 80+ reviews and a 4.6+ star average receives 4x more inquiries than a competitor with 10 reviews, even with identical clinical offerings. Reviews are no longer optional — they are the front door to your admissions pipeline.", bullets: ["Google reviews directly impact your Map Pack ranking position", "Families read an average of 7 reviews before contacting a facility", "Negative review response quality matters more than the negative review itself", "Review velocity (new reviews per month) signals active, trusted operations"] },
+      { heading: "Why Reviews Are the #1 Trust Signal for Families", content: "Many families read reviews before they call. Recent, genuine reviews and thoughtful replies help them understand what to expect.", bullets: ["Google reviews directly impact your Map Pack ranking position", "Negative review response quality matters more than the negative review itself", "Review velocity (new reviews per month) signals active, trusted operations"] },
       { heading: "Building a Systematic Review Collection Engine", content: "The best facilities don't hope for reviews — they engineer them. Implement review requests at three touchpoints: 48 hours post-discharge, 30-day alumni check-in, and 90-day milestone. Use SMS-based review links with a direct Google review URL to eliminate friction.", bullets: ["Send a personalized SMS with a one-tap Google review link at discharge +48 hours", "Follow up with alumni at 30 and 90 days — recovery milestones trigger gratitude", "Train clinical staff to mention the impact of sharing experiences during discharge planning", "Never incentivize reviews — it violates Google policy and FTC guidelines"] },
       { heading: "Responding to Negative Reviews Without Violating HIPAA", content: "Every negative review is a public trust test. Respond within 24 hours with empathy, acknowledge the concern without confirming or denying treatment, and invite offline resolution. Never reference a patient's treatment status, dates, or clinical details in a public response.", bullets: ["Respond within 24 hours — speed signals you care", "Use a template: 'We take every experience seriously and would like to learn more. Please contact our team at [phone].'", "Never confirm or deny someone was a patient — this is a HIPAA violation", "Flag reviews that contain PHI for removal through Google's reporting tool"] },
     ],
-    keyTakeaways: ["Facilities with 80+ reviews receive 4x more inquiries", "SMS-based review requests at discharge +48 hours yield the highest response rates", "Negative review responses are trust-building opportunities — respond in 24 hours", "Never reference patient treatment status in public review responses (HIPAA)"],
+    keyTakeaways: ["Read and answer every review", "SMS-based review requests at discharge +48 hours yield the highest response rates", "Negative review responses are trust-building opportunities — respond in 24 hours", "Never reference patient treatment status in public review responses (HIPAA)"],
   },
   "insurance-verification-speed-up-admissions": {
     keywords: ["rehab insurance verification", "VOB for treatment centers", "speed up rehab admissions", "insurance verification process rehab", "reduce insurance denials rehab"],

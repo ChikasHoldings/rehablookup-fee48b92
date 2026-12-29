@@ -100,7 +100,7 @@ function generateReminderEmail(
 
   // Plan-specific insights
   if (isPro) {
-    email += proInsightsBox("Complete profiles receive priority placement in search results. Your Pro status is amplified with a complete profile.");
+    email += proInsightsBox("A complete profile shows families everything Pro lets you add.");
   }
 
   // Progress section
@@ -135,7 +135,7 @@ function generateReminderEmail(
   // Tip
   const tipContent = isPro 
     ? "Your Pro status combined with a complete profile maximizes your visibility and lead conversion potential." 
-    : "Complete profiles receive up to 3x more leads from families seeking treatment.";
+    : "A complete profile helps families understand your facility.";
   email += tipBox(tipContent, plan);
 
   email += ctaButton("Complete Your Profile", `${dashboardUrl}/listing`, plan);

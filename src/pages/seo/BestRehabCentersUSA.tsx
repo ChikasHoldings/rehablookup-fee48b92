@@ -7,11 +7,9 @@ import { bestInStateConfigs } from "@/data/seoBestInStateConfig";
 const CANONICAL = "https://rehablookup.com/best-rehab-centers-in-usa";
 const TITLE = "Best Rehab Centers in the USA";
 
-/** Same order as the state pages: Pro, then Featured (both paid and labelled), then listing completeness. */
-type Ranked = { isPro?: boolean; featured?: boolean; calculatedRankingScore?: number; name: string };
+/** Same order as the state pages: listing completeness. Payment is never part of it. */
+type Ranked = { calculatedRankingScore?: number; name: string };
 const byListingOrder = (a: Ranked, b: Ranked) =>
-  Number(!!b.isPro) - Number(!!a.isPro) ||
-  Number(!!b.featured) - Number(!!a.featured) ||
   (b.calculatedRankingScore || 0) - (a.calculatedRankingScore || 0) ||
   a.name.localeCompare(b.name);
 
@@ -62,7 +60,7 @@ const FAQS = [
   {
     question: "How does RehabLookup order the programs on this page?",
     answer:
-      "Pro and Featured listings appear first; both are paid and are labelled. Other programs follow in order of how complete their listing is. The order is not a rating of quality of care.",
+      "Programs are listed in order of how complete their listing is. Payment doesn't change the order. The order is not a rating of quality of care.",
   },
   {
     question: "Does RehabLookup verify these programs?",
@@ -146,7 +144,7 @@ export default function BestRehabCentersUSA() {
       heroSubtitle="Start with your state, then compare programs on level of care, services, licensing and the insurance they accept."
       heroLocation="United States"
       heroBadge="Directory listings"
-      introContent="RehabLookup lists addiction treatment programs in every state, most of them from SAMHSA's public treatment locator, with updates from facilities that claim their listing. This page links each state's best rehab centers page and explains what to compare. Nothing here is a ranking of quality: Pro and Featured listings are paid placements and are labelled, and you should confirm licensing, accreditation and coverage with each program."
+      introContent="RehabLookup lists addiction treatment programs in every state, most of them from SAMHSA's public treatment locator, with updates from facilities that claim their listing. This page links each state's best rehab centers page and explains what to compare. Nothing here is a ranking of quality: payment doesn't change the order, Featured placements are advertising and are labelled, and you should confirm licensing, accreditation and coverage with each program."
       sections={SECTIONS}
       whatToExpect={WHAT_TO_EXPECT}
       benefits={BENEFITS}
@@ -154,7 +152,7 @@ export default function BestRehabCentersUSA() {
       isLoading={isLoading}
       facilityCount={total}
       listHeading="Programs listed across the US"
-      listNote="Pro and Featured listings appear first and are labelled; both are paid. Other programs follow by listing completeness. Choose your state below for programs near you."
+      listNote="Programs are listed by how complete their listing is. Payment doesn't change the order. Choose your state below for programs near you."
       showMoreLink="/search-results"
       faqs={FAQS}
       faqTreatmentType="Rehab Centers"

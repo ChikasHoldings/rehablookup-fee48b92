@@ -73,8 +73,7 @@ export function useSubscription() {
 
 // MONETIZATION (EKRA flat-fee): two tiers + 2 independent add-ons.
 // - Free: directory listing, family contact form, 5 photos.
-// - Pro:  $99/mo flat fee — verified badge, lead analytics, priority
-//         placement (+50 ranking), 10 photos + 1 video, Marketing Hub.
+// - Pro:  $99/mo flat fee — lead analytics, 10 photos + 1 video, Marketing Hub.
 //         Featured ($599/mo) and Concierge ($1,000/mo) are independent
 //         add-ons available to Pro subscribers.
 // No per-lead unlock fees, no credit purchases, no per-placement charges.

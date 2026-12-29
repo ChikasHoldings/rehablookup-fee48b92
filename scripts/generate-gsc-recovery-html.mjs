@@ -688,7 +688,7 @@ function buildListYourFacility(urlPath, slug) {
     sections: [
       { h: `Why List on RehabLookup in ${locale}`, body: [
         `Verified directory listing with insurance acceptance, photos, accreditation badges, and direct family inquiries from people searching for treatment in ${locale}.`,
-        `Pro plans get priority placement, lead routing, and detailed performance analytics so you can measure cost per admission accurately.`,
+        `Pro adds more photos, a video, and listing analytics. It doesn't change a facility's position in our lists.`,
       ]},
       { h: "Get Started", body: [
         `Create your profile, verify accreditation, and start receiving inquiries within 24 hours. Our team helps with profile setup at no cost.`,
@@ -744,7 +744,7 @@ function resolve(urlPath) {
         { h: "Why List on RehabLookup", body: ["Verified directory listing with insurance acceptance, photos, accreditation badges, and direct family inquiries."] },
         { h: "Get Started", body: ["Create your profile, verify accreditation, and start receiving inquiries within 24 hours."] },
       ],
-      faqs: [{ q: "How much does listing cost?", a: "Free basic listings are available. Pro plans include priority placement and verified inquiries." }],
+      faqs: [{ q: "How much does listing cost?", a: "Free basic listings are available. Pro adds more photos, a video, and listing analytics." }],
     };
   }
 

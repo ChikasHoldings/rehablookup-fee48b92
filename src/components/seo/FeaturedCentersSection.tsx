@@ -98,7 +98,6 @@ export function FeaturedCentersSection({
       pool = [...dbFeatured];
     } else if (approvedFacilities.length > 0) {
       pool = [...(approvedFacilities as PoolFacility[])].sort((a, b) => {
-        if (a.isPro !== b.isPro) return a.isPro ? -1 : 1;
         if (a.verified !== b.verified) return a.verified ? -1 : 1;
         return (b.calculatedRankingScore || 0) - (a.calculatedRankingScore || 0);
       });

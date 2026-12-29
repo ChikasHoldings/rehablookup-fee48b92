@@ -64,7 +64,7 @@ export default function DrugRehabAdvertising() {
             "Free listing with full facility profile in under 10 minutes",
             "Appear in location and treatment-type specific search results",
             "Receive verified inquiries with detailed intake information",
-            "Upgrade to Pro for priority placement and expanded visibility",
+            "Upgrade to Pro for more photos, a video and listing analytics",
             "No contracts, no minimums, no advertising compliance headaches",
           ],
         },

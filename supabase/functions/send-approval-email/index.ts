@@ -63,7 +63,7 @@ function generateApprovalEmail(
 
   // Pro benefits
   if (isPro) {
-    email += proInsightsBox("As a Pro member, you get a verified badge, priority visibility in search results, full lead contact details delivered directly, and the Marketing Hub (Featured + Concierge add-ons).");
+    email += proInsightsBox("As a Pro member, you get more photos, a video, listing analytics and the Marketing Hub.");
   }
 
   // What happens next
@@ -94,7 +94,7 @@ function generateApprovalEmail(
                       💡 Upgrade to Pro
                     </p>
                     <p style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; color: #64748b; line-height: 1.6;">
-                      Get a verified badge, priority placement, and full lead details to boost your visibility.
+                      Add more photos, a video and listing analytics.
                       <a href="https://rehablookup.com/provider/billing" style="color: #1B365D; font-weight: 500;">Learn more →</a>
                     </p>
                   </td>

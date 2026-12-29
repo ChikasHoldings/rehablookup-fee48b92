@@ -56,7 +56,7 @@ function emailHtml(claimantName: string, facilityName: string, dashboardUrl: str
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:24px;"><tr><td style="border-radius:8px;background:#059669;">
 <a href="${dashboardUrl}" style="display:inline-block;padding:14px 28px;font-size:15px;color:#ffffff;text-decoration:none;font-weight:600;">Open your provider dashboard</a></td></tr></table>
 <p style="margin:0 0 8px 0;color:#374151;font-size:14px;line-height:1.6;"><strong>What you can do now:</strong></p>
-<ul style="margin:0 0 16px 0;padding-left:20px;color:#374151;font-size:14px;line-height:1.7;"><li>Edit or polish your listing</li><li>Track inquiries and leads</li><li>Upgrade to Pro for direct contact display and priority placement</li></ul>
+<ul style="margin:0 0 16px 0;padding-left:20px;color:#374151;font-size:14px;line-height:1.7;"><li>Edit or polish your listing</li><li>Track inquiries and leads</li><li>Upgrade to Pro for direct contact display and listing analytics</li></ul>
 <p style="margin:24px 0 0 0;color:#6b7280;font-size:13px;line-height:1.6;">Questions? Just reply to this email — we're here to help.</p></td></tr>
 <tr><td style="background:#1B365D;padding:20px 32px;text-align:center;">
 <p style="margin:0;color:rgba(255,255,255,0.7);font-size:11px;">© ${new Date().getFullYear()} RehabLookup. All rights reserved.</p></td></tr>

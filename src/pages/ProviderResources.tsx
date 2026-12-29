@@ -78,7 +78,7 @@ const quickTips = [
   {
     icon: Star,
     title: "Complete Your Profile",
-    description: "Listings with 100% completion get 3x more leads",
+    description: "Fill in every section so families can compare you fairly",
     stat: "3x",
   },
   {
@@ -116,7 +116,7 @@ const faqs = [
   },
   {
     question: "How do I upgrade to Pro?",
-    answer: "Visit your provider dashboard and click on 'Upgrade to Pro' to subscribe. Pro is a flat monthly (or annual) subscription — members get a verified badge, priority placement in search results, full lead contact details delivered directly, and enhanced profile features. No per-lead fees.",
+    answer: "Visit your provider dashboard and click on 'Upgrade to Pro' to subscribe. Pro is a flat monthly (or annual) subscription — members get a fuller profile, more photos and a video, and listing analytics. It doesn't include the verified badge or change your position in search results. No per-lead fees.",
   },
   {
     question: "What analytics are available?",
@@ -347,11 +347,11 @@ export default function ProviderResources() {
                         <TrendingUp className="h-5 w-5 text-accent" />
                       </div>
                       <h3 className="font-display text-xl font-bold text-foreground">
-                        Boost Your Visibility
+                        Show More on Your Listing
                       </h3>
                     </div>
                     <p className="text-muted-foreground mb-6">
-                      Upgrade to a featured listing and appear at the top of search results. Get up to <span className="font-bold text-accent">5x more leads</span>.
+                      Add more photos, a video and your direct phone number to your listing with Pro. Your position in search results stays the same.
                     </p>
                     
                     <div className="space-y-3">

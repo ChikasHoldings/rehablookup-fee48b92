@@ -55,7 +55,6 @@ export const PLANS: Record<"free" | "pro", Plan> = {
       "Up to 5 facility listings",
       "Enriched profile with extra detail blocks",
       "Up to 10 photos + 1 facility video",
-      "Priority placement on city + state pages",
       "Lead analytics dashboard",
       "Dedicated provider support",
     ],

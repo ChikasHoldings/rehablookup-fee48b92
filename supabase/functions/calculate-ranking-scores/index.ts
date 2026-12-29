@@ -11,9 +11,8 @@ const logStep = (step: string, details?: unknown) => {
   console.log(`[CALCULATE-RANKING-SCORES] ${step}${detailsStr}`);
 };
 
-// Default weights
+// Default weights. Payment is never one of them, and a stored setting can't add it.
 const DEFAULT_WEIGHTS = {
-  pro_boost: 50,
   listing_completeness: 20,
   response_rate: 15,
   recency: 10,
@@ -124,16 +123,6 @@ Deno.serve(async (req) => {
 
     logStep("Fetched facilities", { count: facilities?.length || 0 });
 
-    // Fetch Pro subscriptions
-    const { data: proSubs } = await supabaseClient
-      .from("facility_subscriptions")
-      .select("facility_id")
-      .eq("status", "active")
-      .gt("current_period_end", new Date().toISOString());
-
-    const proFacilityIds = new Set((proSubs || []).map(s => s.facility_id));
-    logStep("Pro facilities", { count: proFacilityIds.size });
-
     // Fetch services count per facility
     const { data: servicesData } = await supabaseClient
       .from("facility_services")
@@ -196,8 +185,6 @@ Deno.serve(async (req) => {
     // Calculate and update scores for each facility
     let updatedCount = 0;
     for (const facility of facilities || []) {
-      const isPro = proFacilityIds.has(facility.id);
-      
       // Calculate component scores
       const completenessRaw = calculateCompleteness(
         facility,
@@ -214,11 +201,6 @@ Deno.serve(async (req) => {
       
       // Calculate weighted final score
       let finalScore = 0;
-      
-      // Pro boost (if Pro subscriber)
-      if (isPro) {
-        finalScore += weights.pro_boost;
-      }
       
       // Listing completeness (scaled to weight)
       finalScore += Math.round(completenessRaw * (weights.listing_completeness / 100));

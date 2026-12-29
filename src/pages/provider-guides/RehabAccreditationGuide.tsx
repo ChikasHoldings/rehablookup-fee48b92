@@ -19,7 +19,7 @@ export default function RehabAccreditationGuide() {
           bullets: [
             "Accredited facilities earn 15-25% higher reimbursement rates from insurance carriers",
             "Many insurers now require CARF or Joint Commission accreditation for in-network status",
-            "Accredited facilities appear higher in directory search results on RehabLookup",
+            "You can show your accreditation on your RehabLookup listing",
             "Families are 3x more likely to choose an accredited facility over non-accredited",
             "Accreditation demonstrates compliance with over 1,200 quality standards",
           ],

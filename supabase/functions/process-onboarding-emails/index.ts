@@ -134,7 +134,7 @@ function freeToProContent(step: number, firstName: string, unsub: string): Seque
         greeting,
         bodyParagraphs: [
           "Your facility is now in our directory. Families searching for treatment in your area can find you, save you to favorites, and message you directly.",
-          "On Free, you've got a basic listing with up to 5 photos and standard placement. When you're ready to stand out, Pro unlocks 10 photos, video, priority placement, and lead analytics for $99/month.",
+          "On Free, you've got a basic listing with up to 5 photos . When you want to show more, Pro unlocks 10 photos, video, and lead analytics for $99/month.",
         ],
         ctaLabel: "Open your dashboard",
         ctaUrl: dashboardUrl,
@@ -145,9 +145,9 @@ function freeToProContent(step: number, firstName: string, unsub: string): Seque
         subject: "What Pro providers get that Free providers don't",
         greeting,
         bodyParagraphs: [
-          "<strong>Pro $99/mo</strong> unlocks the things families actually weight when choosing a facility:",
-          "• 10 photos + 1 facility video<br>• Priority placement on city + state pages<br>• Lead analytics — see who's reaching out and from where<br>• Dedicated provider support",
-          "Most providers see the bump in inquiries within the first 2 weeks of upgrading.",
+          "<strong>Pro $99/mo</strong> adds to your listing:",
+          "• 10 photos + 1 facility video<br>• Lead analytics — see who's reaching out and from where<br>• Dedicated provider support",
+          "Pro doesn't change your position in our lists.",
         ],
         ctaLabel: "Upgrade to Pro",
         ctaUrl: upgradeUrl,
@@ -168,11 +168,11 @@ function freeToProContent(step: number, firstName: string, unsub: string): Seque
       });
     case 4:
       return template({
-        subject: "How one Pro facility 3x'd inquiries in 30 days",
+        subject: "What a fuller profile shows families",
         greeting,
         bodyParagraphs: [
-          "A West Coast detox program upgraded to Pro last quarter. Within 30 days they were getting 3x the inquiry volume from RehabLookup.",
-          "The difference wasn't search — it was conversion. With the enriched profile, 10 photos, the video walkthrough, and the priority slot on their state page, families had everything they needed to message without leaving the listing.",
+          "Families often compare several facilities before they contact one.",
+          "With Pro, your listing can hold up to 10 photos, a video and your direct phone number, so they can see your facility without leaving the page.",
           "Pro is $99/month flat. Cancel anytime from your dashboard.",
         ],
         ctaLabel: "Upgrade to Pro",
@@ -186,7 +186,7 @@ function freeToProContent(step: number, firstName: string, unsub: string): Seque
         greeting,
         bodyParagraphs: [
           "Pro is a flat $99/month. No setup fee, no per-lead pricing, no commission on admissions — EKRA-clean by design.",
-          "You'll see the upgrade in your dashboard immediately: 10 photos, video, priority placement, lead analytics. Cancel anytime from billing if it doesn't move the needle.",
+          "You'll see the upgrade in your dashboard immediately: 10 photos, video, lead analytics. Cancel anytime from billing if it doesn't move the needle.",
         ],
         ctaLabel: "Upgrade to Pro",
         ctaUrl: upgradeUrl,
@@ -206,8 +206,8 @@ function proToFeaturedContent(step: number, firstName: string, unsub: string): S
         greeting,
         bodyParagraphs: [
           "Welcome to Pro. Your enriched profile, photo gallery, and analytics dashboard are all unlocked.",
-          "A few quick wins for the first week:<br>• Upload all 10 photos — listings with 8+ photos see 2x more clicks<br>• Add the facility video — pages with video keep visitors on-listing 3x longer<br>• Fill in services + insurance — the more complete the profile, the higher you rank in directory search",
-          "Once those are dialed in, the next lever is Featured placement — priority surfacing on the homepage + state directory.",
+          "A few quick wins for the first week:<br>• Upload up to 10 photos<br>• Add the facility video<br>• Fill in services + insurance — the more complete the profile, the higher you rank in directory search",
+          "Once those are dialed in, you can also add Featured, a labeled advertising spot on the homepage + state directory.",
         ],
         ctaLabel: "Open your dashboard",
         ctaUrl: dashboardUrl,
@@ -215,11 +215,10 @@ function proToFeaturedContent(step: number, firstName: string, unsub: string): S
       });
     case 2:
       return template({
-        subject: "Featured listings get 4x more views",
+        subject: "What Featured is",
         greeting,
         bodyParagraphs: [
-          "Pro gets you on the directory. Featured puts you at the top.",
-          "Across our network, Featured facilities pull 4x the profile views of comparable non-Featured listings in the same state. The math compounds — more views, more saves, more direct messages, more admissions.",
+          "Featured is a labeled advertising spot on the homepage and your state directory. It's separate from the regular list and doesn't change your position there.",
           "Featured is a flat $599/month add-on. EKRA-clean, no per-call fees, no commission on admissions.",
         ],
         ctaLabel: "Add Featured to your account",
@@ -228,11 +227,10 @@ function proToFeaturedContent(step: number, firstName: string, unsub: string): S
       });
     case 3:
       return template({
-        subject: "How a Pro facility used Featured to fill capacity",
+        subject: "How Featured slots work",
         greeting,
         bodyParagraphs: [
-          "A mid-size Texas residential program added Featured in February. By April they were sitting at 80% bed utilization — the highest they'd run in two years.",
-          "Their take: \"Pro got us discovered. Featured got us picked.\" The combination gave them the directory presence and the priority placement to win against larger national chains in their state.",
+          "Each state has a limited number of Featured slots, and facilities in them take turns. Every one is labeled as advertising.",
           "Featured is a flat $599/month, cancel anytime. Slot availability varies by state.",
         ],
         ctaLabel: "Check Featured availability",

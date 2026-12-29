@@ -191,7 +191,7 @@ function renderCancelReactivation(sub: SubRow): { subject: string; html: string 
     <p style="margin-top:16px;font-weight:600;color:${BRAND_NAVY};">After that date:</p>
     <ul style="margin:6px 0 0;padding-left:18px;">
       <li>Your facility moves to the Free tier</li>
-      <li>Your verified badge, direct contact display, and lead inbox PII access end</li>
+      <li>Your direct phone display and Pro profile features end</li>
       <li>Active Featured placements and Concierge Partner geos end</li>
     </ul>
     <p style="margin-top:18px;">If you change your mind, you can reactivate any time before <strong>${cancelDate}</strong> — just visit your billing page and the cancellation will be reversed. No data loss.</p>

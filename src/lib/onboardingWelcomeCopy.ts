@@ -24,7 +24,7 @@ export const WELCOME_COPY = {
     eyebrow: "Pro plan",
     title: "Upgrade to Pro — $99/month",
     body:
-      "10 photos, 1 facility video, lead analytics, priority placement on city + state pages, " +
+      "10 photos, 1 facility video, lead analytics, " +
       "and dedicated support. Cancel anytime.",
     cta: "Upgrade to Pro",
   },
@@ -32,8 +32,7 @@ export const WELCOME_COPY = {
     eyebrow: "Featured add-on",
     title: "Stand out with the Featured add-on",
     body:
-      "Priority placement on the homepage and your state directory. Featured listings see 4x the " +
-      "profile views of comparable non-Featured listings.",
+      "A labeled advertising spot on the homepage and your state directory, separate from the regular list.",
     cta: "Add Featured",
   },
 };

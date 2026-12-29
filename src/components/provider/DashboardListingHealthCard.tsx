@@ -83,7 +83,7 @@ export function DashboardListingHealthCard({ facilityId }: { facilityId: string 
               </div>
               {completeness < 100 && (
                 <p className="mt-1.5 text-xs text-slate-500">
-                  Complete listings rank higher and convert more inquiries.{" "}
+                  Complete listings rank higher.{" "}
                   <Link to="/provider/listings" className="font-medium text-[#1B365D] hover:underline">
                     Finish your profile
                   </Link>

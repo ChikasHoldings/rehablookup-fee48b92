@@ -29,8 +29,7 @@ export interface PublicFacility extends TreatmentCenter {
   isClaimed?: boolean;
   /** Raw paid/editorial Featured signal (facilities.featured), kept SEPARATE
    *  from the `featured` display field (which is `featured || isPro` for badge
-   *  purposes). Used by the search-results 4-tier sort to rank true Featured
-   *  above plain Pro. */
+   *  purposes). For labels only: no list is ordered by it. */
   isFeaturedPaid?: boolean;
   verified?: boolean | null;
   year_established?: number | null;
@@ -186,8 +185,8 @@ export const useStaticFacilities = () => {
       featuredPinned: facility.featuredPinned,
       isPro,
       isClaimed: facility.isClaimed,
-      // Raw Featured signal (NOT collapsed with isPro) so the search-results
-      // sort can rank true paid/editorial Featured above plain Pro-claimed.
+      // Raw Featured signal (NOT collapsed with isPro) for labels. No list
+      // is ordered by it.
       isFeaturedPaid: facility.featured === true,
       isHomepageFeatured,
       planTier,

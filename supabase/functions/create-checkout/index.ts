@@ -442,11 +442,11 @@ Deno.serve(async (req) => {
       },
       // Custom text shown on the Stripe Checkout page. EKRA flat-fee
       // model: no per-lead unlocks, no per-placement charges. The Pro
-      // plan unlocks verified badge, lead analytics, priority placement,
+      // plan unlocks lead analytics, more photos and a video,
       // and Marketing Hub (Featured + Concierge add-ons).
       custom_text: {
         submit: {
-          message: "Cancel anytime. Pro unlocks verified badge, lead analytics, priority placement, and the Marketing Hub.",
+          message: "Cancel anytime. Pro unlocks lead analytics, more photos and a video, and the Marketing Hub.",
         },
       },
       // Allow tax ID collection for business customers

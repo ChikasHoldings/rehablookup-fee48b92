@@ -50,7 +50,7 @@ const SPECS: Spec[] = [
     lookupKey: "rl_pro_monthly_v1",
     productName: "RehabLookup Pro — Monthly",
     productDescription:
-      "Verified listing, lead analytics, priority placement, 10 photos + 1 video, Marketing Hub. Billed monthly.",
+      "Lead analytics, 10 photos + 1 video, Marketing Hub. Billed monthly.",
     amountCents: 9900,
     interval: "month",
   },
@@ -58,7 +58,7 @@ const SPECS: Spec[] = [
     lookupKey: "rl_pro_annual_v1",
     productName: "RehabLookup Pro — Annual",
     productDescription:
-      "Verified listing, lead analytics, priority placement, 10 photos + 1 video, Marketing Hub. Billed annually — 15% off the monthly rate.",
+      "Lead analytics, 10 photos + 1 video, Marketing Hub. Billed annually — 15% off the monthly rate.",
     amountCents: 100980,
     interval: "year",
   },

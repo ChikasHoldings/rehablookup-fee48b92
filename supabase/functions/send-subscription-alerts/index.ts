@@ -38,7 +38,7 @@ function generateRenewalEmail(
   const planName = isPro ? "Pro" : "Free";
   
   const proInsights = isPro
-    ? proInsightsBox('Your verified badge, priority search visibility, and direct full-detail leads will continue after renewal.')
+    ? proInsightsBox('Your Pro profile features and direct inquiries will continue after renewal.')
     : '';
 
   return `

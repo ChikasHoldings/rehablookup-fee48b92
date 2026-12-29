@@ -134,7 +134,7 @@ your subscription will be canceled and you'll lose:
 <ul>
   <li>Your placement in homepage / state / city Featured rotations (if you have Featured)</li>
   <li>Concierge Partner status in advisor matching (if you have Concierge)</li>
-  <li>Your Pro photo cap, video tile, and ranking boost</li>
+  <li>Your Pro photo cap and video tile</li>
 </ul>
 
 Please update your payment method immediately to keep these benefits.`;
